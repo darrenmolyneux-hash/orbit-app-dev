@@ -29,7 +29,7 @@
     ],
     "name": "UpdateAssetFromBlancco",
     "pageId": "Asset_Page",
-    "runBehaviour": "MANUAL",
-    "userSetOnLoad": false
+    "runBehaviour": "AUTOMATIC",
+    "userSetOnLoad": true
   }
 }
