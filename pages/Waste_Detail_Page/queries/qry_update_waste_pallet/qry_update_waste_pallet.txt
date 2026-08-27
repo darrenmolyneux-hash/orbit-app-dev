@@ -1,6 +1,7 @@
-UPDATE waste_pallets
-SET status = '{{this.params.status}}',
-    weight_kg = {{this.params.weight}},
-    notes = '{{this.params.notes.replace(/'/g, "''")}}',
-    waste_type = '{{this.params.wasteType}}'
-WHERE pallet_id = {{this.params.palletId}};
+UPDATE waste_pallets 
+SET 
+  status = '{{ this.params.status }}', 
+  weight_kg = {{ this.params.weight }}, 
+  notes = '{{ this.params.notes }}', 
+  waste_type = '{{ this.params.wasteType }}'
+WHERE pallet_id = {{ this.params.palletId }};

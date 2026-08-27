@@ -1,11 +1,12 @@
 INSERT INTO waste_pallets (
   waste_id, status, weight_kg, notes, waste_type, created_by, created_at
 ) VALUES (
-  '{{qry_get_next_waste_id.data[0].next_waste_id}}',
-  'open',
-  {{this.params.weight}},
-  '{{this.params.notes.replace(/'/g, "''")}}',
-  '{{this.params.wasteType}}',
-  '{{this.params.createdBy}}',
+  '{{ this.params.wasteId }}', 
+  'open', 
+  {{ this.params.weight === null || this.params.weight === undefined ? "NULL" : this.params.weight }}, 
+  '{{ this.params.notes }}', 
+  '{{ this.params.wasteType }}', 
+  '{{ this.params.createdBy }}', 
   NOW()
-);
+)
+RETURNING pallet_id;

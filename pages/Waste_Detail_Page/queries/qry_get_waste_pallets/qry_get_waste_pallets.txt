@@ -4,17 +4,18 @@ SELECT
   wp.status,
   wp.waste_type,
   wp.weight_kg,
-  wp.collection_date,
   wp.notes,
   wp.created_by,
   wp.created_at::date AS created_date,
   wp.closed_at::date AS closed_date,
-  wp.collected_at::date AS collected_date,
+  wb.collection_date AS collected_date,
   dv.name AS vendor_name,
   dv.permit_number,
   COUNT(pi.item_id) AS item_count
 FROM waste_pallets wp
-LEFT JOIN downstream_vendors dv ON dv.vendor_id = wp.vendor_id
+LEFT JOIN waste_batch_pallets wbp ON wbp.pallet_id = wp.pallet_id
+LEFT JOIN waste_batches wb ON wb.batch_id = wbp.batch_id
+LEFT JOIN downstream_vendors dv ON dv.vendor_id = wb.vendor_id
 LEFT JOIN pallet_items pi ON pi.pallet_id = wp.pallet_id
-GROUP BY wp.pallet_id, dv.name, dv.permit_number
+GROUP BY wp.pallet_id, wb.collection_date, dv.name, dv.permit_number
 ORDER BY wp.created_at DESC;

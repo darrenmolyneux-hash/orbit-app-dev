@@ -2,13 +2,18 @@ export default {
   onCreatePallet: async () => {
     try {
       await qry_get_next_waste_id.run();
+      const nextWasteId = qry_get_next_waste_id.data[0].next_waste_id;
       await qry_insert_waste_pallet.run({
+        wasteId: nextWasteId,
         weight: null,
         notes: '',
         wasteType: 'mixed_electrical',
         createdBy: appsmith.store.userEmail
       });
+      const newPalletId = qry_insert_waste_pallet.data[0].pallet_id;
       await qry_get_waste_pallets.run();
+      await storeValue('auto_open_pallet_id', newPalletId);
+      await storeValue('auto_open_mode', 'edit');
       showAlert('Pallet created ✓', 'success');
     } catch (err) {
       showAlert('Failed to create pallet: ' + err.message, 'error');
@@ -23,14 +28,16 @@ export default {
           palletId: Number(m.pallet_id),
           status: m.pallet_status,
           weight: m.pallet_weight ? Number(m.pallet_weight) : null,
-          notes: m.pallet_notes || '',
+          notes: (m.pallet_notes || '').replace(/'/g, "''"),
           wasteType: m.pallet_waste_type
         });
       } else {
         await qry_get_next_waste_id.run();
+        const nextWasteId = qry_get_next_waste_id.data[0].next_waste_id;
         await qry_insert_waste_pallet.run({
+          wasteId: nextWasteId,
           weight: m.pallet_weight ? Number(m.pallet_weight) : null,
-          notes: m.pallet_notes || '',
+          notes: (m.pallet_notes || '').replace(/'/g, "''"),
           wasteType: m.pallet_waste_type,
           createdBy: appsmith.store.userEmail
         });
