@@ -29,7 +29,7 @@
     ],
     "name": "qry_priceTrend",
     "pageId": "Asset_Page",
-    "runBehaviour": "AUTOMATIC",
-    "userSetOnLoad": false
+    "runBehaviour": "MANUAL",
+    "userSetOnLoad": true
   }
 }
