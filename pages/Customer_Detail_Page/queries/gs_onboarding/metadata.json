@@ -71,7 +71,7 @@
     },
     "name": "gs_onboarding",
     "pageId": "Customer_Detail_Page",
-    "runBehaviour": "AUTOMATIC",
+    "runBehaviour": "MANUAL",
     "userSetOnLoad": false
   }
 }

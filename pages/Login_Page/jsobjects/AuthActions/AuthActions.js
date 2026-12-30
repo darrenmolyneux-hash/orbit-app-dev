@@ -1,6 +1,42 @@
 export default {
+  ssoEmail: () => {
+    const em = (appsmith.user && appsmith.user.email) || '';
+    return em && em !== 'anonymousUser' && em.indexOf('@') > 0 ? em.toLowerCase() : '';
+  },
+  ssoLogin: async () => {
+    const em = this.ssoEmail();
+    if (!em) return;
+    try {
+      if (appsmith.store.userEmail && String(appsmith.store.userEmail).toLowerCase() === em && !appsmith.store.requirePasswordChange) {
+        navigateTo('Home', {}, 'SAME_WINDOW');
+        return;
+      }
+      await qry_get_login_user.run({ email: em });
+      const user = qry_get_login_user.data && qry_get_login_user.data[0];
+      if (!user) {
+        await storeValue('loginErrorMessage', 'Your Google account (' + em + ') has not been given access to Orbit. Ask an admin to add you in Admin → Users.');
+        return;
+      }
+      if (!user.is_active) {
+        await storeValue('loginErrorMessage', 'Your Orbit account has been deactivated. Contact your administrator.');
+        return;
+      }
+      await storeValue('userLastLogin', user.last_login || null);
+      await qry_record_successful_login.run({ userId: user.user_id });
+      await storeValue('loginErrorMessage', '');
+      await storeValue('requirePasswordChange', false);
+      await storeValue('userEmail', user.email);
+      await storeValue('userName', user.full_name);
+      await storeValue('userRole', user.role);
+      await storeValue('userId', user.user_id);
+      navigateTo('Home', {}, 'SAME_WINDOW');
+    } catch (err) {
+      await storeValue('loginErrorMessage', 'Sign-in failed: ' + err.message);
+    }
+  },
   checkAuth: () => {
-    if (!appsmith.store.userEmail) {
+    const em = this.ssoEmail();
+    if (!appsmith.store.userEmail || (em && String(appsmith.store.userEmail).toLowerCase() !== em)) {
       navigateTo('Login_Page', {}, 'SAME_WINDOW');
     }
   },

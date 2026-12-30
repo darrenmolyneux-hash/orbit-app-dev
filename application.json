@@ -27,11 +27,11 @@
   "pages": [
     {
       "id": "Login_Page",
-      "isDefault": false
+      "isDefault": true
     },
     {
       "id": "Home",
-      "isDefault": true
+      "isDefault": false
     },
     {
       "id": "Create_Customer",

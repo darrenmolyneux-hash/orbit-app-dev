@@ -71,7 +71,7 @@
     },
     "name": "gs_site_surveys",
     "pageId": "Customer_Detail_Page",
-    "runBehaviour": "AUTOMATIC",
+    "runBehaviour": "MANUAL",
     "userSetOnLoad": false
   }
 }
