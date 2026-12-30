@@ -1,6 +1,6 @@
 UPDATE assets a
 SET model = m.model_id,
-    weight_kg = COALESCE(a.weight_kg, m.weight)
+    weight_kg = COALESCE(NULLIF(a.weight_kg::text, ''), m.weight::text)
 FROM models m
 WHERE a.asset_id = {{Number(this.params.asset_id)}}
   AND m.model_id = {{Number(this.params.model_id)}}

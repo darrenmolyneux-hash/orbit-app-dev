@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "UPDATE assets a\nSET model = m.model_id,\n    weight_kg = COALESCE(a.weight_kg, m.weight)\nFROM models m\nWHERE a.asset_id = {{Number(this.params.asset_id)}}\n  AND m.model_id = {{Number(this.params.model_id)}}\n  AND m.make_id = a.make\nRETURNING a.asset_id, m.model_name;",
+      "body": "UPDATE assets a\nSET model = m.model_id,\n    weight_kg = COALESCE(NULLIF(a.weight_kg::text, ''), m.weight::text)\nFROM models m\nWHERE a.asset_id = {{Number(this.params.asset_id)}}\n  AND m.model_id = {{Number(this.params.model_id)}}\n  AND m.make_id = a.make\nRETURNING a.asset_id, m.model_name;",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [
