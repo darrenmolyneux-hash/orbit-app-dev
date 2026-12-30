@@ -118,12 +118,14 @@ export default {
 			await qry_asset_history.run();
 		}
 		if (t === 'Remove parts') {
-			await Promise.all([qry_repair_scraps.run(), qry_scrap_locations.run(), qry_get_part_types.run(), qry_pre_inventory_summary.run()]);
+			await Promise.all([qry_repair_scraps.run(), qry_scrap_locations.run(), qry_get_part_types.run(), qry_pre_inventory_summary.run(),
+												 qry_get_asset_parts_cost.run(), qry_get_locations.run()]);
 			if (appsmith.store.harvest_step === 0) { await JSParts.init(); }
 		}
 		if (t === 'Add parts') {
 			await Promise.all([qry_add_parts_search.run(), qry_get_asset_parts_combined.run(), qry_get_parts_stock.run(),
-												 qry_part_types_list.run(), qry_search_available_parts.run(), qry_get_open_hdd_pallets.run(), qry_parts_orders.run()]);
+												 qry_part_types_list.run(), qry_search_available_parts.run(), qry_get_open_hdd_pallets.run(), qry_parts_orders.run(),
+												 qry_get_asset_parts_cost.run(), qry_get_locations.run()]);
 		}
 		if (t === 'Pricing') {
 			await Promise.all([qry_purchaseHistory.run(), qry_saleHistory.run(), qry_priceTrend.run(), qry_estimatedValue.run()]);

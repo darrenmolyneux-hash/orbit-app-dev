@@ -5,7 +5,7 @@
   "borderWidth": "0",
   "bottomRow": 24,
   "boxShadow": "none",
-  "defaultModel": "{{\n{\n  asset: qry_GetAssetById.data?.[0] || {},\n  statusTypes: qry_GetStatusTypes.data || [],\n  drives: qry_get_drives.data || [],\n  shredRecords: qry_get_shred_records.data || []\n}\n}}",
+  "defaultModel": "{{\n{\n  asset: qry_GetAssetById.data?.[0] || {},\n  statusTypes: qry_GetAssetById.data?.[0]?.status_types || [],\n  drives: qry_get_drives.data || [],\n  shredRecords: qry_get_shred_records.data || []\n}\n}}",
   "dynamicBindingPathList": [
     {
       "key": "theme"

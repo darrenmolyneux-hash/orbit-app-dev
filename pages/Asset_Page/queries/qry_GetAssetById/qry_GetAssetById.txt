@@ -4,11 +4,26 @@ SELECT
   mk.make_name,
   mo.model_name,
   cu.customer_name,
-  cu.dial_ref
+  cu.dial_ref,
+  st.status_name,
+  si.sale_item_id,
+  COALESCE(sf.fees, '[]'::json)       AS sale_fees,
+  COALESCE(af.total_fees, 0)          AS total_fees,
+  COALESCE(pc.total_parts_cost, 0)    AS total_parts_cost,
+  sts.status_types
 FROM assets a
 LEFT JOIN item_types it ON it.item_type_id = a.item_type
-LEFT JOIN makes mk ON mk.make_id = a.make
-LEFT JOIN models mo ON mo.model_id = a.model
+LEFT JOIN makes mk      ON mk.make_id = a.make
+LEFT JOIN models mo     ON mo.model_id = a.model
 LEFT JOIN collections c ON c.collection_id = a.collection_id
-LEFT JOIN customers cu ON cu.customer_id = c.customer_id
+LEFT JOIN customers cu  ON cu.customer_id = c.customer_id
+LEFT JOIN status_types st ON st.status_id = a.status_id
+LEFT JOIN LATERAL (SELECT sale_item_id FROM sale_items WHERE asset_id = a.asset_id ORDER BY sale_item_id DESC LIMIT 1) si ON true
+LEFT JOIN LATERAL (SELECT json_agg(f ORDER BY f.fee_id DESC) AS fees FROM sales_fee f WHERE f.sale_item_id = si.sale_item_id) sf ON true
+LEFT JOIN LATERAL (SELECT SUM(fee_amount) AS total_fees FROM asset_fees WHERE asset_id = a.asset_id) af ON true
+LEFT JOIN LATERAL (SELECT SUM(part_cost) AS total_parts_cost FROM harvested_parts WHERE installed_in_asset_id = a.asset_id) pc ON true
+CROSS JOIN LATERAL (
+  SELECT json_agg(json_build_object('status_id', status_id, 'status_name', status_name, 'category', category, 'sort_order', sort_order) ORDER BY sort_order) AS status_types
+  FROM status_types WHERE is_active
+) sts
 WHERE a.asset_id = {{Number(appsmith.URL.queryParams.asset_id)}};
