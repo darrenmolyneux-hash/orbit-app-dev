@@ -1,0 +1,32 @@
+{
+  "gitSyncId": "6a305b9e0882adc7e482e226_990b51dd-d8fb-463d-87b2-b2fad969164c",
+  "id": "Asset_Page_SickW",
+  "unpublishedCollection": {
+    "name": "SickW",
+    "pageId": "Asset_Page",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": [
+      {
+        "name": "SERVICES",
+        "value": "{\n  full: {\n    id: '146',\n    usd: 0.60,\n    label: 'Full Apple check (locks + spec)'\n  },\n  lock: {\n    id: '40',\n    usd: 0.20,\n    label: 'Lock recheck'\n  }\n}"
+      },
+      {
+        "name": "CTO",
+        "value": "'CTO - Confirm'"
+      },
+      {
+        "name": "FALLBACK_RATE",
+        "value": "0.78"
+      },
+      {
+        "name": "ST",
+        "value": "{\n  NO_LOCKS: 27,\n  MDM_OFF_DEP_ON: 28,\n  MDM: 8,\n  ICLOUD: 10,\n  MDM_DEP_ON: 29,\n  BOTH: 30\n}"
+      },
+      {
+        "name": "MAY_CHANGE",
+        "value": "[1, 2, 4, 23, 27, 28, 8, 10, 29, 30]"
+      }
+    ]
+  }
+}

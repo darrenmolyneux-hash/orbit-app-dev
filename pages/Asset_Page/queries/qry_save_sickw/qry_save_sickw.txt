@@ -1,0 +1,38 @@
+WITH p AS (SELECT {{JSON.stringify(this.params.p)}}::jsonb AS j),
+chk AS (
+  INSERT INTO sickw_checks (asset_id, serial_number, check_type, service_id, mdm, fmi, dep, spec,
+                            result_text, cost_usd, usd_to_gbp, cost_gbp, from_history, checked_by)
+  SELECT (j->>'asset_id')::int, j->>'serial', j->>'type', j->>'service', j->>'mdm', j->>'fmi',
+         NULLIF(j->>'dep', ''), j->'spec', j->>'text', (j->>'cost_usd')::numeric, (j->>'rate')::numeric,
+         (j->>'cost_gbp')::numeric, (j->>'from_history')::boolean, j->>'user'
+  FROM p
+  RETURNING check_id
+),
+fee AS (
+  INSERT INTO asset_fees (asset_id, fee_type, fee_amount, fee_description, created_by)
+  SELECT (j->>'asset_id')::int, 'sickw_' || (j->>'type'), (j->>'cost_gbp')::numeric, j->>'fee_desc', j->>'user'
+  FROM p
+  WHERE (j->>'cost_gbp')::numeric > 0
+  RETURNING fee_id
+),
+upd AS (
+  UPDATE assets a SET
+    mdm_status      = j->>'mdm',
+    fmi_status      = j->>'fmi',
+    dep_status      = COALESCE(NULLIF(j->>'dep', ''), a.dep_status),
+    lock_checked_at = now(),
+    cpu         = COALESCE(NULLIF(j->'spec'->>'cpu', ''),        a.cpu),
+    ram         = COALESCE(NULLIF(j->'spec'->>'ram', ''),        a.ram),
+    hdd         = COALESCE(NULLIF(j->'spec'->>'hdd', ''),        a.hdd),
+    year        = COALESCE(NULLIF(j->'spec'->>'year', ''),       a.year),
+    screen_size = COALESCE(NULLIF(j->'spec'->>'screen', ''),     a.screen_size),
+    resolution  = COALESCE(NULLIF(j->'spec'->>'resolution', ''), a.resolution),
+    graphics    = COALESCE(NULLIF(j->'spec'->>'graphics', ''),   a.graphics),
+    colour      = COALESCE(NULLIF(j->'spec'->>'colour', ''),     a.colour),
+    model_id    = COALESCE(NULLIF(j->'spec'->>'modelId', ''),    a.model_id),
+    apple_no    = COALESCE(NULLIF(j->'spec'->>'model', ''),      a.apple_no)
+  FROM p
+  WHERE a.asset_id = (j->>'asset_id')::int
+  RETURNING a.asset_id
+)
+SELECT (SELECT check_id FROM chk) AS check_id, (SELECT fee_id FROM fee) AS fee_id, (SELECT asset_id FROM upd) AS asset_id;

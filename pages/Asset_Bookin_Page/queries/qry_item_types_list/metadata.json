@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "SELECT item_type_id, item_type_name,is_data_bearing\nFROM item_types\nORDER BY item_type_id;\n",
+      "body": "SELECT item_type_id, item_type_name, is_data_bearing\nFROM item_types\nORDER BY\n  CASE item_type_id\n    WHEN 40 THEN 1   -- MacBook\n    WHEN 1  THEN 2   -- Laptop\n    WHEN 2  THEN 3   -- Desktop PC\n    WHEN 11 THEN 4   -- Monitor\n    WHEN 9  THEN 5   -- Mobile Phone\n    ELSE 99\n  END,\n  item_type_name;",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [

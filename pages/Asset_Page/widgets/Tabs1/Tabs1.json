@@ -358,7 +358,7 @@
   "mobileTopRow": 12,
   "needsErrorInfo": false,
   "onTabSelected": "{{AssetActions.onTabChange()}}",
-  "originalBottomRow": 104,
+  "originalBottomRow": 133,
   "originalTopRow": 49,
   "parentColumnSpace": 19.5,
   "parentId": "0",

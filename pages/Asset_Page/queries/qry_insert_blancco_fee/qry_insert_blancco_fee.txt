@@ -1,9 +1,6 @@
-INSERT INTO asset_fees (asset_id, fee_type, fee_amount, fee_description, created_by)
-VALUES (
-  {{Number(appsmith.URL.queryParams.asset_id)}},
-  'erasure',
-  5.00,
-  'Blancco erasure fee',
-  '{{appsmith.store.userName}}'
-)
-ON CONFLICT DO NOTHING;
+INSERT INTO asset_fees (asset_id, fee_type, fee_amount, fee_description, created_by, report_ref)
+SELECT a.asset_id, 'erasure', 5.00, 'Blancco erasure fee', {{appsmith.store.userName}},
+       COALESCE(substring(a.blancco_cert_url from '/reports/([0-9a-fA-F-]+)'), 'no-cert')
+FROM assets a
+WHERE a.asset_id = {{Number(appsmith.URL.queryParams.asset_id)}}
+ON CONFLICT (asset_id, report_ref) WHERE fee_type = 'erasure' DO NOTHING;

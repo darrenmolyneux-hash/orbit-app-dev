@@ -1,0 +1,6 @@
+SELECT check_id, checked_at
+FROM sickw_checks
+WHERE asset_id = {{Number(this.params.assetId)}}
+  AND check_type = {{this.params.type}}
+ORDER BY checked_at DESC
+LIMIT 1;

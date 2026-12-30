@@ -1,0 +1,1 @@
+SELECT * FROM ims."document_notes" LIMIT 10;

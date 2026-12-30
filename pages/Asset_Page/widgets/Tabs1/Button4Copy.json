@@ -1,0 +1,70 @@
+{
+  "animateLoading": "{{ BlanccoSearch.isLoading }}",
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 45,
+  "boxShadow": "none",
+  "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+  "buttonVariant": "SECONDARY",
+  "disabledWhenInvalid": "",
+  "dynamicBindingPathList": [
+    {
+      "key": "buttonColor"
+    },
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "animateLoading"
+    },
+    {
+      "key": "isDisabled"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "animateLoading"
+    },
+    {
+      "key": "onClick"
+    },
+    {
+      "key": "disabledWhenInvalid"
+    },
+    {
+      "key": "isDisabled"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "isDefaultClickDisabled": true,
+  "isDisabled": "{{!/apple/i.test(qry_GetAssetById.data?.[0]?.make_name || '') || qry_GetAssetById.data?.[0]?.has_full_check === true}}",
+  "isLoading": false,
+  "isVisible": true,
+  "key": "5vi8ume5qa",
+  "leftColumn": 21,
+  "minWidth": 120,
+  "mobileBottomRow": 51,
+  "mobileLeftColumn": 21,
+  "mobileRightColumn": 37,
+  "mobileTopRow": 47,
+  "needsErrorInfo": false,
+  "onClick": "{{SickW.fullCheck()}}",
+  "parentColumnSpace": 19.1875,
+  "parentId": "dc4v6fjacj",
+  "parentRowSpace": 10,
+  "placement": "CENTER",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": false,
+  "responsiveBehavior": "hug",
+  "rightColumn": 34,
+  "text": "Full Apple check",
+  "topRow": 41,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "mqhsbq1dge",
+  "widgetName": "Button4Copy"
+}

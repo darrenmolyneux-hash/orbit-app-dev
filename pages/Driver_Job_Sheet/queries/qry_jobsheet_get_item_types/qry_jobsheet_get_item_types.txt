@@ -1,1 +1,12 @@
-SELECT item_type_id, item_type_name FROM item_types ORDER BY item_type_name;
+SELECT item_type_id, item_type_name
+FROM item_types
+ORDER BY
+  CASE item_type_id
+    WHEN 40 THEN 1   -- MacBook
+    WHEN 1  THEN 2   -- Laptop
+    WHEN 2  THEN 3   -- Desktop PC
+    WHEN 11 THEN 4   -- Monitor
+    WHEN 9  THEN 5   -- Mobile Phone
+    ELSE 99
+  END,
+  item_type_name;
