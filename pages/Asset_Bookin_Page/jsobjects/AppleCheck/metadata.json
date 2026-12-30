@@ -1,0 +1,28 @@
+{
+  "gitSyncId": "6a305b9e0882adc7e482e226_1654d9e4-d1ab-4d1f-9449-54697f1f840e",
+  "id": "Asset_Bookin_Page_AppleCheck",
+  "unpublishedCollection": {
+    "name": "AppleCheck",
+    "pageId": "Asset_Bookin_Page",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": [
+      {
+        "name": "FULL",
+        "value": "{\n  id: '146',\n  usd: 0.60,\n  label: 'Full Apple check (locks + spec)'\n}"
+      },
+      {
+        "name": "CTO",
+        "value": "'CTO - Confirm'"
+      },
+      {
+        "name": "FALLBACK_RATE",
+        "value": "0.78"
+      },
+      {
+        "name": "ST",
+        "value": "{\n  NO_LOCKS: 27,\n  MDM_OFF_DEP_ON: 28,\n  MDM: 8,\n  ICLOUD: 10,\n  MDM_DEP_ON: 29,\n  BOTH: 30\n}"
+      }
+    ]
+  }
+}

@@ -30,6 +30,8 @@ export default {
         });
       }
       await qry_booked_assets.run();
+      // Apple items with a serial: run the SickW full check in the background (booking carries on)
+      AppleCheck.checkMany(insertedRows.filter(r => r.serial_number).map(r => r.asset_id));
       return true;
     } catch (error) {
   const msg = error?.message || '';

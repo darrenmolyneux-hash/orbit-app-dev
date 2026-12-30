@@ -1,0 +1,8 @@
+UPDATE assets a
+SET model = m.model_id,
+    weight_kg = COALESCE(a.weight_kg, m.weight)
+FROM models m
+WHERE a.asset_id = {{Number(this.params.asset_id)}}
+  AND m.model_id = {{Number(this.params.model_id)}}
+  AND m.make_id = a.make
+RETURNING a.asset_id, m.model_name;

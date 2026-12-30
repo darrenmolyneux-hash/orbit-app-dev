@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "SELECT \n  a.asset_id,\n  a.needs_review,\n  a.asset_ref,\n  a.serial_number,\n  a.data_bearing,\n  it.item_type_name AS item_type,\n  mk.make_name AS make,\n  mo.model_name AS model\nFROM assets a\nLEFT JOIN item_types it ON it.item_type_id = a.item_type\nLEFT JOIN makes mk ON mk.make_id = a.make\nLEFT JOIN models mo ON mo.model_id = a.model\nWHERE a.collection_id = {{ Number(appsmith.URL.queryParams.collectionId) }}\nORDER BY a.asset_id DESC;",
+      "body": "SELECT \n  a.asset_id,\n  a.needs_review,\n  a.asset_ref,\n  a.serial_number,\n  a.data_bearing,\n  a.mdm_status,\n  a.fmi_status,\n  a.dep_status,\n  a.lock_checked_at,\n  (mk.make_name ILIKE 'apple%') AS is_apple,\n  it.item_type_name AS item_type,\n  mk.make_name AS make,\n  mo.model_name AS model,\n  a.make AS make_id,\n  a.model AS model_id,\n  CASE WHEN a.model IS NULL THEN (SELECT json_agg(json_build_object('id', m.model_id, 'name', m.model_name) ORDER BY m.model_name) FROM models m WHERE m.make_id = a.make) END AS model_options\nFROM assets a\nLEFT JOIN item_types it ON it.item_type_id = a.item_type\nLEFT JOIN makes mk ON mk.make_id = a.make\nLEFT JOIN models mo ON mo.model_id = a.model\nWHERE a.collection_id = {{ Number(appsmith.URL.queryParams.collectionId) }}\nORDER BY a.asset_id DESC;\n",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [

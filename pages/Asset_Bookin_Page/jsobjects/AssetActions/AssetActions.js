@@ -13,6 +13,8 @@ export default {
       });
       await qry_booked_assets.run();
       showAlert('Serial number updated', 'success');
+      // Apple items: run the SickW full check now the serial is in (background; only once per asset)
+      if (serial) AppleCheck.checkMany([id]);
     } catch (error) {
       const msg = error?.message || '';
       if (msg.includes('idx_assets_serial_unique') || msg.includes('duplicate key')) {
@@ -20,6 +22,18 @@ export default {
       } else {
         showAlert('Failed to update serial — ' + (msg || 'unknown error'), 'error');
       }
+    }
+  },
+  onModelEdited: async () => {
+    try {
+      const id = Custom4.model.editedModelAssetId;
+      const modelId = Custom4.model.editedModelId;
+      const res = await qry_asset_model_update.run({ asset_id: id, model_id: modelId });
+      if (!res || !res.length) { showAlert('That model is not set up for this make', 'warning'); return; }
+      await qry_booked_assets.run();
+      showAlert('Model set to ' + res[0].model_name, 'success');
+    } catch (error) {
+      showAlert('Failed to set model — ' + (error?.message || 'unknown error'), 'error');
     }
   },
   clearAutoSelect: async () => {

@@ -1,0 +1,6 @@
+SELECT a.asset_id, a.asset_ref, a.serial_number, a.status_id, a.dep_status,
+       a.cpu, a.ram, a.hdd, a.graphics, mk.make_name,
+       EXISTS (SELECT 1 FROM sickw_checks sc WHERE sc.asset_id = a.asset_id AND sc.check_type = 'full') AS has_full_check
+FROM assets a
+LEFT JOIN makes mk ON mk.make_id = a.make
+WHERE a.asset_id = {{Number(this.params.assetId)}};

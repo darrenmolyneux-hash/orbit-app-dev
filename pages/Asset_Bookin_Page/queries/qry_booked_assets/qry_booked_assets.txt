@@ -4,9 +4,17 @@ SELECT
   a.asset_ref,
   a.serial_number,
   a.data_bearing,
+  a.mdm_status,
+  a.fmi_status,
+  a.dep_status,
+  a.lock_checked_at,
+  (mk.make_name ILIKE 'apple%') AS is_apple,
   it.item_type_name AS item_type,
   mk.make_name AS make,
-  mo.model_name AS model
+  mo.model_name AS model,
+  a.make AS make_id,
+  a.model AS model_id,
+  CASE WHEN a.model IS NULL THEN (SELECT json_agg(json_build_object('id', m.model_id, 'name', m.model_name) ORDER BY m.model_name) FROM models m WHERE m.make_id = a.make) END AS model_options
 FROM assets a
 LEFT JOIN item_types it ON it.item_type_id = a.item_type
 LEFT JOIN makes mk ON mk.make_id = a.make
