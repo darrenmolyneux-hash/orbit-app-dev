@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "SELECT a.asset_id, a.asset_ref, a.serial_number, a.status_id, a.dep_status,\n       a.cpu, a.ram, a.hdd, a.graphics, mk.make_name,\n       EXISTS (SELECT 1 FROM sickw_checks sc WHERE sc.asset_id = a.asset_id AND sc.check_type = 'full') AS has_full_check\nFROM assets a\nLEFT JOIN makes mk ON mk.make_id = a.make\nWHERE a.asset_id = {{Number(this.params.assetId)}};\n",
+      "body": "SELECT a.asset_id, a.asset_ref, a.serial_number, a.status_id, a.dep_status,\n       a.cpu, a.ram, a.hdd, a.graphics, mk.make_name,\n       EXISTS (SELECT 1 FROM sickw_checks sc WHERE sc.asset_id = a.asset_id AND sc.check_type = 'full') AS has_full_check,\n       (SELECT sc.cost_usd FROM sickw_checks sc WHERE sc.service_id = '146' AND NOT sc.from_history AND sc.cost_usd > 0 ORDER BY sc.checked_at DESC LIMIT 1) AS last_price\nFROM assets a\nLEFT JOIN makes mk ON mk.make_id = a.make\nWHERE a.asset_id = {{Number(this.params.assetId)}};\n",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [

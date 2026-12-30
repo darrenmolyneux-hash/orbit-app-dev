@@ -1,13 +1,24 @@
 export default {
-	// Runs the full SickW Apple check (locks + spec, $0.60) automatically at booking-in.
+	// Runs the full SickW Apple check (locks + spec) automatically at booking-in. The price is measured from the SickW balance.
 	// Called with asset ids after an asset is added or a serial is entered. Runs in the background.
 	FULL: { id: '146', usd: 0.60, label: 'Full Apple check (locks + spec)' },
 	CTO: 'CTO - Confirm',
 	FALLBACK_RATE: 0.78,
 	ST: { NO_LOCKS: 27, MDM_OFF_DEP_ON: 28, MDM: 8, ICLOUD: 10, MDM_DEP_ON: 29, BOTH: 30 },
 
+	// One check at a time, so each balance difference belongs to one check. The caller doesn't wait, so booking carries on.
 	checkMany: async (ids) => {
-		(ids || []).filter(Boolean).forEach(id => { AppleCheck.checkOne(Number(id)); }); // not awaited: booking carries on
+		for (const id of (ids || []).filter(Boolean)) await AppleCheck.checkOne(Number(id));
+	},
+
+	// Waits while another check (from an earlier serial or add) is paying, then takes its turn.
+	takeTurn: async () => {
+		for (let i = 0; i < 90; i++) {
+			const busy = appsmith.store.sickwBusy;
+			if (!busy || Date.now() - busy > 120000) break;
+			await new Promise(r => setTimeout(r, 1000));
+		}
+		await storeValue('sickwBusy', Date.now());
 	},
 
 	setPending: async (id, on) => {
@@ -26,8 +37,11 @@ export default {
 		const svc = AppleCheck.FULL;
 		await AppleCheck.setPending(assetId, true);
 		await qry_booked_assets.run();
+		let before = null, after = null, turn = false;
 		try {
 			let reused = false;
+			await AppleCheck.takeTurn(); turn = true;
+			before = await AppleCheck.balance();
 			let reply = AppleCheck.readReply(await qry_sickw_check.run({ serial: serial, service: svc.id }));
 			if (reply.code === 'R02') {
 				const hist = AppleCheck.readReply(await qry_sickw_history.run({ serial: serial }));
@@ -38,8 +52,13 @@ export default {
 			const result = AppleCheck.toResult(reply, 'full');
 			if (result.fatal || !result.ok) { showAlert((a.asset_ref || serial) + ': SickW check failed: ' + result.message, 'error'); return; }
 
+			if (!reused) after = await AppleCheck.balance();
+			await storeValue('sickwBusy', null); turn = false;
+			const diff = before != null && after != null ? Math.round((before - after) * 100) / 100 : null;
+			const exact = diff != null && diff > 0 && diff < 20;
+			const usd = reused ? 0 : exact ? diff : (Number(a.last_price) > 0 ? Number(a.last_price) : svc.usd);
 			const rate = reused ? 0 : await AppleCheck.usdToGbp();
-			const costGbp = reused ? 0 : Math.round(svc.usd * rate * 100) / 100;
+			const costGbp = reused ? 0 : Math.round(usd * rate * 100) / 100;
 			const dep = result.dep || a.dep_status || '';
 			const spec = result.spec || {};
 			Object.keys(spec).forEach(k => { if (spec[k] === AppleCheck.CTO && String(a[k] || '').trim()) delete spec[k]; });
@@ -48,21 +67,34 @@ export default {
 				asset_id: assetId, serial: serial, type: 'full', service: svc.id,
 				mdm: result.mdm, fmi: result.fmi, dep: result.dep || '', spec: spec,
 				text: reply.text.slice(0, 4000),
-				cost_usd: reused ? 0 : svc.usd, rate: rate, cost_gbp: costGbp, from_history: reused,
-				fee_desc: 'SickW ' + svc.label + ' ($' + svc.usd.toFixed(2) + ' at ' + rate.toFixed(4) + ')',
+				cost_usd: usd, rate: rate, cost_gbp: costGbp, from_history: reused,
+				fee_desc: 'SickW ' + svc.label + ' ($' + usd.toFixed(2) + (exact ? '' : ' est.') + ' at ' + rate.toFixed(4) + ')',
 				want_status: AppleCheck.wantedStatus(result.mdm, result.fmi, dep),
 				user: appsmith.store.userName || appsmith.user.email || ''
 			} });
 
 			const locked = result.mdm === 'ON' || result.fmi === 'ON';
 			showAlert((a.asset_ref || serial) + ': ' + (locked ? 'LOCKS YES – apply blue sticker' : 'No locks') +
-				' (MDM ' + result.mdm + ', FMI ' + result.fmi + (dep ? ', DEP ' + dep : '') + ')', locked ? 'warning' : 'success');
+				' (MDM ' + result.mdm + ', FMI ' + result.fmi + (dep ? ', DEP ' + dep : '') + ')' +
+				(reused ? '' : ' · $' + usd.toFixed(2) + (exact ? '' : ' est.')) + (after != null ? ' · balance $' + after.toFixed(2) : ''), locked ? 'warning' : 'success');
 		} catch (e) {
 			showAlert((a.asset_ref || serial) + ': SickW check failed: ' + e.message, 'error');
 		} finally {
+			if (turn) await storeValue('sickwBusy', null);
 			await AppleCheck.setPending(assetId, false);
 			await qry_booked_assets.run();
 		}
+	},
+
+	// SickW account balance in dollars (free call), or null if it can't be read.
+	balance: async () => {
+		try {
+			const r = await qry_sickw_balance.run();
+			if (r && typeof r === 'object' && r.balance != null) return Number(String(r.balance).replace(/[^\d.-]/g, ''));
+			const s = (typeof r === 'string' ? r : JSON.stringify(r || '')).replace(/<[^>]*>/g, ' ');
+			const m = s.match(/-?\d+(?:\.\d+)?/);
+			return m ? Number(m[0]) : null;
+		} catch (e) { return null; }
 	},
 
 	usdToGbp: async () => {

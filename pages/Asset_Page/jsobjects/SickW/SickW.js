@@ -1,5 +1,5 @@
 export default {
-	// SickW services. Prices are SickW's, in US dollars.
+	// SickW services. usd is only a fallback: the real price is measured from the SickW balance on each check.
 	SERVICES: {
 		full: { id: '146', usd: 0.60, label: 'Full Apple check (locks + spec)' }, // APPLE GSX & SOLDBY PREMIUM - PROMO
 		lock: { id: '40', usd: 0.20, label: 'Lock recheck' }                      // APPLE MDM & iCLOUD STATUS
@@ -35,7 +35,9 @@ export default {
 					return;
 				}
 			}
+			let before = null, after = null;
 			if (!reply) {
+				before = await SickW.balance();
 				const raw = await qry_sickw_check.run({ serial: serial, service: svc.id });
 				reply = SickW.readReply(raw);
 				if (reply.code === 'R02') { // SickW says it was checked moments ago: get the paid result from its history
@@ -47,8 +49,13 @@ export default {
 			result = SickW.toResult(reply, type);
 			if (result.fatal || !result.ok) { showAlert('SickW: ' + result.message, 'error'); return; }
 
+			// What it really cost: SickW balance before minus after; else the last measured price; else the list price.
+			if (!reused) after = await SickW.balance();
+			const diff = before != null && after != null ? Math.round((before - after) * 100) / 100 : null;
+			const exact = diff != null && diff > 0 && diff < 20;
+			const usd = reused ? 0 : exact ? diff : SickW.priceFor(svc);
 			const rate = reused ? 0 : await SickW.usdToGbp();
-			const costGbp = reused ? 0 : Math.round(svc.usd * rate * 100) / 100;
+			const costGbp = reused ? 0 : Math.round(usd * rate * 100) / 100;
 			const dep = result.dep || asset.dep_status || ''; // the lock recheck does not report DEP, so keep the last known
 			const spec = type === 'full' ? (result.spec || {}) : {};
 			// Never replace something already entered with the CTO flag.
@@ -58,8 +65,8 @@ export default {
 				asset_id: asset.asset_id, serial: serial, type: type, service: svc.id,
 				mdm: result.mdm, fmi: result.fmi, dep: result.dep || '', spec: spec,
 				text: reply.text.slice(0, 4000),
-				cost_usd: reused ? 0 : svc.usd, rate: reused ? 0 : rate, cost_gbp: costGbp, from_history: reused,
-				fee_desc: 'SickW ' + svc.label + ' ($' + svc.usd.toFixed(2) + ' at ' + rate.toFixed(4) + ')',
+				cost_usd: usd, rate: reused ? 0 : rate, cost_gbp: costGbp, from_history: reused,
+				fee_desc: 'SickW ' + svc.label + ' ($' + usd.toFixed(2) + (exact ? '' : ' est.') + ' at ' + rate.toFixed(4) + ')',
 				user: appsmith.store.userName || appsmith.user.email || ''
 			} });
 
@@ -80,11 +87,29 @@ export default {
 			await qry_GetAssetById.run();
 			const words = 'MDM ' + result.mdm + ', FMI ' + result.fmi + (dep ? ', DEP ' + dep : '');
 			showAlert((reused ? 'Reused recent check (no charge): ' : 'SickW: ') + words +
-				(reused ? '' : ' — £' + costGbp.toFixed(2)) + '.' + statusNote,
+				(reused ? '' : ' — £' + costGbp.toFixed(2) + ' ($' + usd.toFixed(2) + (exact ? '' : ' est.') + ')') + '.' + statusNote +
+				(after != null ? ' SickW balance $' + after.toFixed(2) + '.' : ''),
 				result.mdm === 'ON' || result.fmi === 'ON' ? 'warning' : 'success');
 		} catch (e) {
 			showAlert('SickW check failed: ' + e.message, 'error');
 		}
+	},
+
+	// SickW account balance in dollars (free call), or null if it can't be read.
+	balance: async () => {
+		try {
+			const r = await qry_sickw_balance.run();
+			if (r && typeof r === 'object' && r.balance != null) return Number(String(r.balance).replace(/[^\d.-]/g, ''));
+			const s = (typeof r === 'string' ? r : JSON.stringify(r || '')).replace(/<[^>]*>/g, ' ');
+			const m = s.match(/-?\d+(?:\.\d+)?/);
+			return m ? Number(m[0]) : null;
+		} catch (e) { return null; }
+	},
+
+	// Last price actually paid for a service (from earlier checks), else the list price.
+	priceFor: (svc) => {
+		const p = Number(qry_GetAssetById.data?.[0]?.sickw_prices?.[svc.id]);
+		return p > 0 ? p : svc.usd;
 	},
 
 	usdToGbp: async () => {
@@ -220,7 +245,7 @@ export default {
 		else out.model = SickW.aNumber(desc, out, name2 + ' ' + lines.join(' '), name);
 		Object.keys(out).forEach(k => { if (!out[k]) delete out[k]; });
 		// Built-to-order (CTO) Macs: SickW gives no component list, so flag what still needs checking by hand.
-		if (/\bCTO\b/.test(desc)) ['cpu', 'ram', 'hdd', 'graphics'].forEach(k => { if (!out[k]) out[k] = SickW.CTO; });
+		if (/\bCTO\b/.test(desc)) ['ram', 'hdd'].forEach(k => { if (!out[k]) out[k] = SickW.CTO; });
 		return out;
 	},
 
