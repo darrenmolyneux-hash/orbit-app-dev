@@ -1,14 +1,11 @@
 {
-  "accentColor": "{{appsmith.theme.colors.primaryColor}}",
+  "accentColor": "#04CD82",
   "alignWidget": "LEFT",
   "animateLoading": true,
   "bottomRow": 13,
   "boxShadow": "none",
   "defaultSwitchState": "{{\n  (qry_GetAssetById.data?.[0]?.ram || \"\").trim().toLowerCase() === \"no ram\"\n}}",
   "dynamicBindingPathList": [
-    {
-      "key": "accentColor"
-    },
     {
       "key": "defaultSwitchState"
     },

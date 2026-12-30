@@ -1,0 +1,81 @@
+WITH j AS (SELECT {{JSON.stringify(this.params.p)}}::jsonb AS j),
+meta AS (
+  SELECT (j->>'asset_id')::int AS asset_id,
+         j->>'user' AS usr,
+         (j->>'user') || ' | ' || to_char(now(), 'YYYY-MM-DD"T"HH24:MI:SS') AS sig
+  FROM j
+),
+base AS (
+  SELECT COALESCE(MAX(CAST(SUBSTRING(part_ref FROM 5) AS INT)), 0) AS n
+  FROM harvested_parts WHERE part_ref ~ '^PRT-[0-9]+$'
+),
+r AS (
+  SELECT e.ord,
+         NULLIF(e.v->>'assessment_id', '')::int AS assessment_id,
+         (e.v->>'part_type_id')::int AS part_type_id,
+         NULLIF(trim(e.v->>'serial'), '') AS serial,
+         e.v->>'grade' AS grade,
+         NULLIF(trim(e.v->>'notes'), '') AS notes,
+         e.v->>'dest_type' AS dest_type,
+         (e.v->>'dest_location_id')::int AS dest_location_id,
+         COALESCE((e.v->>'is_battery')::boolean, false) AS is_battery,
+         COALESCE((e.v->>'c1')::boolean, false) AS c1,
+         COALESCE((e.v->>'c2')::boolean, false) AS c2,
+         COALESCE((e.v->>'c3')::boolean, false) AS c3,
+         COALESCE((e.v->>'c4')::boolean, false) AS c4,
+         COALESCE((e.v->>'c5')::boolean, false) AS c5,
+         COALESCE((e.v->>'c6')::boolean, false) AS c6,
+         NULLIF(e.v->>'voltage', '')::numeric AS voltage,
+         'PRT-' || LPAD((b.n + e.ord)::text, 5, '0') AS ref
+  FROM j, base b, jsonb_array_elements(j.j->'parts') WITH ORDINALITY AS e(v, ord)
+),
+ins AS (
+  INSERT INTO harvested_parts (
+    part_ref, source_asset_id, part_type_id, part_make, part_model, serial_number,
+    condition_grade, is_battery, removed_by, removed_at, removal_notes, technician_signature,
+    destination_type, current_location_id, date_added_to_stock, disposition_due, status,
+    is_salvageable, fully_serialised, assessed_by, assessed_at
+  )
+  SELECT r.ref, m.asset_id, r.part_type_id, mk.make_name, mo.model_name, r.serial,
+         r.grade, (r.is_battery OR COALESCE(pt.is_battery, false)), m.usr, now(), r.notes, m.sig,
+         r.dest_type, r.dest_location_id, now(), (CURRENT_DATE + INTERVAL '12 months')::date,
+         CASE WHEN r.dest_type = 'stock' THEN 'in_stock' ELSE 'scrapped' END,
+         r.dest_type = 'stock', r.serial IS NOT NULL, m.usr, now()
+  FROM r
+  CROSS JOIN meta m
+  JOIN assets a ON a.asset_id = m.asset_id AND a.status_id IN (13, 14, 15, 24, 25)
+  LEFT JOIN makes mk ON mk.make_id = a.make
+  LEFT JOIN models mo ON mo.model_id = a.model
+  LEFT JOIN part_types pt ON pt.part_type_id = r.part_type_id
+  RETURNING id, part_ref, part_type_id
+),
+pia AS (
+  INSERT INTO pre_inventory_assessments (asset_id, part_type_id, is_salvageable, assessed_by, assessed_at, harvested_part_id, notes)
+  SELECT DISTINCT ON (i.part_type_id) m.asset_id, i.part_type_id, r.dest_type = 'stock', m.usr, now(), i.id, 'Added at removal'
+  FROM ins i JOIN r ON r.ref = i.part_ref CROSS JOIN meta m
+  ORDER BY i.part_type_id, i.id
+  ON CONFLICT (asset_id, part_type_id)
+  DO UPDATE SET harvested_part_id = COALESCE(pre_inventory_assessments.harvested_part_id, EXCLUDED.harvested_part_id)
+  RETURNING id
+),
+aud AS (
+  INSERT INTO parts_audit_log (part_id, action, movement_type, from_asset_id, to_location_id, performed_by,
+                               condition_at_movement, notes, technician_signature, created_at)
+  SELECT i.id, 'harvest', CASE WHEN r.dest_type = 'stock' THEN 'harvest' ELSE 'asset_to_scrap' END, m.asset_id, r.dest_location_id, m.usr, r.grade, r.notes, m.sig, now()
+  FROM ins i JOIN r ON r.ref = i.part_ref CROSS JOIN meta m
+  ORDER BY r.ord
+  RETURNING id, part_id
+),
+bat AS (
+  INSERT INTO battery_inspections (audit_log_id, part_id, check_no_swelling, check_no_leakage, check_no_physical_damage,
+                                   check_voltage_measured, voltage_reading_v, check_fire_safe_storage,
+                                   check_weee_stream_confirmed, inspected_by, technician_signature)
+  SELECT au.id, au.part_id, r.c1, r.c2, r.c3, r.c4, r.voltage, r.c5, r.c6, m.usr, m.sig
+  FROM aud au JOIN ins i ON i.id = au.part_id JOIN r ON r.ref = i.part_ref CROSS JOIN meta m
+  WHERE r.is_battery
+  RETURNING id
+)
+SELECT i.id, i.part_ref,
+       (SELECT count(*) FROM pia) AS linked,
+       (SELECT count(*) FROM bat) AS battery_checks
+FROM ins i ORDER BY i.part_ref;

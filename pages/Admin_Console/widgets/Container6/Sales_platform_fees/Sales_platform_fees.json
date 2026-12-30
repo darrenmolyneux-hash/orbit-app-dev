@@ -1,5 +1,5 @@
 {
-  "accentColor": "{{appsmith.theme.colors.primaryColor}}",
+  "accentColor": "#0B0A2E",
   "animateLoading": true,
   "backgroundColor": "#FFFFFF",
   "borderColor": "{{appsmith.theme.colors.backgroundColor}}",
@@ -283,9 +283,6 @@
   ],
   "defaultTab": "",
   "dynamicBindingPathList": [
-    {
-      "key": "accentColor"
-    },
     {
       "key": "borderRadius"
     },

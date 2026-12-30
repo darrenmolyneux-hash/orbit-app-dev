@@ -1,17 +1,11 @@
 {
-  "accentColor": "{{appsmith.theme.colors.primaryColor}}",
+  "accentColor": "#019EC5",
   "animateLoading": true,
-  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "borderRadius": "10px",
   "bottomRow": 4,
   "boxShadow": "none",
   "defaultOptionValue": "GREEN",
   "dynamicBindingPathList": [
-    {
-      "key": "accentColor"
-    },
-    {
-      "key": "borderRadius"
-    },
     {
       "key": "sourceData"
     }
@@ -44,9 +38,9 @@
   "key": "u723au5pz5",
   "labelAlignment": "left",
   "labelPosition": "Left",
-  "labelText": "Search Model",
+  "labelText": "",
   "labelTextSize": "0.875rem",
-  "labelWidth": 5,
+  "labelWidth": 0,
   "leftColumn": 1,
   "maxDynamicHeight": 9000,
   "minDynamicHeight": 4,
@@ -66,7 +60,7 @@
   "placeholderText": "Search for a model",
   "renderMode": "CANVAS",
   "responsiveBehavior": "fill",
-  "rightColumn": 21,
+  "rightColumn": 30,
   "serverSideFiltering": true,
   "sourceData": "{{(Q_ModelSuggestions.data || []).map(d => ({label: d.model_name, value: d.model_id}))}}",
   "topRow": 0,

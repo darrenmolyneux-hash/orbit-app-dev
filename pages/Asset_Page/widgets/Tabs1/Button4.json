@@ -1,18 +1,12 @@
 {
   "animateLoading": "{{ BlanccoSearch.isLoading }}",
-  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "borderRadius": "999px",
   "bottomRow": 9,
   "boxShadow": "none",
-  "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+  "buttonColor": "#0B0A2E",
   "buttonVariant": "SECONDARY",
   "disabledWhenInvalid": false,
   "dynamicBindingPathList": [
-    {
-      "key": "buttonColor"
-    },
-    {
-      "key": "borderRadius"
-    },
     {
       "key": "animateLoading"
     }
@@ -35,7 +29,7 @@
   "isLoading": false,
   "isVisible": true,
   "key": "5vi8ume5qa",
-  "leftColumn": 21,
+  "leftColumn": 24,
   "minWidth": 120,
   "mobileBottomRow": 51,
   "mobileLeftColumn": 21,

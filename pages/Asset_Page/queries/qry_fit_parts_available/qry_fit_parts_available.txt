@@ -1,0 +1,38 @@
+WITH me AS (
+  SELECT a.asset_id, a.make, a.model, mk.make_name, mo.model_name
+  FROM assets a
+  LEFT JOIN makes mk ON mk.make_id = a.make
+  LEFT JOIN models mo ON mo.model_id = a.model
+  WHERE a.asset_id = {{Number(appsmith.URL.queryParams.asset_id)}}
+)
+SELECT * FROM (
+  SELECT 'stock' AS kind, hp.id AS part_id, NULL::int AS donor_pia_id, hp.part_type_id,
+         pt.name AS part_type, COALESCE(pt.is_battery, hp.is_battery, false) AS is_battery,
+         COALESCE(pt.serial_expected, true) AS serial_expected,
+         COALESCE(mk.make_name, hp.part_make) AS make, COALESCE(mo.model_name, hp.part_model) AS model,
+         src.asset_ref AS donor_ref, hp.serial_number, hp.condition_grade, hp.part_cost,
+         l.location_code,
+         COALESCE(src.model = me.model, lower(hp.part_model) = lower(me.model_name), false) AS same_model,
+         COALESCE(src.make = me.make, lower(hp.part_make) = lower(me.make_name), false) AS same_make
+  FROM harvested_parts hp
+  CROSS JOIN me
+  LEFT JOIN part_types pt ON pt.part_type_id = hp.part_type_id
+  LEFT JOIN assets src ON src.asset_id = hp.source_asset_id
+  LEFT JOIN makes mk ON mk.make_id = src.make
+  LEFT JOIN models mo ON mo.model_id = src.model
+  LEFT JOIN locations l ON l.location_id = hp.current_location_id
+  WHERE hp.status = 'in_stock' AND COALESCE(hp.source_asset_id, 0) <> me.asset_id
+  UNION ALL
+  SELECT 'donor', NULL, pia.id, pia.part_type_id, pt.name, COALESCE(pt.is_battery, false),
+         COALESCE(pt.serial_expected, true), mk.make_name, mo.model_name, src.asset_ref,
+         NULL, NULL, NULL, NULL,
+         COALESCE(src.model = me.model, false), COALESCE(src.make = me.make, false)
+  FROM pre_inventory_assessments pia
+  CROSS JOIN me
+  JOIN part_types pt ON pt.part_type_id = pia.part_type_id
+  JOIN assets src ON src.asset_id = pia.asset_id
+  LEFT JOIN makes mk ON mk.make_id = src.make
+  LEFT JOIN models mo ON mo.model_id = src.model
+  WHERE pia.harvested_part_id IS NULL AND pia.is_salvageable AND pia.asset_id <> me.asset_id
+) x
+ORDER BY same_model DESC, same_make DESC, kind DESC, part_type;

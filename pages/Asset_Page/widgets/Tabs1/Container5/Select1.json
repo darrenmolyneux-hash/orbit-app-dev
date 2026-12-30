@@ -1,18 +1,11 @@
 {
-  "accentColor": "{{appsmith.theme.colors.primaryColor}}",
+  "accentColor": "#019EC5",
   "animateLoading": true,
-  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "borderRadius": "10px",
   "bottomRow": 58,
   "boxShadow": "none",
   "defaultOptionValue": "GREEN",
-  "dynamicBindingPathList": [
-    {
-      "key": "accentColor"
-    },
-    {
-      "key": "borderRadius"
-    }
-  ],
+  "dynamicBindingPathList": [],
   "dynamicHeight": "FIXED",
   "dynamicPropertyPathList": [
     {
@@ -42,8 +35,8 @@
   "needsErrorInfo": false,
   "optionLabel": "name",
   "optionValue": "code",
-  "originalBottomRow": 56,
-  "originalTopRow": 52,
+  "originalBottomRow": 58,
+  "originalTopRow": 54,
   "parentColumnSpace": 4.7841796875,
   "parentId": "q34ac66bp9",
   "parentRowSpace": 10,

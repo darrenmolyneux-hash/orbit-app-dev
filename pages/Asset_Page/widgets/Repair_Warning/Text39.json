@@ -43,7 +43,7 @@
   "responsiveBehavior": "fill",
   "rightColumn": 63,
   "shouldTruncate": false,
-  "text": "{{qry_GetAssetById.data[0].make_name + ' ' + qry_GetAssetById.data[0].model_name + ' (' + qry_GetAssetById.data[0].asset_ref + ') will be marked as In Repair. You will be prompted to search for and add a part to this asset.'}}",
+  "text": "{{qry_GetAssetById.data[0].make_name + ' ' + qry_GetAssetById.data[0].model_name + ' (' + qry_GetAssetById.data[0].asset_ref + ') will be marked as In Repair. You will be taken to Add parts to fit a part from stock or request one.'}}",
   "textAlign": "CENTER",
   "textColor": "#231F20",
   "topRow": 5,

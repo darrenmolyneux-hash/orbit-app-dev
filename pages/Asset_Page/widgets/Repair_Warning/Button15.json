@@ -37,7 +37,7 @@
   "mobileRightColumn": 63,
   "mobileTopRow": 18,
   "needsErrorInfo": false,
-  "onClick": "{{AssetActions.confirmRepair()}}",
+  "onClick": "{{ (async () => { try { const prev = qry_GetAssetById.data[0]?.status_id; await UpdateAssetStatus.run(); await InsertAssetAuditLog.run({ fieldName: 'status', oldValue: prev ?? '—', newValue: Custom5.model.selectedStatusId }); await qry_insert_status_history.run(); closeModal('Repair_Warning'); storeValue('pending_status_id', null); await qry_GetAssetById.run(); storeValue('assetTab', { id: appsmith.URL.queryParams.asset_id, tab: 'Add parts', at: Date.now() }, false); qry_get_asset_parts_combined.run(); qry_get_installed_parts.run(); qry_fit_parts_available.run(); qry_parts_orders.run(); qry_part_types_list.run(); showAlert('Asset marked as In Repair. Fit a part from stock or raise a request below.', 'success'); } catch (err) { showAlert('Error: ' + err.message, 'error'); } })() }}",
   "originalBottomRow": 23,
   "originalTopRow": 19,
   "parentId": "1ut5fwuzmt",

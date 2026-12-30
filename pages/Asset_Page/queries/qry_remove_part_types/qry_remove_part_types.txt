@@ -1,0 +1,9 @@
+SELECT pt.part_type_id, pt.name, pt.is_battery, pt.serial_expected,
+       EXISTS (
+         SELECT 1 FROM part_type_item_types ptit
+         JOIN assets a ON a.item_type = ptit.item_type_id
+         WHERE ptit.part_type_id = pt.part_type_id
+           AND a.asset_id = {{Number(appsmith.URL.queryParams.asset_id)}}
+       ) AS for_this_item
+FROM part_types pt
+ORDER BY for_this_item DESC, pt.name;

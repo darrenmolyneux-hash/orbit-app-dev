@@ -1,14 +1,11 @@
 {
-  "accentColor": "{{appsmith.theme.colors.primaryColor}}",
+  "accentColor": "#04CD82",
   "alignWidget": "LEFT",
   "animateLoading": true,
   "bottomRow": 18,
   "boxShadow": "none",
   "defaultSwitchState": "{{\n  [\"no hard drive\", \"no hdd\"].includes(\n    (qry_GetAssetById.data?.[0]?.hdd || \"\").trim().toLowerCase()\n  )\n}}",
   "dynamicBindingPathList": [
-    {
-      "key": "accentColor"
-    },
     {
       "key": "defaultSwitchState"
     },

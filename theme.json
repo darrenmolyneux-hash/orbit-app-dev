@@ -40,17 +40,17 @@
   "name": "Classic",
   "properties": {
     "borderRadius": {
-      "appBorderRadius": "0.375rem"
+      "appBorderRadius": "0.625rem"
     },
     "boxShadow": {
-      "appBoxShadow": "0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)"
+      "appBoxShadow": "none"
     },
     "colors": {
-      "backgroundColor": "#ffffff",
-      "primaryColor": "#5DC987"
+      "backgroundColor": "#F5F7FA",
+      "primaryColor": "#0B0A2E"
     },
     "fontFamily": {
-      "appFont": "System Default"
+      "appFont": "Inter"
     }
   },
   "stylesheet": {

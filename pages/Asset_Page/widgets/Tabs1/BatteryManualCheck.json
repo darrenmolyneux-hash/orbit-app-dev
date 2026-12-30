@@ -1,0 +1,41 @@
+{
+  "accentColor": "#04CD82",
+  "alignWidget": "LEFT",
+  "animateLoading": true,
+  "borderRadius": "4px",
+  "bottomRow": 48,
+  "defaultCheckedState": "{{ qry_GetAssetById.data?.[0]?.battery_health_manual !== null && qry_GetAssetById.data?.[0]?.battery_health_manual !== undefined }}",
+  "dynamicBindingPathList": [
+    {
+      "key": "defaultCheckedState"
+    }
+  ],
+  "dynamicPropertyPathList": [],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onCheckChange"
+    }
+  ],
+  "isDisabled": false,
+  "isLoading": false,
+  "isRequired": false,
+  "isVisible": true,
+  "key": "1wvn9eq6rl",
+  "label": "Enter battery health manually",
+  "labelPosition": "Right",
+  "labelTextSize": "0.875rem",
+  "leftColumn": 1,
+  "minWidth": 450,
+  "onCheckChange": "{{ BatteryManualCheck.isChecked ? null : qry_save_battery_manual.run({ v: null }).then(() => { showAlert('Manual battery health cleared, using Blancco again', 'info'); qry_GetAssetById.run(); }) }}",
+  "parentColumnSpace": 19.1875,
+  "parentId": "dc4v6fjacj",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "fill",
+  "rightColumn": 20,
+  "topRow": 44,
+  "type": "CHECKBOX_WIDGET",
+  "version": 1,
+  "widgetId": "qw2l7tg1tk",
+  "widgetName": "BatteryManualCheck"
+}

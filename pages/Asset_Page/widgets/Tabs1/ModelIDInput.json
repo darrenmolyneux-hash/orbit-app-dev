@@ -47,7 +47,7 @@
   "renderMode": "CANVAS",
   "resetOnSubmit": true,
   "responsiveBehavior": "fill",
-  "rightColumn": 21,
+  "rightColumn": 24,
   "showStepArrows": false,
   "topRow": 5,
   "type": "INPUT_WIDGET_V2",

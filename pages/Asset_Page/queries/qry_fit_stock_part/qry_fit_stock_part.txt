@@ -1,0 +1,36 @@
+WITH j AS (SELECT {{JSON.stringify(this.params.p)}}::jsonb AS j),
+m AS (
+  SELECT (j->>'asset_id')::int AS asset_id,
+         (j->>'part_id')::int AS part_id,
+         NULLIF(j->>'cost', '')::numeric AS cost,
+         j->>'user' AS usr,
+         (j->>'user') || ' | ' || to_char(now(), 'YYYY-MM-DD"T"HH24:MI:SS') AS sig
+  FROM j
+),
+src AS (
+  SELECT hp.id, hp.current_location_id, hp.condition_grade
+  FROM harvested_parts hp JOIN m ON hp.id = m.part_id
+  WHERE hp.status = 'in_stock'
+  FOR UPDATE OF hp
+),
+upd AS (
+  UPDATE harvested_parts hp
+  SET status = 'in_asset',
+      installed_in_asset_id = m.asset_id,
+      current_location_id = NULL,
+      date_added_to_stock = NULL,
+      destination_type = 'asset',
+      part_cost = COALESCE(m.cost, hp.part_cost)
+  FROM m, src
+  WHERE hp.id = src.id
+  RETURNING hp.id, hp.part_ref, hp.part_cost
+),
+aud AS (
+  INSERT INTO parts_audit_log (part_id, action, movement_type, from_location_id, to_asset_id, performed_by,
+                               condition_at_movement, notes, technician_signature, created_at)
+  SELECT u.id, 'stock_to_asset', 'stock_to_asset', s.current_location_id, m.asset_id, m.usr,
+         s.condition_grade, 'Fitted from stock', m.sig, now()
+  FROM upd u JOIN src s ON s.id = u.id CROSS JOIN m
+  RETURNING id
+)
+SELECT u.id, u.part_ref, u.part_cost FROM upd u;

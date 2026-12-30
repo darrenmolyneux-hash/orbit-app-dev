@@ -1,12 +1,12 @@
 {
-  "accentColor": "#1a5c3a",
+  "accentColor": "#0B0A2E",
   "animateLoading": true,
-  "backgroundColor": "#ffffff",
-  "borderColor": "#E0DEDE",
-  "borderRadius": "1.5rem",
-  "borderWidth": 1,
-  "bottomRow": 134,
-  "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
+  "backgroundColor": "#FFFFFF",
+  "borderColor": "#DDE3EE",
+  "borderRadius": "14px",
+  "borderWidth": "1",
+  "bottomRow": 137,
+  "boxShadow": "none",
   "children": [
     {
       "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
@@ -326,10 +326,10 @@
       "widgetName": "Canvas33"
     }
   ],
-  "defaultTab": "Asset",
+  "defaultTab": "{{ appsmith.store.assetTab && String(appsmith.store.assetTab.id) === String(appsmith.URL.queryParams.asset_id) ? appsmith.store.assetTab.tab : 'Asset' }}",
   "dynamicBindingPathList": [
     {
-      "key": "boxShadow"
+      "key": "defaultTab"
     }
   ],
   "dynamicHeight": "AUTO_HEIGHT",
@@ -348,7 +348,7 @@
   "isLoading": false,
   "isVisible": true,
   "key": "x8e795pw18",
-  "leftColumn": 0,
+  "leftColumn": 1,
   "maxDynamicHeight": 9000,
   "minDynamicHeight": 10,
   "minWidth": 450,
@@ -357,15 +357,15 @@
   "mobileRightColumn": 24,
   "mobileTopRow": 12,
   "needsErrorInfo": false,
-  "onTabSelected": "{{AssetActions.onTabChange()}}",
-  "originalBottomRow": 134,
-  "originalTopRow": 50,
+  "onTabSelected": "{{ (Tabs1.selectedTab === 'Remove parts' ? Promise.all([qry_get_asset_parts_combined.run(), qry_get_locations.run(), qry_repair_scraps.run(), qry_pre_inventory_summary.run(), qry_remove_part_types.run()]) : Tabs1.selectedTab === 'Add parts' ? Promise.all([qry_get_asset_parts_combined.run(), qry_get_installed_parts.run(), qry_fit_parts_available.run(), qry_parts_orders.run(), qry_part_types_list.run(), qry_scrap_locations.run()]) : null); AssetActions.onTabChange() }}",
+  "originalBottomRow": 137,
+  "originalTopRow": 53,
   "parentColumnSpace": 19.5,
   "parentId": "0",
   "parentRowSpace": 10,
   "renderMode": "CANVAS",
   "responsiveBehavior": "fill",
-  "rightColumn": 64,
+  "rightColumn": 63,
   "shouldScrollContents": true,
   "shouldShowTabs": true,
   "tabsObj": {
@@ -428,7 +428,7 @@
       "widgetId": "onlm3me0uv"
     }
   },
-  "topRow": 50,
+  "topRow": 53,
   "type": "TABS_WIDGET",
   "version": 3,
   "widgetId": "22vdiaxhm2",

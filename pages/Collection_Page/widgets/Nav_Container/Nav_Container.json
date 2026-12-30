@@ -1,10 +1,10 @@
 {
   "animateLoading": true,
-  "backgroundColor": "#05042e",
+  "backgroundColor": "#0B0A2E",
   "borderColor": "#ffffff",
-  "borderRadius": "1.5rem",
+  "borderRadius": "14px",
   "borderWidth": "0",
-  "bottomRow": 10,
+  "bottomRow": 18,
   "boxShadow": "none",
   "children": [
     {
@@ -59,7 +59,7 @@
   "isLoading": false,
   "isVisible": true,
   "key": "be0ccwwzaw",
-  "leftColumn": 0,
+  "leftColumn": 1,
   "maxDynamicHeight": 9000,
   "minDynamicHeight": 10,
   "minWidth": 450,

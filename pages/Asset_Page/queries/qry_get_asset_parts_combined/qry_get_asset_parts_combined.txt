@@ -11,6 +11,8 @@ SELECT
   hp.id AS harvested_part_id,
   hp.part_ref,
   hp.serial_number,
+  hp.part_make,
+  hp.part_model,
   hp.condition_grade,
   hp.part_cost,
   hp.removed_by,

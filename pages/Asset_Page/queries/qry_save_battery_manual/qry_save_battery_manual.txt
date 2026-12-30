@@ -1,0 +1,3 @@
+UPDATE assets SET battery_health_manual = NULLIF('{{this.params.v === null || this.params.v === undefined ? '' : String(this.params.v)}}', '')::smallint
+WHERE asset_id = {{Number(appsmith.URL.queryParams.asset_id)}}
+RETURNING asset_id, battery_health_manual;

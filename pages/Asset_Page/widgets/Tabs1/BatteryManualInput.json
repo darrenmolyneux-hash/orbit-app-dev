@@ -1,0 +1,75 @@
+{
+  "accentColor": "{{appsmith.theme.colors.primaryColor}}",
+  "animateLoading": true,
+  "autoFocus": false,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 48,
+  "boxShadow": "none",
+  "defaultText": "{{ qry_GetAssetById.data?.[0]?.battery_health_manual ?? '' }}",
+  "dynamicBindingPathList": [
+    {
+      "key": "defaultText"
+    },
+    {
+      "key": "isVisible"
+    },
+    {
+      "key": "validation"
+    },
+    {
+      "key": "accentColor"
+    },
+    {
+      "key": "borderRadius"
+    }
+  ],
+  "dynamicHeight": "FIXED",
+  "dynamicTriggerPathList": [
+    {
+      "key": "onSubmit"
+    },
+    {
+      "key": "onBlur"
+    }
+  ],
+  "errorMessage": "Enter a number from 0 to 100",
+  "iconAlign": "left",
+  "inputType": "NUMBER",
+  "isDisabled": false,
+  "isLoading": false,
+  "isRequired": false,
+  "isVisible": "{{ BatteryManualCheck.isChecked }}",
+  "key": "tyoquv0vre",
+  "label": "",
+  "labelAlignment": "left",
+  "labelPosition": "Left",
+  "labelStyle": "",
+  "labelTextSize": "0.875rem",
+  "labelWidth": 0,
+  "leftColumn": 20,
+  "maxDynamicHeight": 9000,
+  "minDynamicHeight": 4,
+  "minWidth": 450,
+  "mobileBottomRow": 36,
+  "mobileLeftColumn": 20,
+  "mobileRightColumn": 40,
+  "mobileTopRow": 29,
+  "needsErrorInfo": false,
+  "onBlur": "{{ BatteryManualInput.isValid && BatteryManualInput.text !== '' && Number(BatteryManualInput.text) !== Number(qry_GetAssetById.data?.[0]?.battery_health_manual) ? qry_save_battery_manual.run({ v: Number(BatteryManualInput.text) }).then(() => { InsertAssetAuditLog.run({ fieldName: 'Battery health (manual)', oldValue: (qry_GetAssetById.data?.[0]?.battery_health_manual ?? '—') + '', newValue: BatteryManualInput.text + '%' }); showAlert('Battery health saved: ' + BatteryManualInput.text + '%', 'success'); qry_GetAssetById.run(); }) : null }}",
+  "onSubmit": "{{ BatteryManualInput.isValid && BatteryManualInput.text !== '' && Number(BatteryManualInput.text) !== Number(qry_GetAssetById.data?.[0]?.battery_health_manual) ? qry_save_battery_manual.run({ v: Number(BatteryManualInput.text) }).then(() => { InsertAssetAuditLog.run({ fieldName: 'Battery health (manual)', oldValue: (qry_GetAssetById.data?.[0]?.battery_health_manual ?? '—') + '', newValue: BatteryManualInput.text + '%' }); showAlert('Battery health saved: ' + BatteryManualInput.text + '%', 'success'); qry_GetAssetById.run(); }) : null }}",
+  "parentColumnSpace": 14.5,
+  "parentId": "dc4v6fjacj",
+  "parentRowSpace": 10,
+  "placeholderText": "e.g. 56 (%)",
+  "renderMode": "CANVAS",
+  "resetOnSubmit": false,
+  "responsiveBehavior": "fill",
+  "rightColumn": 30,
+  "showStepArrows": false,
+  "topRow": 44,
+  "type": "INPUT_WIDGET_V2",
+  "validation": "{{ BatteryManualInput.text === '' || (Number(BatteryManualInput.text) >= 0 && Number(BatteryManualInput.text) <= 100) }}",
+  "version": 2,
+  "widgetId": "gu2wffrb73",
+  "widgetName": "BatteryManualInput"
+}

@@ -1,0 +1,73 @@
+WITH j AS (SELECT {{JSON.stringify(this.params.p)}}::jsonb AS j),
+m AS (
+  SELECT (j->>'asset_id')::int AS asset_id,
+         (j->>'donor_pia_id')::int AS pia_id,
+         NULLIF(trim(j->>'serial'), '') AS serial,
+         j->>'grade' AS grade,
+         NULLIF(j->>'cost', '')::numeric AS cost,
+         NULLIF(trim(j->>'notes'), '') AS notes,
+         COALESCE((j->>'c1')::boolean, false) AS c1,
+         COALESCE((j->>'c2')::boolean, false) AS c2,
+         COALESCE((j->>'c3')::boolean, false) AS c3,
+         COALESCE((j->>'c4')::boolean, false) AS c4,
+         COALESCE((j->>'c5')::boolean, false) AS c5,
+         COALESCE((j->>'c6')::boolean, false) AS c6,
+         NULLIF(j->>'voltage', '')::numeric AS voltage,
+         j->>'user' AS usr,
+         (j->>'user') || ' | ' || to_char(now(), 'YYYY-MM-DD"T"HH24:MI:SS') AS sig
+  FROM j
+),
+src AS (
+  SELECT pia.id AS pia_id, pia.asset_id AS donor_id, pia.part_type_id, COALESCE(pt.is_battery, false) AS is_battery
+  FROM pre_inventory_assessments pia
+  JOIN m ON pia.id = m.pia_id
+  JOIN part_types pt ON pt.part_type_id = pia.part_type_id
+  WHERE pia.harvested_part_id IS NULL
+  FOR UPDATE OF pia
+),
+base AS (
+  SELECT COALESCE(MAX(CAST(SUBSTRING(part_ref FROM 5) AS INT)), 0) AS n
+  FROM harvested_parts WHERE part_ref ~ '^PRT-[0-9]+$'
+),
+ins AS (
+  INSERT INTO harvested_parts (
+    part_ref, source_asset_id, part_type_id, part_make, part_model, serial_number, condition_grade,
+    is_battery, removed_by, removed_at, removal_notes, technician_signature, destination_type,
+    installed_in_asset_id, status, is_salvageable, fully_serialised, part_cost, assessed_by, assessed_at
+  )
+  SELECT 'PRT-' || LPAD((b.n + 1)::text, 5, '0'), s.donor_id, s.part_type_id, mk.make_name, mo.model_name,
+         m.serial, m.grade, s.is_battery, m.usr, now(), COALESCE(m.notes, 'Removed from donor and fitted'),
+         m.sig, 'asset', m.asset_id, 'in_asset', true, m.serial IS NOT NULL, m.cost, m.usr, now()
+  FROM src s
+  CROSS JOIN m
+  CROSS JOIN base b
+  JOIN assets d ON d.asset_id = s.donor_id
+  LEFT JOIN makes mk ON mk.make_id = d.make
+  LEFT JOIN models mo ON mo.model_id = d.model
+  RETURNING id, part_ref, part_cost
+),
+lnk AS (
+  UPDATE pre_inventory_assessments p
+  SET harvested_part_id = i.id
+  FROM ins i, src s
+  WHERE p.id = s.pia_id
+  RETURNING p.id
+),
+aud AS (
+  INSERT INTO parts_audit_log (part_id, action, movement_type, from_asset_id, to_asset_id, performed_by,
+                               condition_at_movement, notes, technician_signature, created_at)
+  SELECT i.id, 'donor_to_asset', 'asset_to_asset', s.donor_id, m.asset_id, m.usr, m.grade,
+         COALESCE(m.notes, 'Removed from donor and fitted'), m.sig, now()
+  FROM ins i CROSS JOIN src s CROSS JOIN m
+  RETURNING id, part_id
+),
+bat AS (
+  INSERT INTO battery_inspections (audit_log_id, part_id, check_no_swelling, check_no_leakage, check_no_physical_damage,
+                                   check_voltage_measured, voltage_reading_v, check_fire_safe_storage,
+                                   check_weee_stream_confirmed, inspected_by, technician_signature)
+  SELECT a.id, a.part_id, m.c1, m.c2, m.c3, m.c4, m.voltage, m.c5, m.c6, m.usr, m.sig
+  FROM aud a CROSS JOIN m CROSS JOIN src s
+  WHERE s.is_battery
+  RETURNING id
+)
+SELECT i.id, i.part_ref, i.part_cost, (SELECT count(*) FROM lnk) AS linked FROM ins i;
