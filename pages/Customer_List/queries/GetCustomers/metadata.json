@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "SELECT *\nFROM customers\nORDER BY customer_id DESC;\n",
+      "body": "SELECT c.*, count(*) OVER () AS total_count\nFROM customers c\nWHERE ({{this.params.f}} = 'All' OR COALESCE(c.msa_signed, '') = {{this.params.f}})\n  AND ({{this.params.q}} = '' OR c.customer_name ILIKE '%' || {{this.params.q}} || '%' OR c.dial_ref ILIKE '%' || {{this.params.q}} || '%'\n       OR c.account_manager ILIKE '%' || {{this.params.q}} || '%' OR c.msa_signed ILIKE '%' || {{this.params.q}} || '%')\nORDER BY c.customer_id DESC\nLIMIT 50 OFFSET CAST({{this.params.offset}} AS int);",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [
@@ -25,7 +25,7 @@
     "dynamicBindingPathList": [],
     "name": "GetCustomers",
     "pageId": "Customer_List",
-    "runBehaviour": "ON_PAGE_LOAD",
-    "userSetOnLoad": false
+    "runBehaviour": "MANUAL",
+    "userSetOnLoad": true
   }
 }

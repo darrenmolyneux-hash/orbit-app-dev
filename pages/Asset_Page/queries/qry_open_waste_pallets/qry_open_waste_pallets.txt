@@ -1,0 +1,5 @@
+SELECT wp.pallet_id, wp.waste_id, COALESCE(wp.waste_type, '') AS waste_type, wp.created_at,
+  (SELECT count(*) FROM pallet_items pi WHERE pi.pallet_id = wp.pallet_id AND COALESCE(pi.pallet_type, 'waste') <> 'sale') AS items
+FROM waste_pallets wp
+WHERE wp.status = 'open'
+ORDER BY wp.created_at DESC;

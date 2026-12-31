@@ -1,0 +1,11 @@
+{
+  "gitSyncId": "6b3618f2e5188895b9539ef1_c7ec407a-0536-43e6-aa8b-73ec0613d951",
+  "id": "Customer_List_CustomerPaging",
+  "unpublishedCollection": {
+    "name": "CustomerPaging",
+    "pageId": "Customer_List",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": []
+  }
+}

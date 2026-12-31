@@ -15,6 +15,7 @@ SELECT
   COALESCE(pc.total_parts_cost, 0)    AS total_parts_cost,
   EXISTS (SELECT 1 FROM sickw_checks sc WHERE sc.asset_id = a.asset_id AND sc.check_type = 'full') AS has_full_check,
   sts.status_types,
+  orbit_data_cleared(a.asset_id, a.erasure_status) AS data_cleared,
   (SELECT json_object_agg(lp.service_id, lp.cost_usd) FROM (SELECT DISTINCT ON (service_id) service_id, cost_usd FROM sickw_checks WHERE NOT from_history AND cost_usd > 0 ORDER BY service_id, checked_at DESC) lp) AS sickw_prices
 FROM assets a
 LEFT JOIN item_types it ON it.item_type_id = a.item_type

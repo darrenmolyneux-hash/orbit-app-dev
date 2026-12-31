@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "SELECT pallet_id, waste_id, waste_type, created_at\nFROM waste_pallets\nWHERE status = 'open'\nAND waste_type ILIKE '%hdd%'\nOR waste_type ILIKE '%drive%'\nOR waste_type ILIKE '%disk%'\nORDER BY created_at DESC;",
+      "body": "SELECT pallet_id, waste_id, COALESCE(waste_type, '') AS waste_type, created_at,\n  (COALESCE(waste_type, '') ~* '(hdd|drive|disk|shred)') AS is_shred\nFROM waste_pallets\nWHERE status = 'open'\nORDER BY (COALESCE(waste_type, '') ~* '(hdd|drive|disk|shred)') DESC, created_at DESC;",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [
@@ -25,7 +25,7 @@
     "dynamicBindingPathList": [],
     "name": "qry_get_open_hdd_pallets",
     "pageId": "Asset_Page",
-    "runBehaviour": "MANUAL",
+    "runBehaviour": "ON_PAGE_LOAD",
     "userSetOnLoad": true
   }
 }

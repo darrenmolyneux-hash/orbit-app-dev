@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "SELECT \n  wp.pallet_id,\n  wp.waste_id,\n  wp.status,\n  wp.waste_type,\n  wp.weight_kg,\n  wp.notes,\n  wp.created_by,\n  wp.created_at::date AS created_date,\n  wp.closed_at::date AS closed_date,\n  wb.collection_date AS collected_date,\n  dv.name AS vendor_name,\n  dv.permit_number,\n  COUNT(pi.item_id) AS item_count\nFROM waste_pallets wp\nLEFT JOIN waste_batch_pallets wbp ON wbp.pallet_id = wp.pallet_id\nLEFT JOIN waste_batches wb ON wb.batch_id = wbp.batch_id\nLEFT JOIN downstream_vendors dv ON dv.vendor_id = wb.vendor_id\nLEFT JOIN pallet_items pi ON pi.pallet_id = wp.pallet_id\nGROUP BY wp.pallet_id, wb.collection_date, dv.name, dv.permit_number\nORDER BY wp.created_at DESC;",
+      "body": "SELECT \n  wp.pallet_id,\n  wp.waste_id,\n  wp.status,\n  wp.waste_type,\n  wp.weight_kg,\n  wp.notes,\n  wp.created_by,\n  wp.created_at::date AS created_date,\n  wp.closed_at::date AS closed_date,\n  wb.collection_date AS collected_date,\n  dv.name AS vendor_name,\n  dv.permit_number,\n  COUNT(pi.item_id) AS item_count,\n  count(*) OVER () AS total_count\nFROM waste_pallets wp\nLEFT JOIN waste_batch_pallets wbp ON wbp.pallet_id = wp.pallet_id\nLEFT JOIN waste_batches wb ON wb.batch_id = wbp.batch_id\nLEFT JOIN downstream_vendors dv ON dv.vendor_id = wb.vendor_id\nLEFT JOIN pallet_items pi ON pi.pallet_id = wp.pallet_id\nWHERE ({{this.params.f}} = 'all' OR COALESCE(wp.status, 'open') = {{this.params.f}})\nGROUP BY wp.pallet_id, wb.collection_date, dv.name, dv.permit_number\nORDER BY wp.created_at DESC\nLIMIT 50 OFFSET CAST({{this.params.offset}} AS int);",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [
@@ -25,7 +25,7 @@
     "dynamicBindingPathList": [],
     "name": "qry_get_waste_pallets",
     "pageId": "Waste_Detail_Page",
-    "runBehaviour": "ON_PAGE_LOAD",
+    "runBehaviour": "MANUAL",
     "userSetOnLoad": true
   }
 }

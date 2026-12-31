@@ -1,8 +1,3 @@
 INSERT INTO waste_pallets (waste_id, waste_type, status, created_by)
-VALUES (
-  'WP-' || LPAD(NEXTVAL('waste_pallet_seq')::text, 5, '0'),
-  'HDD Shred',
-  'open',
-  '{{appsmith.store.userName}}'
-)
+VALUES ('WP-' || LPAD(NEXTVAL('waste_pallet_seq')::text, 5, '0'), 'HDD Shred', 'open', {{this.params.by}})
 RETURNING pallet_id, waste_id;

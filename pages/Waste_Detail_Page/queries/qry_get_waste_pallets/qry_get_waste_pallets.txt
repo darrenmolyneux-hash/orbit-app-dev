@@ -11,11 +11,14 @@ SELECT
   wb.collection_date AS collected_date,
   dv.name AS vendor_name,
   dv.permit_number,
-  COUNT(pi.item_id) AS item_count
+  COUNT(pi.item_id) AS item_count,
+  count(*) OVER () AS total_count
 FROM waste_pallets wp
 LEFT JOIN waste_batch_pallets wbp ON wbp.pallet_id = wp.pallet_id
 LEFT JOIN waste_batches wb ON wb.batch_id = wbp.batch_id
 LEFT JOIN downstream_vendors dv ON dv.vendor_id = wb.vendor_id
 LEFT JOIN pallet_items pi ON pi.pallet_id = wp.pallet_id
+WHERE ({{this.params.f}} = 'all' OR COALESCE(wp.status, 'open') = {{this.params.f}})
 GROUP BY wp.pallet_id, wb.collection_date, dv.name, dv.permit_number
-ORDER BY wp.created_at DESC;
+ORDER BY wp.created_at DESC
+LIMIT 50 OFFSET CAST({{this.params.offset}} AS int);

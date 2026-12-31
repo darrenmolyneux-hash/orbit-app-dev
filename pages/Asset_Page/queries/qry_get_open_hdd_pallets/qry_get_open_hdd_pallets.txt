@@ -1,7 +1,5 @@
-SELECT pallet_id, waste_id, waste_type, created_at
+SELECT pallet_id, waste_id, COALESCE(waste_type, '') AS waste_type, created_at,
+  (COALESCE(waste_type, '') ~* '(hdd|drive|disk|shred)') AS is_shred
 FROM waste_pallets
 WHERE status = 'open'
-AND waste_type ILIKE '%hdd%'
-OR waste_type ILIKE '%drive%'
-OR waste_type ILIKE '%disk%'
-ORDER BY created_at DESC;
+ORDER BY (COALESCE(waste_type, '') ~* '(hdd|drive|disk|shred)') DESC, created_at DESC;

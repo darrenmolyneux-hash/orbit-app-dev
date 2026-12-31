@@ -1,3 +1,7 @@
-SELECT *
-FROM customers
-ORDER BY customer_id DESC;
+SELECT c.*, count(*) OVER () AS total_count
+FROM customers c
+WHERE ({{this.params.f}} = 'All' OR COALESCE(c.msa_signed, '') = {{this.params.f}})
+  AND ({{this.params.q}} = '' OR c.customer_name ILIKE '%' || {{this.params.q}} || '%' OR c.dial_ref ILIKE '%' || {{this.params.q}} || '%'
+       OR c.account_manager ILIKE '%' || {{this.params.q}} || '%' OR c.msa_signed ILIKE '%' || {{this.params.q}} || '%')
+ORDER BY c.customer_id DESC
+LIMIT 50 OFFSET CAST({{this.params.offset}} AS int);

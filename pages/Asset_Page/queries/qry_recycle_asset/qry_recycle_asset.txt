@@ -1,0 +1,16 @@
+WITH ins AS (
+  INSERT INTO pallet_items (pallet_id, item_type, asset_id, description, quantity, notes, added_by, pallet_type)
+  SELECT {{Number(this.params.palletId)}}, 'asset', a.asset_id, a.asset_ref, 1, NULLIF({{this.params.notes}}, ''), {{appsmith.store.userEmail}}, 'waste'
+  FROM assets a
+  WHERE a.asset_id = {{Number(appsmith.URL.queryParams.asset_id)}}
+    AND NOT EXISTS (SELECT 1 FROM pallet_items x WHERE x.asset_id = a.asset_id AND COALESCE(x.pallet_type, 'waste') <> 'sale')
+  RETURNING item_id, asset_id
+), r1 AS (
+  INSERT INTO asset_audit_log (asset_id, field_name, old_value, new_value, changed_by, changed_at)
+  SELECT asset_id, 'Recycling reason', NULL, {{this.params.reason}}, {{appsmith.store.userEmail}}, now() FROM ins RETURNING log_id
+), r2 AS (
+  INSERT INTO asset_audit_log (asset_id, field_name, old_value, new_value, changed_by, changed_at)
+  SELECT asset_id, 'Battery check', NULL, {{this.params.battery}}, {{appsmith.store.userEmail}}, now() FROM ins
+  WHERE {{this.params.battery}} <> '' RETURNING log_id
+)
+SELECT (SELECT item_id FROM ins) AS item_id;

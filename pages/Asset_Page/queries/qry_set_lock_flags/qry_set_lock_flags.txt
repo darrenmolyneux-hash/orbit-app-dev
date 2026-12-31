@@ -1,0 +1,7 @@
+UPDATE assets SET last_changed_by = {{appsmith.store.userEmail}},
+  bios_status = COALESCE(NULLIF({{this.params.bios}}, ''), bios_status),
+  mdm_status  = COALESCE(NULLIF({{this.params.mdm}}, ''), mdm_status),
+  fmi_status  = COALESCE(NULLIF({{this.params.fmi}}, ''), fmi_status),
+  dep_status  = COALESCE(NULLIF({{this.params.dep}}, ''), dep_status)
+WHERE asset_id = {{Number(appsmith.URL.queryParams.asset_id)}}
+RETURNING status_id;

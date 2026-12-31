@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "INSERT INTO drive_shred_records (\n  asset_id, drive_serial, drive_model, drive_interface,\n  drive_capacity, shred_type, shred_by, pallet_id, notes, certificate_ref\n)\nVALUES (\n  {{Number(appsmith.URL.queryParams.asset_id)}},\n  '{{appsmith.store.shred_serial || \"\"}}',\n  '{{appsmith.store.shred_model || \"\"}}',\n  '{{appsmith.store.shred_interface || \"\"}}',\n  '{{appsmith.store.shred_capacity || \"\"}}',\n  '{{appsmith.store.shred_type || \"manual\"}}',\n  '{{appsmith.store.userName}}',\n  {{appsmith.store.shred_pallet_id || null}},\n  '{{appsmith.store.shred_notes || \"\"}}',\n  '{{appsmith.store.shred_cert_ref || \"\"}}'\n)\nRETURNING shred_id;",
+      "body": "WITH s AS (\n  INSERT INTO drive_shred_records (asset_id, drive_serial, drive_model, drive_interface, drive_capacity, shred_type, shred_by, pallet_id, notes, certificate_ref)\n  VALUES (\n    {{Number(appsmith.URL.queryParams.asset_id)}},\n    NULLIF({{this.params.serial}}, ''),\n    NULLIF({{this.params.model}}, ''),\n    NULLIF({{this.params.iface}}, ''),\n    NULLIF({{this.params.capacity}}, ''),\n    COALESCE(NULLIF({{this.params.shredType}}, ''), 'manual'),\n    {{this.params.by}},\n    NULLIF({{this.params.palletId}}, '')::int,\n    NULLIF({{this.params.notes}}, ''),\n    NULL\n  )\n  RETURNING shred_id, asset_id\n), touch AS (\n  UPDATE assets SET last_changed_by = {{this.params.by}} WHERE asset_id = (SELECT asset_id FROM s) RETURNING status_id\n)\nSELECT (SELECT shred_id FROM s) AS shred_id, (SELECT status_id FROM touch) AS status_id;",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [

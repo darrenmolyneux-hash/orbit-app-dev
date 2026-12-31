@@ -1,0 +1,9 @@
+SELECT a.asset_id, a.asset_ref, COALESCE(a.data_bearing, false) AS data_bearing,
+  orbit_data_cleared(a.asset_id, a.erasure_status) AS data_cleared,
+  EXISTS (SELECT 1 FROM harvested_parts hp JOIN part_types pt ON pt.part_type_id = hp.part_type_id
+          WHERE hp.source_asset_id = a.asset_id AND (COALESCE(hp.is_battery, false) OR pt.is_battery)) AS battery_removed,
+  (SELECT COALESCE(json_agg(json_build_object('ref', hp.part_ref, 'type', pt.name) ORDER BY hp.id), '[]'::json)
+     FROM harvested_parts hp LEFT JOIN part_types pt ON pt.part_type_id = hp.part_type_id WHERE hp.source_asset_id = a.asset_id) AS parts_removed,
+  (SELECT wp.waste_id FROM pallet_items pi JOIN waste_pallets wp ON wp.pallet_id = pi.pallet_id
+     WHERE pi.asset_id = a.asset_id AND COALESCE(pi.pallet_type, 'waste') <> 'sale' LIMIT 1) AS already_on_pallet
+FROM assets a WHERE a.asset_id = {{Number(appsmith.URL.queryParams.asset_id)}};
