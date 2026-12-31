@@ -1,0 +1,17 @@
+WITH d AS (
+  INSERT INTO orbit_devices (device_id, last_user_agent, last_ip, last_user_id)
+  SELECT {{this.params.device_id}}, {{this.params.ua}}, NULLIF({{this.params.ip}}, ''),
+         (SELECT user_id FROM users WHERE LOWER(email) = LOWER({{this.params.email}}) LIMIT 1)
+  WHERE {{this.params.device_id}} <> ''
+  ON CONFLICT (device_id) DO UPDATE
+    SET last_seen = now(),
+        last_user_agent = COALESCE(NULLIF(EXCLUDED.last_user_agent, ''), orbit_devices.last_user_agent),
+        last_ip = COALESCE(EXCLUDED.last_ip, orbit_devices.last_ip),
+        last_user_id = COALESCE(EXCLUDED.last_user_id, orbit_devices.last_user_id)
+  RETURNING device_id
+)
+INSERT INTO login_events (user_id, email, google_email, event, device_id, ip, user_agent, detail)
+SELECT (SELECT user_id FROM users WHERE LOWER(email) = LOWER({{this.params.email}}) LIMIT 1),
+       {{this.params.email}}, NULLIF({{this.params.google}}, ''), {{this.params.event}},
+       (SELECT device_id FROM d), NULLIF({{this.params.ip}}, ''), NULLIF({{this.params.ua}}, ''), NULLIF({{this.params.detail}}, '')
+RETURNING event_id;

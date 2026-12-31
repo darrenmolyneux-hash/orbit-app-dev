@@ -1,0 +1,7 @@
+SELECT e.event_id, e.occurred_at, e.event, COALESCE(u.full_name, e.email) AS who, e.email, e.ip, e.detail, e.device_id,
+       COALESCE(d.label, '') AS device_label, COALESCE(e.user_agent, d.last_user_agent, '') AS user_agent
+FROM login_events e
+LEFT JOIN users u ON u.user_id = e.user_id
+LEFT JOIN orbit_devices d ON d.device_id = e.device_id
+ORDER BY e.occurred_at DESC
+LIMIT 500;

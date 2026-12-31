@@ -1,0 +1,4 @@
+UPDATE orbit_devices
+SET label = NULLIF(TRIM({{this.params.label}}), '')
+WHERE device_id = {{this.params.device_id}}
+RETURNING device_id, label;

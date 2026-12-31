@@ -1,0 +1,4 @@
+SELECT d.device_id, COALESCE(d.label, '') AS label, d.first_seen, d.last_seen, d.last_ip, COALESCE(d.last_user_agent, '') AS user_agent, u.full_name AS last_user
+FROM orbit_devices d
+LEFT JOIN users u ON u.user_id = d.last_user_id
+ORDER BY d.last_seen DESC;
