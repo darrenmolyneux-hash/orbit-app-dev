@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "SELECT\n  'Collection Overdue' AS category,\n  'Collection #' || collection_id AS ref_label,\n  address1 || ', ' || city AS sub_label,\n  (CURRENT_DATE - collection_date)::int AS days,\n  CASE WHEN (CURRENT_DATE - collection_date) >= 10 THEN 'breach'\n       WHEN (CURRENT_DATE - collection_date) >= 7 THEN 'warning'\n       ELSE NULL END AS severity\nFROM collections\nWHERE status <> 'Complete'\n  AND collection_date < CURRENT_DATE\n  AND (CURRENT_DATE - collection_date) >= 7\nORDER BY days DESC;",
+      "body": "SELECT * FROM (\n  SELECT collection_id,\n         'Collection date passed' AS category,\n         'Collection #' || collection_id AS ref_label,\n         address1 || ', ' || city AS sub_label,\n         (SELECT COUNT(*) FROM generate_series(collection_date + 1, CURRENT_DATE, interval '1 day') g(d)\n           WHERE EXTRACT(ISODOW FROM g.d) < 6)::int AS days\n  FROM collections\n  WHERE status <> 'Complete' AND collection_date < CURRENT_DATE\n) x\nWHERE days >= 5\nORDER BY days DESC;",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [

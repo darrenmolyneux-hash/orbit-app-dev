@@ -14,5 +14,5 @@ update_items AS (
   RETURNING asset_id
 )
 UPDATE assets
-SET sell_price = (SELECT price_each FROM split)
+SET last_changed_by = {{appsmith.store.userEmail}}, sell_price = (SELECT price_each FROM split)
 WHERE asset_id IN (SELECT asset_id FROM update_items);

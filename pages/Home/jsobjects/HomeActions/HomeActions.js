@@ -1,4 +1,26 @@
 export default {
+  onSearchAny: async () => {
+    const q = String(HomeWidget.model.searchQuery || '').trim();
+    if (!q) return;
+    try {
+      await storeValue('searchErrorMessage', '');
+      if (/^\d+$/.test(q) && q.length <= 6) {
+        const c = await qry_home_search_collection.run({ query: q });
+        if (c && c[0]) { navigateTo('Collection_job_View', { collectionId: c[0].collection_id }, 'SAME_WINDOW'); return; }
+      }
+      const a = await qry_home_search_asset_ref.run({ query: q + '%' });
+      if (a && a[0]) { navigateTo('Asset_Page', { asset_id: a[0].asset_id }, 'SAME_WINDOW'); return; }
+      const s = await qry_home_search_serial.run({ query: q + '%' });
+      if (s && s[0]) { navigateTo('Asset_Page', { asset_id: s[0].asset_id }, 'SAME_WINDOW'); return; }
+      await storeValue('searchErrorMessage', 'Nothing found for "' + q + '". Try an asset ref (e.g. 001-00245), a serial number or a collection number.');
+    } catch (err) {
+      await storeValue('searchErrorMessage', 'Search failed: ' + err.message);
+    }
+  },
+  onOpenLink: () => {
+    const l = HomeWidget.model.link || {};
+    if (l.page) navigateTo(l.page, l.params || {}, 'SAME_WINDOW');
+  },
   onSearchAssetRef: async () => {
     try {
       await qry_home_search_asset_ref.run({ query: HomeWidget.model.searchQuery + '%' });

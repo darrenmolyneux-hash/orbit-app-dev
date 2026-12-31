@@ -1,6 +1,6 @@
 UPDATE assets
 SET 
-  item_type = {{this.params.itemTypeId}},
+  last_changed_by = {{appsmith.store.userEmail}}, item_type = {{this.params.itemTypeId}},
   make = {{this.params.makeId}},
   model = {{this.params.modelId}},
   needs_review = false

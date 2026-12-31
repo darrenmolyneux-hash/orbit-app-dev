@@ -1,3 +1,3 @@
 UPDATE assets
-SET year = {{Number(YearInput.text)}}
+SET last_changed_by = {{appsmith.store.userEmail}}, year = {{Number(YearInput.text)}}
 WHERE asset_id = {{Number(appsmith.URL.queryParams.asset_id)}};

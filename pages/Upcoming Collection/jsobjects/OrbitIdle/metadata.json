@@ -6,6 +6,11 @@
     "pageId": "Upcoming Collection",
     "pluginId": "js-plugin",
     "pluginType": "JS",
-    "variables": []
+    "variables": [
+      {
+        "name": "IDLE_MS",
+        "value": "900000"
+      }
+    ]
   }
 }

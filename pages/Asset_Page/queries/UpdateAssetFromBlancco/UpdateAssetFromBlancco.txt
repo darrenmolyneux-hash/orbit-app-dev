@@ -1,6 +1,6 @@
 UPDATE assets
 SET
-  cpu = '{{BlanccoParser.parseBlancco().processor}}',
+  last_changed_by = {{appsmith.store.userEmail}}, cpu = '{{BlanccoParser.parseBlancco().processor}}',
   ram = '{{BlanccoParser.parseBlancco().ram}}',
   hdd = '{{BlanccoParser.parseBlancco().drive_capacity}}',
   drive_model = '{{BlanccoParser.parseBlancco().drive_model}}',

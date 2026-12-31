@@ -28,7 +28,10 @@
   ],
   "dynamicTriggerPathList": [
     {
-      "key": "onTextChanged"
+      "key": "onBlur"
+    },
+    {
+      "key": "onSubmit"
     }
   ],
   "iconAlign": "left",
@@ -53,7 +56,8 @@
   "mobileRightColumn": 21,
   "mobileTopRow": 17,
   "needsErrorInfo": false,
-  "onTextChanged": "{{UpdateRam.run()}}",
+  "onBlur": "{{UpdateRam.run()}}",
+  "onSubmit": "{{UpdateRam.run()}}",
   "originalBottomRow": 19,
   "originalTopRow": 15,
   "parentColumnSpace": 18.880859375,

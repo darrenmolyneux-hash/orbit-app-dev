@@ -31,7 +31,7 @@ sale_items_insert AS (
 ),
 update_assets AS (
   UPDATE assets
-  SET status_id = 19
+  SET last_changed_by = {{appsmith.store.userEmail}}, status_id = 19
   WHERE asset_id IN (SELECT asset_id FROM sale_items_insert)
 ),
 log_status AS (

@@ -27,7 +27,7 @@ fee AS (
 ),
 upd AS (
   UPDATE assets a SET
-    mdm_status      = j->>'mdm',
+    last_changed_by = {{appsmith.store.userEmail}}, mdm_status      = j->>'mdm',
     fmi_status      = j->>'fmi',
     dep_status      = COALESCE(NULLIF(j->>'dep', ''), a.dep_status),
     lock_checked_at = now(),

@@ -1,5 +1,5 @@
 UPDATE assets SET
-  cpu                = '{{this.params.cpu}}',
+  last_changed_by = {{appsmith.store.userEmail}}, cpu                = '{{this.params.cpu}}',
   ram                = '{{this.params.ram}}',
   hdd                = '{{this.params.hdd}}',
   year               = {{Number(this.params.year)}},

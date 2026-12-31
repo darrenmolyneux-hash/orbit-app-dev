@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "UPDATE assets \nSET date_stripped_for_parts = NOW()\nWHERE asset_id = {{Number(appsmith.URL.queryParams.asset_id)}};",
+      "body": "UPDATE assets \nSET last_changed_by = {{appsmith.store.userEmail}}, date_stripped_for_parts = NOW()\nWHERE asset_id = {{Number(appsmith.URL.queryParams.asset_id)}};",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [

@@ -1,13 +1,12 @@
-SELECT
-  'Collection Overdue' AS category,
-  'Collection #' || collection_id AS ref_label,
-  address1 || ', ' || city AS sub_label,
-  (CURRENT_DATE - collection_date)::int AS days,
-  CASE WHEN (CURRENT_DATE - collection_date) >= 10 THEN 'breach'
-       WHEN (CURRENT_DATE - collection_date) >= 7 THEN 'warning'
-       ELSE NULL END AS severity
-FROM collections
-WHERE status <> 'Complete'
-  AND collection_date < CURRENT_DATE
-  AND (CURRENT_DATE - collection_date) >= 7
+SELECT * FROM (
+  SELECT collection_id,
+         'Collection date passed' AS category,
+         'Collection #' || collection_id AS ref_label,
+         address1 || ', ' || city AS sub_label,
+         (SELECT COUNT(*) FROM generate_series(collection_date + 1, CURRENT_DATE, interval '1 day') g(d)
+           WHERE EXTRACT(ISODOW FROM g.d) < 6)::int AS days
+  FROM collections
+  WHERE status <> 'Complete' AND collection_date < CURRENT_DATE
+) x
+WHERE days >= 5
 ORDER BY days DESC;

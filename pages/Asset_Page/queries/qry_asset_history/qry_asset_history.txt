@@ -1,79 +1,84 @@
+WITH cutoff AS (SELECT COALESCE(MIN(changed_at), 'infinity'::timestamp) AS t FROM asset_audit_log WHERE source = 'db')
 SELECT * FROM (
-  -- Status changes from asset_status_history
-  SELECT
-    ash.changed_at AS event_time,
-    'Status Change' AS event_type,
-    'Status' AS field_name,
-    NULL AS old_value,
-    st.status_name AS new_value,
-    ash.changed_by,
-    NULL AS notes
-  FROM asset_status_history ash
-  LEFT JOIN status_types st ON st.status_id = ash.status_id
-  WHERE ash.asset_id = {{Number(appsmith.URL.queryParams.asset_id)}}
-
-  UNION ALL
-
-  -- Field edits excluding status (covered above)
-  SELECT
-    aal.changed_at AS event_time,
-    'Field Edit' AS event_type,
-    aal.field_name,
-    aal.old_value,
-    aal.new_value,
-    aal.changed_by,
-    NULL AS notes
+  -- Every change to the asset record, captured by the database
+  SELECT aal.changed_at::timestamptz AS event_time,
+         CASE WHEN aal.field_name = 'status_id' THEN 'Status Change'
+              WHEN aal.field_name = 'asset_created' THEN 'Created'
+              ELSE 'Field Edit' END AS event_type,
+         CASE aal.field_name WHEN 'status_id' THEN 'Status' WHEN 'location_id' THEN 'Location' WHEN 'asset_created' THEN 'Asset booked in'
+              ELSE initcap(replace(aal.field_name, '_', ' ')) END AS field_name,
+         CASE aal.field_name WHEN 'status_id' THEN so.status_name WHEN 'location_id' THEN lo.location_code ELSE aal.old_value END::text AS old_value,
+         CASE aal.field_name WHEN 'status_id' THEN sn.status_name WHEN 'location_id' THEN ln.location_code ELSE aal.new_value END::text AS new_value,
+         aal.changed_by::text AS changed_by, NULL::text AS notes
   FROM asset_audit_log aal
-  WHERE aal.asset_id = {{Number(appsmith.URL.queryParams.asset_id)}}
-    AND aal.field_name != 'status'
+  LEFT JOIN status_types so ON aal.field_name = 'status_id' AND so.status_id::text = aal.old_value
+  LEFT JOIN status_types sn ON aal.field_name = 'status_id' AND sn.status_id::text = aal.new_value
+  LEFT JOIN locations lo ON aal.field_name = 'location_id' AND lo.location_id::text = aal.old_value
+  LEFT JOIN locations ln ON aal.field_name = 'location_id' AND ln.location_id::text = aal.new_value
+  WHERE aal.asset_id = {{Number(appsmith.URL.queryParams.asset_id)}} AND aal.source = 'db'
 
   UNION ALL
+  -- Entries written by Orbit itself: reasons and notes, plus field edits from before the database log existed
+  SELECT aal.changed_at::timestamptz, 'Field Edit', aal.field_name, aal.old_value::text, aal.new_value::text, aal.changed_by::text, NULL
+  FROM asset_audit_log aal, cutoff
+  WHERE aal.asset_id = {{Number(appsmith.URL.queryParams.asset_id)}} AND aal.source = 'app' AND aal.field_name <> 'status'
+    AND (aal.changed_at < cutoff.t OR aal.field_name NOT IN ('Overall Grade', 'Cost', 'Sell Price', 'Battery health (manual)'))
 
-  -- Parts movements
-  SELECT
-    pal.created_at AS event_time,
-    'Parts' AS event_type,
-    pal.movement_type AS field_name,
-    NULL AS old_value,
-    NULL AS new_value,
-    pal.performed_by AS changed_by,
-    pal.notes
+  UNION ALL
+  -- Status changes from before the database log existed
+  SELECT ash.changed_at::timestamptz, 'Status Change', 'Status', NULL, st.status_name::text, ash.changed_by::text, NULL
+  FROM asset_status_history ash
+  LEFT JOIN status_types st ON st.status_id = ash.status_id, cutoff
+  WHERE ash.asset_id = {{Number(appsmith.URL.queryParams.asset_id)}} AND ash.changed_at < cutoff.t
+
+  UNION ALL
+  -- Parts movements (tamper-evident chain)
+  SELECT pal.created_at::timestamptz, 'Parts', pal.movement_type::text, NULL, NULL, pal.performed_by::text, pal.notes::text
   FROM parts_audit_log pal
-  WHERE pal.from_asset_id = {{Number(appsmith.URL.queryParams.asset_id)}}
-     OR pal.to_asset_id = {{Number(appsmith.URL.queryParams.asset_id)}}
+  WHERE pal.from_asset_id = {{Number(appsmith.URL.queryParams.asset_id)}} OR pal.to_asset_id = {{Number(appsmith.URL.queryParams.asset_id)}}
 
   UNION ALL
-
-  -- Blancco erasure events (per drive)
-  SELECT
-    d.erasure_end_time AS event_time,
-    'Erasure' AS event_type,
-    d.model AS field_name,
-    NULL AS old_value,
-    d.erasure_status AS new_value,
-    'Blancco' AS changed_by,
-    'Serial: ' || d.serial AS notes
-  FROM drives d
-  WHERE d.asset_id = {{Number(appsmith.URL.queryParams.asset_id)}}
-    AND d.erasure_end_time IS NOT NULL
+  -- Battery safety inspections on parts removed from or fitted to this asset
+  SELECT bi.created_at::timestamptz, 'Battery Check', 'Battery safety inspection', NULL,
+         CASE WHEN bi.check_no_swelling AND bi.check_no_leakage AND bi.check_no_physical_damage AND bi.check_fire_safe_storage THEN 'Passed' ELSE 'Failed' END,
+         bi.inspected_by::text,
+         CASE WHEN bi.voltage_reading_v IS NOT NULL THEN 'Voltage ' || bi.voltage_reading_v || ' V' END
+  FROM battery_inspections bi JOIN parts_audit_log pal ON pal.id = bi.audit_log_id
+  WHERE pal.from_asset_id = {{Number(appsmith.URL.queryParams.asset_id)}} OR pal.to_asset_id = {{Number(appsmith.URL.queryParams.asset_id)}}
 
   UNION ALL
+  -- Blancco erasure per drive
+  SELECT d.erasure_end_time::timestamptz, 'Erasure', d.model::text, NULL, d.erasure_status::text, 'Blancco', 'Serial: ' || d.serial
+  FROM drives d WHERE d.asset_id = {{Number(appsmith.URL.queryParams.asset_id)}} AND d.erasure_end_time IS NOT NULL
 
-  -- Drive shred events
-  SELECT
-    dsr.shred_date AS event_time,
-    'Shred' AS event_type,
-    dsr.drive_model AS field_name,
-    NULL AS old_value,
-    dsr.shred_type AS new_value,
-    dsr.shred_by AS changed_by,
-    dsr.notes
-  FROM drive_shred_records dsr
-  WHERE dsr.asset_id = {{Number(appsmith.URL.queryParams.asset_id)}}
+  UNION ALL
+  -- Physical drive destruction
+  SELECT dsr.shred_date::timestamptz, 'Shred', dsr.drive_model::text, NULL, dsr.shred_type::text, dsr.shred_by::text,
+         concat_ws(' · ', 'Serial: ' || dsr.drive_serial, dsr.certificate_ref, dsr.notes)
+  FROM drive_shred_records dsr WHERE dsr.asset_id = {{Number(appsmith.URL.queryParams.asset_id)}}
 
-  -- TODO: add Grading event block here once table/schema confirmed
-  -- UNION ALL
-  -- SELECT g.graded_at AS event_time, 'Grading' AS event_type, ...
+  UNION ALL
+  -- Apple lock / MDM checks
+  SELECT sc.checked_at::timestamptz, 'Lock Check', 'SickW ' || COALESCE(sc.check_type, 'check'), NULL,
+         concat_ws(' · ', 'MDM ' || sc.mdm, 'FMI ' || sc.fmi, 'DEP ' || sc.dep), sc.checked_by::text,
+         CASE WHEN sc.from_history THEN 'Result reused from an earlier check' END
+  FROM sickw_checks sc WHERE sc.asset_id = {{Number(appsmith.URL.queryParams.asset_id)}}
 
+  UNION ALL
+  -- Fees charged against the asset
+  SELECT af.created_at::timestamptz, 'Fee', COALESCE(af.fee_type, 'Fee')::text, NULL, '£' || to_char(af.fee_amount, 'FM999990.00'), af.created_by::text, af.fee_description::text
+  FROM asset_fees af WHERE af.asset_id = {{Number(appsmith.URL.queryParams.asset_id)}}
+
+  UNION ALL
+  -- Notes
+  SELECT n.created_at::timestamptz, 'Note', CASE WHEN n.is_system THEN 'System note' ELSE 'Note' END, NULL, NULL, n.created_by::text, n.note_text::text
+  FROM asset_notes n WHERE n.asset_id = {{Number(appsmith.URL.queryParams.asset_id)}}
+
+  UNION ALL
+  -- Added to a sale or waste pallet
+  SELECT pi.added_at::timestamptz, 'Pallet', 'Added to ' || COALESCE(pi.pallet_type, 'pallet') || ' #' || pi.pallet_id, NULL,
+         CASE WHEN pi.sale_price IS NOT NULL THEN '£' || to_char(pi.sale_price, 'FM999990.00') END, pi.added_by::text, pi.notes::text
+  FROM pallet_items pi WHERE pi.asset_id = {{Number(appsmith.URL.queryParams.asset_id)}}
 ) combined
+WHERE event_time IS NOT NULL
 ORDER BY event_time DESC;

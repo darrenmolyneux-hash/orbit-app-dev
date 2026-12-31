@@ -1,5 +1,5 @@
 UPDATE assets a
-SET model = m.model_id,
+SET last_changed_by = {{appsmith.store.userEmail}}, model = m.model_id,
     weight_kg = COALESCE(NULLIF(a.weight_kg::text, ''), m.weight::text)
 FROM models m
 WHERE a.asset_id = {{Number(this.params.asset_id)}}

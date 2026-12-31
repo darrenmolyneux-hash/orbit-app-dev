@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "UPDATE assets SET battery_health_manual = NULLIF('{{this.params.v === null || this.params.v === undefined ? '' : String(this.params.v)}}', '')::smallint\nWHERE asset_id = {{Number(appsmith.URL.queryParams.asset_id)}}\nRETURNING asset_id, battery_health_manual;",
+      "body": "UPDATE assets SET last_changed_by = {{appsmith.store.userEmail}}, battery_health_manual = NULLIF('{{this.params.v === null || this.params.v === undefined ? '' : String(this.params.v)}}', '')::smallint\nWHERE asset_id = {{Number(appsmith.URL.queryParams.asset_id)}}\nRETURNING asset_id, battery_health_manual;",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [

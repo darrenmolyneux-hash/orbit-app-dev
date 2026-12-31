@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "UPDATE assets\nSET asset_ref = {{ this.params.asset_ref }}\nWHERE asset_id = {{ this.params.asset_id }};\n",
+      "body": "UPDATE assets\nSET last_changed_by = {{appsmith.store.userEmail}}, asset_ref = {{ this.params.asset_ref }}\nWHERE asset_id = {{ this.params.asset_id }};\n",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [
