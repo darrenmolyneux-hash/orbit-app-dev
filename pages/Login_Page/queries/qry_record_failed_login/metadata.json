@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "SELECT * FROM neon_auth.\"account\" LIMIT 10;",
+      "body": "UPDATE users\nSET failed_login_attempts = CASE WHEN locked_until IS NOT NULL AND locked_until < NOW() THEN 1 ELSE COALESCE(failed_login_attempts, 0) + 1 END,\n    locked_until = CASE\n      WHEN (CASE WHEN locked_until IS NOT NULL AND locked_until < NOW() THEN 1 ELSE COALESCE(failed_login_attempts, 0) + 1 END) >= 5 THEN NOW() + INTERVAL '15 minutes'\n      WHEN locked_until IS NOT NULL AND locked_until < NOW() THEN NULL\n      ELSE locked_until END\nWHERE LOWER(email) = LOWER({{this.params.email}})\nRETURNING failed_login_attempts, locked_until;",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [

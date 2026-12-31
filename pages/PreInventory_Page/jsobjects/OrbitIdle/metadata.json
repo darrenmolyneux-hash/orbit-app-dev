@@ -1,0 +1,11 @@
+{
+  "gitSyncId": "6a305b9e0882adc7e482e226_29b783ec-d9b5-4b75-b858-f3ae8c46f22d",
+  "id": "PreInventory_Page_OrbitIdle",
+  "unpublishedCollection": {
+    "name": "OrbitIdle",
+    "pageId": "PreInventory_Page",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": []
+  }
+}

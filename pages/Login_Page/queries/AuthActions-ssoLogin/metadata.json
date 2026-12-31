@@ -25,7 +25,7 @@
     "fullyQualifiedName": "AuthActions.ssoLogin",
     "name": "ssoLogin",
     "pageId": "Login_Page",
-    "runBehaviour": "AUTOMATIC",
-    "userSetOnLoad": false
+    "runBehaviour": "ON_PAGE_LOAD",
+    "userSetOnLoad": true
   }
 }
