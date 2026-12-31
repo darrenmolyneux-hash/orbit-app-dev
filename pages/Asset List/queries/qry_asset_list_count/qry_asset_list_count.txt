@@ -10,7 +10,7 @@ WHERE (
 )
 AND (
   {{appsmith.store.asset_status_filter || ''}} = ''
-  OR st.status_name = {{appsmith.store.asset_status_filter || ''}}
+  OR COALESCE(st.status_name, 'No status') = {{appsmith.store.asset_status_filter || ''}}
 )
 AND (
   {{appsmith.store.asset_search || ''}} = ''

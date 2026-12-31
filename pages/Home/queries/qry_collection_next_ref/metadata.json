@@ -25,7 +25,7 @@
     "dynamicBindingPathList": [],
     "name": "qry_collection_next_ref",
     "pageId": "Home",
-    "runBehaviour": "ON_PAGE_LOAD",
+    "runBehaviour": "MANUAL",
     "userSetOnLoad": true
   }
 }

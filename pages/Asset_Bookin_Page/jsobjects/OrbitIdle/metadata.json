@@ -6,6 +6,11 @@
     "pageId": "Asset_Bookin_Page",
     "pluginId": "js-plugin",
     "pluginType": "JS",
-    "variables": []
+    "variables": [
+      {
+        "name": "IDLE_MS",
+        "value": "900000"
+      }
+    ]
   }
 }

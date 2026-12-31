@@ -1,3 +1,4 @@
+SELECT activity_type, record_id, title_detail, status, orbit_person(created_by) AS created_by, created_at FROM (
 SELECT
   'collection' AS activity_type,
   c.collection_id AS record_id,
@@ -64,5 +65,7 @@ SELECT
   wp.closed_at AS created_at
 FROM waste_pallets wp
 WHERE wp.closed_at IS NOT NULL
+
+) x
 ORDER BY created_at DESC
 LIMIT 50;

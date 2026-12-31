@@ -1,7 +1,7 @@
 {
   "animateLoading": true,
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-  "bottomRow": 1226,
+  "bottomRow": 1224,
   "boxShadow": "none",
   "canEscapeKeyClose": true,
   "canOutsideClickClose": true,
@@ -76,7 +76,7 @@
   "renderMode": "CANVAS",
   "rightColumn": 24,
   "shouldScrollContents": true,
-  "topRow": 186,
+  "topRow": 184,
   "type": "MODAL_WIDGET",
   "version": 2,
   "widgetId": "ce4lxprb87",

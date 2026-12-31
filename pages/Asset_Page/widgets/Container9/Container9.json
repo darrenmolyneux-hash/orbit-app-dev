@@ -4,12 +4,12 @@
   "borderColor": "#DDE3EE",
   "borderRadius": "14px",
   "borderWidth": "1",
-  "bottomRow": 51,
+  "bottomRow": 49,
   "boxShadow": "none",
   "children": [
     {
       "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-      "bottomRow": 260,
+      "bottomRow": 230,
       "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
       "canExtend": false,
       "containerStyle": "none",

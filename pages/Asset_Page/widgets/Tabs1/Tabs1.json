@@ -5,7 +5,7 @@
   "borderColor": "#DDE3EE",
   "borderRadius": "14px",
   "borderWidth": "1",
-  "bottomRow": 137,
+  "bottomRow": 135,
   "boxShadow": "none",
   "children": [
     {
@@ -428,7 +428,7 @@
       "widgetId": "onlm3me0uv"
     }
   },
-  "topRow": 53,
+  "topRow": 51,
   "type": "TABS_WIDGET",
   "version": 3,
   "widgetId": "22vdiaxhm2",

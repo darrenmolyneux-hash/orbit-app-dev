@@ -1,4 +1,4 @@
-SELECT * FROM (
+SELECT activity_type, record_id, title_detail, status, orbit_person(created_by) AS created_by, created_at FROM (
   SELECT 'collection' AS activity_type, c.collection_id AS record_id, c.job_type AS title_detail, c.status AS status, c.created_by, c.created_at
   FROM collections c
   UNION ALL

@@ -12,6 +12,7 @@ SELECT
   c.contact_email,
   c.notes,
   c.created_by,
+  orbit_person(c.created_by) AS created_by_name,
   c.created_at,
   c.address1,
   c.address2,

@@ -3,7 +3,7 @@ SELECT
   it.item_type_name, mk.make_name, md.model_name,
   a.data_bearing, a.erasure_status, a.overall_grade,
   st.status_name, st.category AS status_category,
-  a.sale_id, a.date_added, a.needs_review
+  a.sale_id, a.date_added, a.needs_review, orbit_data_cleared(a.asset_id, a.erasure_status) AS data_cleared
 FROM assets a
 LEFT JOIN item_types it ON it.item_type_id = a.item_type
 LEFT JOIN makes mk ON mk.make_id = a.make
@@ -15,7 +15,7 @@ WHERE (
 )
 AND (
   {{appsmith.store.asset_status_filter || ''}} = ''
-  OR st.status_name = {{appsmith.store.asset_status_filter || ''}}
+  OR COALESCE(st.status_name, 'No status') = {{appsmith.store.asset_status_filter || ''}}
 )
 AND (
   {{appsmith.store.asset_search || ''}} = ''
