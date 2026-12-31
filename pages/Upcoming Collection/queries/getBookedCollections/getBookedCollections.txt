@@ -1,15 +1,11 @@
-SELECT 
-    c.collection_id,
-    c.collection_date,
-    c.customer_id,
-    cu.customer_name,
-    c.address1,
-    c.status,
-    COUNT(a.asset_id) AS asset_count
+SELECT c.collection_id, c.collection_date, c.customer_id, cu.customer_name, c.address1, c.status,
+  (SELECT count(*) FROM assets a WHERE a.collection_id = c.collection_id) AS asset_count,
+  count(*) OVER () AS total_count
 FROM collections c
-LEFT JOIN customers cu
-    ON c.customer_id = cu.customer_id
-LEFT JOIN assets a
-    ON a.collection_id = c.collection_id
-GROUP BY c.collection_id, c.collection_date, c.customer_id, cu.customer_name, c.address1, c.status
-ORDER BY c.created_at DESC;
+LEFT JOIN customers cu ON cu.customer_id = c.customer_id
+WHERE ({{this.params.f}} = 'All' OR c.status = {{this.params.f}})
+  AND ({{this.params.q}} = '' OR cu.customer_name ILIKE '%' || {{this.params.q}} || '%' OR c.address1 ILIKE '%' || {{this.params.q}} || '%'
+       OR c.collection_id::text = {{this.params.q}} OR c.status ILIKE '%' || {{this.params.q}} || '%'
+       OR to_char(c.collection_date, 'DD/MM/YYYY') LIKE '%' || {{this.params.q}} || '%')
+ORDER BY c.created_at DESC
+LIMIT 50 OFFSET CAST({{this.params.offset}} AS int);

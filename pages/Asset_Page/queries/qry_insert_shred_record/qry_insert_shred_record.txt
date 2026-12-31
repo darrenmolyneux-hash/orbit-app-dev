@@ -1,17 +1,19 @@
-INSERT INTO drive_shred_records (
-  asset_id, drive_serial, drive_model, drive_interface,
-  drive_capacity, shred_type, shred_by, pallet_id, notes, certificate_ref
+WITH s AS (
+  INSERT INTO drive_shred_records (asset_id, drive_serial, drive_model, drive_interface, drive_capacity, shred_type, shred_by, pallet_id, notes, certificate_ref)
+  VALUES (
+    {{Number(appsmith.URL.queryParams.asset_id)}},
+    NULLIF({{this.params.serial}}, ''),
+    NULLIF({{this.params.model}}, ''),
+    NULLIF({{this.params.iface}}, ''),
+    NULLIF({{this.params.capacity}}, ''),
+    COALESCE(NULLIF({{this.params.shredType}}, ''), 'manual'),
+    {{this.params.by}},
+    NULLIF({{this.params.palletId}}, '')::int,
+    NULLIF({{this.params.notes}}, ''),
+    NULL
+  )
+  RETURNING shred_id, asset_id
+), touch AS (
+  UPDATE assets SET last_changed_by = {{this.params.by}} WHERE asset_id = (SELECT asset_id FROM s) RETURNING status_id
 )
-VALUES (
-  {{Number(appsmith.URL.queryParams.asset_id)}},
-  '{{appsmith.store.shred_serial || ""}}',
-  '{{appsmith.store.shred_model || ""}}',
-  '{{appsmith.store.shred_interface || ""}}',
-  '{{appsmith.store.shred_capacity || ""}}',
-  '{{appsmith.store.shred_type || "manual"}}',
-  '{{appsmith.store.userName}}',
-  {{appsmith.store.shred_pallet_id || null}},
-  '{{appsmith.store.shred_notes || ""}}',
-  '{{appsmith.store.shred_cert_ref || ""}}'
-)
-RETURNING shred_id;
+SELECT (SELECT shred_id FROM s) AS shred_id, (SELECT status_id FROM touch) AS status_id;

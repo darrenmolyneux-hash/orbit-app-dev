@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "SELECT \n    c.collection_id,\n    c.collection_date,\n    c.customer_id,\n    cu.customer_name,\n    c.address1,\n    c.status,\n    COUNT(a.asset_id) AS asset_count\nFROM collections c\nLEFT JOIN customers cu\n    ON c.customer_id = cu.customer_id\nLEFT JOIN assets a\n    ON a.collection_id = c.collection_id\nGROUP BY c.collection_id, c.collection_date, c.customer_id, cu.customer_name, c.address1, c.status\nORDER BY c.created_at DESC;",
+      "body": "SELECT c.collection_id, c.collection_date, c.customer_id, cu.customer_name, c.address1, c.status,\n  (SELECT count(*) FROM assets a WHERE a.collection_id = c.collection_id) AS asset_count,\n  count(*) OVER () AS total_count\nFROM collections c\nLEFT JOIN customers cu ON cu.customer_id = c.customer_id\nWHERE ({{this.params.f}} = 'All' OR c.status = {{this.params.f}})\n  AND ({{this.params.q}} = '' OR cu.customer_name ILIKE '%' || {{this.params.q}} || '%' OR c.address1 ILIKE '%' || {{this.params.q}} || '%'\n       OR c.collection_id::text = {{this.params.q}} OR c.status ILIKE '%' || {{this.params.q}} || '%'\n       OR to_char(c.collection_date, 'DD/MM/YYYY') LIKE '%' || {{this.params.q}} || '%')\nORDER BY c.created_at DESC\nLIMIT 50 OFFSET CAST({{this.params.offset}} AS int);",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [
@@ -25,7 +25,7 @@
     "dynamicBindingPathList": [],
     "name": "getBookedCollections",
     "pageId": "Upcoming Collection",
-    "runBehaviour": "ON_PAGE_LOAD",
+    "runBehaviour": "MANUAL",
     "userSetOnLoad": true
   }
 }

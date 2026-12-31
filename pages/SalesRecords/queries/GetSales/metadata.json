@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "SELECT \n    s.sale_id,\n    s.sale_ref,\n    s.customer AS platform,\n    s.sale_date,\n    s.total_price,\n    s.created_by,\n    STRING_AGG(a.asset_ref, ', ') AS asset_refs,\n    STRING_AGG(DISTINCT mo.model_name, ', ') AS models\nFROM sales s\nLEFT JOIN sale_items si ON si.sale_id = s.sale_id\nLEFT JOIN assets a ON a.asset_id = si.asset_id\nLEFT JOIN models mo ON mo.model_id = a.model\nGROUP BY s.sale_id, s.sale_ref, s.customer, s.sale_date, s.total_price, s.created_by\nORDER BY s.sale_date DESC;",
+      "body": "SELECT s.sale_id, s.sale_ref, s.customer AS platform, s.sale_date, s.total_price, s.created_by,\n  STRING_AGG(a.asset_ref, ', ') AS asset_refs,\n  STRING_AGG(DISTINCT mo.model_name, ', ') AS models,\n  count(*) OVER () AS total_count\nFROM sales s\nLEFT JOIN sale_items si ON si.sale_id = s.sale_id\nLEFT JOIN assets a ON a.asset_id = si.asset_id\nLEFT JOIN models mo ON mo.model_id = a.model\nWHERE ({{this.params.platform}} = '' OR lower(COALESCE(s.customer, '')) = lower({{this.params.platform}}))\n  AND s.sale_date >= COALESCE(NULLIF({{this.params.from}}, '')::date, '-infinity'::date)\n  AND s.sale_date < COALESCE(NULLIF({{this.params.to}}, '')::date + 1, 'infinity'::date)\n  AND ({{this.params.q}} = '' OR s.sale_ref ILIKE '%' || {{this.params.q}} || '%'\n       OR EXISTS (SELECT 1 FROM sale_items si2 JOIN assets a2 ON a2.asset_id = si2.asset_id\n                  WHERE si2.sale_id = s.sale_id AND (a2.asset_ref ILIKE '%' || {{this.params.q}} || '%' OR a2.serial_number ILIKE '%' || {{this.params.q}} || '%')))\nGROUP BY s.sale_id, s.sale_ref, s.customer, s.sale_date, s.total_price, s.created_by\nORDER BY s.sale_date DESC, s.sale_id DESC\nLIMIT 50 OFFSET CAST({{this.params.offset}} AS int);",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [
@@ -25,7 +25,7 @@
     "dynamicBindingPathList": [],
     "name": "GetSales",
     "pageId": "SalesRecords",
-    "runBehaviour": "ON_PAGE_LOAD",
+    "runBehaviour": "MANUAL",
     "userSetOnLoad": true
   }
 }

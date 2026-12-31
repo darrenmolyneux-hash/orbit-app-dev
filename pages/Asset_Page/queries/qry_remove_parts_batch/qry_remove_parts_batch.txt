@@ -43,7 +43,7 @@ ins AS (
          r.dest_type = 'stock', r.serial IS NOT NULL, m.usr, now()
   FROM r
   CROSS JOIN meta m
-  JOIN assets a ON a.asset_id = m.asset_id AND a.status_id IN (13, 14, 15, 24, 25)
+  JOIN assets a ON a.asset_id = m.asset_id AND a.status_id IN (15, 24)
   LEFT JOIN makes mk ON mk.make_id = a.make
   LEFT JOIN models mo ON mo.model_id = a.model
   LEFT JOIN part_types pt ON pt.part_type_id = r.part_type_id

@@ -1,0 +1,12 @@
+WITH u AS (
+  UPDATE assets SET status_id = {{Number(this.params.statusId)}}, last_changed_by = {{appsmith.store.userEmail}}
+  WHERE asset_id = {{Number(appsmith.URL.queryParams.asset_id)}}
+  RETURNING asset_id, status_id
+), hst AS (
+  INSERT INTO asset_status_history (asset_id, status_id, changed_by)
+  SELECT asset_id, status_id, {{appsmith.store.userEmail}} FROM u RETURNING history_id
+), lg AS (
+  INSERT INTO asset_audit_log (asset_id, field_name, old_value, new_value, changed_by, changed_at)
+  SELECT asset_id, 'Status override reason', NULL, {{this.params.reason}}, {{appsmith.store.userEmail}}, now() FROM u RETURNING log_id
+)
+SELECT (SELECT status_id FROM u) AS status_id;

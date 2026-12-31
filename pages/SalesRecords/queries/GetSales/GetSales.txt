@@ -1,15 +1,17 @@
-SELECT 
-    s.sale_id,
-    s.sale_ref,
-    s.customer AS platform,
-    s.sale_date,
-    s.total_price,
-    s.created_by,
-    STRING_AGG(a.asset_ref, ', ') AS asset_refs,
-    STRING_AGG(DISTINCT mo.model_name, ', ') AS models
+SELECT s.sale_id, s.sale_ref, s.customer AS platform, s.sale_date, s.total_price, s.created_by,
+  STRING_AGG(a.asset_ref, ', ') AS asset_refs,
+  STRING_AGG(DISTINCT mo.model_name, ', ') AS models,
+  count(*) OVER () AS total_count
 FROM sales s
 LEFT JOIN sale_items si ON si.sale_id = s.sale_id
 LEFT JOIN assets a ON a.asset_id = si.asset_id
 LEFT JOIN models mo ON mo.model_id = a.model
+WHERE ({{this.params.platform}} = '' OR lower(COALESCE(s.customer, '')) = lower({{this.params.platform}}))
+  AND s.sale_date >= COALESCE(NULLIF({{this.params.from}}, '')::date, '-infinity'::date)
+  AND s.sale_date < COALESCE(NULLIF({{this.params.to}}, '')::date + 1, 'infinity'::date)
+  AND ({{this.params.q}} = '' OR s.sale_ref ILIKE '%' || {{this.params.q}} || '%'
+       OR EXISTS (SELECT 1 FROM sale_items si2 JOIN assets a2 ON a2.asset_id = si2.asset_id
+                  WHERE si2.sale_id = s.sale_id AND (a2.asset_ref ILIKE '%' || {{this.params.q}} || '%' OR a2.serial_number ILIKE '%' || {{this.params.q}} || '%')))
 GROUP BY s.sale_id, s.sale_ref, s.customer, s.sale_date, s.total_price, s.created_by
-ORDER BY s.sale_date DESC;
+ORDER BY s.sale_date DESC, s.sale_id DESC
+LIMIT 50 OFFSET CAST({{this.params.offset}} AS int);

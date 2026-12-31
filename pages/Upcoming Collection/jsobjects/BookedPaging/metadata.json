@@ -1,0 +1,11 @@
+{
+  "gitSyncId": "6b3618f2e5188895b9539ef1_90eed70a-0b19-4f0e-b2ff-2ead2c7e0ff8",
+  "id": "Upcoming Collection_BookedPaging",
+  "unpublishedCollection": {
+    "name": "BookedPaging",
+    "pageId": "Upcoming Collection",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": []
+  }
+}

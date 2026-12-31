@@ -1,0 +1,1 @@
+SELECT DISTINCT lower(customer) AS platform FROM sales WHERE COALESCE(customer, '') <> '' AND lower(customer) <> 'unknown' ORDER BY 1;

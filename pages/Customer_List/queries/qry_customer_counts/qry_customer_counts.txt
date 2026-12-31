@@ -1,0 +1,4 @@
+SELECT COALESCE(c.msa_signed, '') AS msa_signed, count(*)::int AS n
+FROM customers c WHERE ({{this.params.q}} = '' OR c.customer_name ILIKE '%' || {{this.params.q}} || '%' OR c.dial_ref ILIKE '%' || {{this.params.q}} || '%'
+       OR c.account_manager ILIKE '%' || {{this.params.q}} || '%' OR c.msa_signed ILIKE '%' || {{this.params.q}} || '%')
+GROUP BY COALESCE(c.msa_signed, '');

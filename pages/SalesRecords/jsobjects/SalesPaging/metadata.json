@@ -1,0 +1,11 @@
+{
+  "gitSyncId": "6b3618f2e5188895b9539ef1_7879e511-2f8e-433c-8014-3ff524591784",
+  "id": "SalesRecords_SalesPaging",
+  "unpublishedCollection": {
+    "name": "SalesPaging",
+    "pageId": "SalesRecords",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": []
+  }
+}
