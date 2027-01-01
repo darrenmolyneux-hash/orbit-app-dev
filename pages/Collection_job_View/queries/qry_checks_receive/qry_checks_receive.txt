@@ -1,0 +1,1 @@
+SELECT orbit_collection_receive({{Number(appsmith.URL.queryParams.collectionId)}}, {{JSON.stringify(Object.assign({}, this.params.p || {}, { by: appsmith.store.userEmail || '' }))}}::jsonb) AS r;

@@ -1,0 +1,1 @@
+SELECT DISTINCT ON (lower(platform)) platform, fee_percentage FROM platform_fees WHERE active ORDER BY lower(platform), effective_from DESC NULLS LAST;

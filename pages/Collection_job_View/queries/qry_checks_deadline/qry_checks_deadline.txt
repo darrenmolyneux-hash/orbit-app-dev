@@ -1,0 +1,1 @@
+SELECT orbit_collection_set_deadline({{appsmith.store.userEmail || ''}}, {{Number(appsmith.URL.queryParams.collectionId)}}, NULLIF({{this.params.date || ''}}, '')::date, {{this.params.reason || ''}}) AS r;

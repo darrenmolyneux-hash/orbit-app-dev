@@ -1,0 +1,1 @@
+SELECT orbit_asset_returns({{Number(appsmith.URL.queryParams.asset_id) || 0}}) AS r;

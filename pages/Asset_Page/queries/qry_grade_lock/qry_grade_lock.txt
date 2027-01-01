@@ -1,0 +1,1 @@
+SELECT orbit_grade_set_lock({{Number(appsmith.URL.queryParams.asset_id)}}, {{this.params.lock}}, ({{String(!!this.params.on)}})::boolean, {{appsmith.store.userName || ''}}) AS r;

@@ -1,15 +1,12 @@
 export default {
   onDispatchBatch: async batchId => {
   try {
-    await qry_dispatch_batch.run({
-      batchId: batchId,
-      dispatchedBy: appsmith.store.userEmail
-    });
-    await qry_home_waste_batches.run();
+    await qry_wb_action.run({ p: { action: 'collect', batchId: batchId } });
     await WastePaging.reload();
-    showAlert('Batch dispatched ✓', 'success');
+    try { await qry_wb_view.run(); } catch (e) {}
+    showAlert('Batch marked as collected ✓', 'success');
   } catch (err) {
-    showAlert('Failed to dispatch batch: ' + err.message, 'error');
+    showAlert(String(err.message || err).replace(/^[\s\S]*?ERROR:\s*/, '').replace(/\s*(Where|CONTEXT):[\s\S]*$/, ''), 'error');
   }
 },
   onCreatePallet: async () => {
@@ -41,7 +38,7 @@ export default {
         palletId: Number(m.pallet_id),
         status: m.pallet_status,
         weight: m.pallet_weight ? Number(m.pallet_weight) : null,
-        notes: (m.pallet_notes || ''),
+        notes: m.pallet_notes || '',
         wasteType: m.pallet_waste_type
       });
     } else {
@@ -50,7 +47,7 @@ export default {
       await qry_insert_waste_pallet.run({
         wasteId: nextWasteId,
         weight: m.pallet_weight ? Number(m.pallet_weight) : null,
-        notes: (m.pallet_notes || ''),
+        notes: m.pallet_notes || '',
         wasteType: m.pallet_waste_type,
         createdBy: appsmith.store.userEmail
       });
@@ -99,31 +96,15 @@ export default {
   }
 },
   onCreateWasteBatch: async () => {
+  const m = WastePalletsWidget.model;
+  if (!m.batch_vendor_id || !m.batch_pallet_ids || !m.batch_pallet_ids.length) { showAlert('Choose a vendor and at least one closed pallet', 'error'); return; }
   try {
-    const m = WastePalletsWidget.model;
-    if (!m.batch_vendor_id || !m.batch_pallet_ids || !m.batch_pallet_ids.length) {
-      showAlert('Missing vendor or pallet selection', 'error');
-      return;
-    }
-    await qry_next_batch_ref.run();
-    const batchRef = qry_next_batch_ref.data[0].next_ref;
-    await qry_create_waste_batch.run({
-      batchRef: batchRef,
-      vendorId: Number(m.batch_vendor_id),
-      createdBy: appsmith.store.userEmail,
-      collectionDate: m.batch_collection_date || null,
-      wasteNoteNumber: m.batch_waste_note_number || null
-    });
-    const batchId = qry_create_waste_batch.data[0].batch_id;
-    await qry_add_pallets_to_batch.run({
-      batchId: batchId,
-      palletIds: m.batch_pallet_ids.join(',')
-    });
+    const r = ((await qry_wb_action.run({ p: { action: 'create', vendorId: Number(m.batch_vendor_id), palletIds: m.batch_pallet_ids.map(Number), collectionDate: m.batch_collection_date || '', wtn: m.batch_waste_note_number || '' } }))[0] || {}).r || {};
     await WastePaging.reload();
-    await qry_home_waste_batches.run();
-    showAlert('Batch ' + batchRef + ' created ✓', 'success');
+    try { await qry_wb_view.run(); } catch (e) {}
+    showAlert('Batch ' + r.ref + ' created with ' + r.pallets + ' pallet(s) – see the Waste batches tab ✓', 'success');
   } catch (err) {
-    showAlert('Failed to create batch: ' + err.message, 'error');
+    showAlert(String(err.message || err).replace(/^[\s\S]*?ERROR:\s*/, '').replace(/\s*(Where|CONTEXT):[\s\S]*$/, ''), 'error');
   }
 },
   onClosePallet: async () => {

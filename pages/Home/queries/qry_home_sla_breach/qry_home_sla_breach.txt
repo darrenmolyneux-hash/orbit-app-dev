@@ -1,9 +1,17 @@
-SELECT
-  collection_id, job_type, status, created_by, created_at,
-  (CURRENT_DATE - created_at::date)
-    - 2 * FLOOR(((CURRENT_DATE - created_at::date) + EXTRACT(DOW FROM created_at::date)) / 7) AS business_days_elapsed
-FROM collections
-WHERE status != 'Complete'
-AND (CURRENT_DATE - created_at::date)
-    - 2 * FLOOR(((CURRENT_DATE - created_at::date) + EXTRACT(DOW FROM created_at::date)) / 7) > 10
-ORDER BY created_at ASC;
+-- ADISA clocks: book-in within 24 working hours of receipt; sanitisation within the DIAL limit (1: 45, 2: 20, 3: 5 working days from collection)
+WITH k AS (
+  SELECT c.collection_id, c.job_type, c.status, c.created_by, c.created_at, cu.customer_name, orbit_collection_checks(c.collection_id) ck
+  FROM collections c JOIN customers cu ON cu.customer_id = c.customer_id
+  WHERE c.status NOT IN ('Complete', 'Booked', 'Collected') AND COALESCE(c.job_type, '') <> 'ReturnNow'
+)
+SELECT collection_id, job_type, status, created_by, created_at, customer_name, reason, breach, business_days_elapsed FROM (
+  SELECT k.*, 'Book-in overdue (24 working hours)' AS reason, true AS breach,
+         GREATEST(orbit_workdays_between(((ck->>'bookin_due')::timestamptz AT TIME ZONE 'Europe/London')::date, CURRENT_DATE), 1) AS business_days_elapsed
+  FROM k WHERE ck->>'bookin_state' = 'overdue'
+  UNION ALL
+  SELECT k.*, 'Sanitisation overdue – DIAL ' || (ck->>'dial') || ' deadline ' || to_char((ck->>'erasure_deadline')::date, 'DD/MM'), true, abs((ck->>'workdays_left')::int)
+  FROM k WHERE ck->>'erasure_state' = 'overdue'
+  UNION ALL
+  SELECT k.*, 'Sanitisation due ' || to_char((ck->>'erasure_deadline')::date, 'DD/MM') || ' – DIAL ' || (ck->>'dial'), false, (ck->>'workdays_left')::int
+  FROM k WHERE ck->>'erasure_state' = 'amber'
+) x ORDER BY breach DESC, business_days_elapsed DESC;

@@ -1,0 +1,81 @@
+{
+  "backgroundColor": "#FFFFFF",
+  "borderColor": "#E0DEDE",
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "borderWidth": "1",
+  "bottomRow": 42,
+  "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
+  "defaultModel": "{{ { asset: qry_GetAssetById.data?.[0] || {}, me: appsmith.store.userName || '' } }}",
+  "dynamicBindingPathList": [
+    {
+      "key": "theme"
+    },
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "boxShadow"
+    },
+    {
+      "key": "defaultModel"
+    }
+  ],
+  "dynamicHeight": "FIXED",
+  "dynamicPropertyPathList": [
+    {
+      "key": "onCancel"
+    },
+    {
+      "key": "onConfirm"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onConfirm"
+    },
+    {
+      "key": "onCancel"
+    }
+  ],
+  "events": [
+    "onConfirm",
+    "onCancel"
+  ],
+  "isCanvas": false,
+  "isLoading": false,
+  "isSearchWildcard": true,
+  "isVisible": true,
+  "key": "hsk8wza6y8",
+  "leftColumn": 0,
+  "maxDynamicHeight": 9000,
+  "minDynamicHeight": 4,
+  "mobileBottomRow": 63,
+  "mobileLeftColumn": 0,
+  "mobileRightColumn": 22,
+  "mobileTopRow": 33,
+  "needsErrorInfo": false,
+  "onCancel": "{{MissingParts.cancelStorage()}}",
+  "onConfirm": "{{MissingParts.confirmStorage()}}",
+  "parentColumnSpace": 6.9375,
+  "parentId": "u2vikvw35q",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "rightColumn": 62,
+  "shouldScrollContents": true,
+  "srcDoc": {
+    "css": "@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap');\n*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Inter',sans-serif;color:#0B0A2E;padding:4px 18px 16px;background:transparent}\nh2{font-family:'Sora',sans-serif;font-size:18px;margin-bottom:4px}.sub{font-size:13px;color:#5D5F88;margin-bottom:12px}\n.warn{background:#FFF4E5;border:1px solid #f5c98a;color:#8a4b00;border-radius:8px;padding:10px 12px;font-size:12.5px;font-weight:600;margin-bottom:12px}\n.chk{display:flex;gap:10px;align-items:flex-start;border:1px solid #DDE3EE;border-radius:10px;padding:10px 12px;cursor:pointer;margin-bottom:12px;font-size:13px}\n.chk input{margin-top:2px;width:16px;height:16px;accent-color:#0B0A2E}\nlabel.f{display:block;font-size:11px;font-weight:700;color:#5D5F88;text-transform:uppercase;letter-spacing:.08em;margin:0 0 4px}\ninput.t,textarea{width:100%;font:500 13px 'Inter',sans-serif;padding:8px 10px;border:1px solid #DDE3EE;border-radius:6px;margin-bottom:10px}\ntextarea{min-height:54px;resize:vertical}.row{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}\n.btn{font:700 12px 'Inter',sans-serif;border-radius:6px;padding:9px 14px;border:1px solid #DDE3EE;background:#fff;color:#0B0A2E;cursor:pointer}\n.btn.pri{background:#0B0A2E;color:#fff;border-color:#0B0A2E}.btn:disabled{opacity:.45;cursor:default}",
+    "html": "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css\"><div id=\"root\"></div>",
+    "js": "var S={checked:false, who:null, note:''}, M={};\nfunction esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;');}\nfunction render(){ var a=M.asset||{}; if(S.who===null) S.who=M.me||'';\n  var emb=/macbook|mobile|phone|tablet|ipad|watch|wearable|chromebook/i.test((a.item_type_name||'')+' '+(a.model_name||''));\n  var me=M.me||''; var ok=S.checked && !!me;\n  document.getElementById('root').innerHTML='<h2>Confirm missing storage</h2><div class=\"sub\">'+esc(a.asset_ref||'')+' · '+esc([a.make_name,a.model_name].filter(Boolean).join(' '))+(a.serial_number?' · '+esc(a.serial_number):'')+'</div>'\n   +(emb?'<div class=\"warn\">'+esc(a.item_type_name||'This device')+'s normally have soldered (built-in) storage that can\\'t be removed. Only confirm if you are certain this device has no storage at all – otherwise it must be erased or have its board shredded.</div>':'')\n   +'<label class=\"chk\"><input type=\"checkbox\" id=\"s_chk\"'+(S.checked?' checked':'')+'><span>I have physically checked this device and there is <b>no hard drive, SSD, M.2 or eMMC storage</b> in it. It will be recorded as received without storage, needing no erasure or shred.</span></label>'\n   +'<label class=\"f\">Confirmed by</label><div style=\"font-size:14px;font-weight:700;margin-bottom:12px\">'+(me?esc(me)+' <span style=\"font-weight:500;color:#5D5F88;font-size:12px\">· signed in · '+new Date().toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})+'</span>':'<span style=\"color:#991B1B\">Not signed in</span>')+'</div>'\n   +'<label class=\"f\">What you found (optional)</label><textarea id=\"s_note\" placeholder=\"e.g. drive bay empty, no caddy fitted; M.2 slot empty\">'+esc(S.note)+'</textarea>'\n   +'<div class=\"row\"><button class=\"btn\" id=\"s_cancel\">Cancel</button><button class=\"btn pri\" id=\"s_ok\"'+(ok?'':' disabled')+'>Confirm – no storage</button></div>';\n  var g=function(i){return document.getElementById(i);};\n  g('s_chk').onchange=function(){ S.checked=this.checked; render(); };\n  g('s_note').oninput=function(){ S.note=this.value; };\n  g('s_cancel').onclick=function(){ S.checked=false; S.note=''; appsmith.triggerEvent('onCancel'); };\n  g('s_ok').onclick=function(){ appsmith.updateModel({ req:{ checked:S.checked, who:me, note:S.note } }); appsmith.triggerEvent('onConfirm'); S.checked=false; S.note=''; };\n}\nappsmith.onReady(function(){ M=appsmith.model||{}; render(); });\nappsmith.onModelChange(function(m){ M=m||{}; render(); });"
+  },
+  "theme": "{{appsmith.theme}}",
+  "topRow": 4,
+  "type": "CUSTOM_WIDGET",
+  "uncompiledSrcDoc": {
+    "css": "@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap');\n*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Inter',sans-serif;color:#0B0A2E;padding:4px 18px 16px;background:transparent}\nh2{font-family:'Sora',sans-serif;font-size:18px;margin-bottom:4px}.sub{font-size:13px;color:#5D5F88;margin-bottom:12px}\n.warn{background:#FFF4E5;border:1px solid #f5c98a;color:#8a4b00;border-radius:8px;padding:10px 12px;font-size:12.5px;font-weight:600;margin-bottom:12px}\n.chk{display:flex;gap:10px;align-items:flex-start;border:1px solid #DDE3EE;border-radius:10px;padding:10px 12px;cursor:pointer;margin-bottom:12px;font-size:13px}\n.chk input{margin-top:2px;width:16px;height:16px;accent-color:#0B0A2E}\nlabel.f{display:block;font-size:11px;font-weight:700;color:#5D5F88;text-transform:uppercase;letter-spacing:.08em;margin:0 0 4px}\ninput.t,textarea{width:100%;font:500 13px 'Inter',sans-serif;padding:8px 10px;border:1px solid #DDE3EE;border-radius:6px;margin-bottom:10px}\ntextarea{min-height:54px;resize:vertical}.row{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}\n.btn{font:700 12px 'Inter',sans-serif;border-radius:6px;padding:9px 14px;border:1px solid #DDE3EE;background:#fff;color:#0B0A2E;cursor:pointer}\n.btn.pri{background:#0B0A2E;color:#fff;border-color:#0B0A2E}.btn:disabled{opacity:.45;cursor:default}",
+    "html": "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css\"><div id=\"root\"></div>",
+    "js": "var S={checked:false, who:null, note:''}, M={};\nfunction esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;');}\nfunction render(){ var a=M.asset||{}; if(S.who===null) S.who=M.me||'';\n  var emb=/macbook|mobile|phone|tablet|ipad|watch|wearable|chromebook/i.test((a.item_type_name||'')+' '+(a.model_name||''));\n  var me=M.me||''; var ok=S.checked && !!me;\n  document.getElementById('root').innerHTML='<h2>Confirm missing storage</h2><div class=\"sub\">'+esc(a.asset_ref||'')+' · '+esc([a.make_name,a.model_name].filter(Boolean).join(' '))+(a.serial_number?' · '+esc(a.serial_number):'')+'</div>'\n   +(emb?'<div class=\"warn\">'+esc(a.item_type_name||'This device')+'s normally have soldered (built-in) storage that can\\'t be removed. Only confirm if you are certain this device has no storage at all – otherwise it must be erased or have its board shredded.</div>':'')\n   +'<label class=\"chk\"><input type=\"checkbox\" id=\"s_chk\"'+(S.checked?' checked':'')+'><span>I have physically checked this device and there is <b>no hard drive, SSD, M.2 or eMMC storage</b> in it. It will be recorded as received without storage, needing no erasure or shred.</span></label>'\n   +'<label class=\"f\">Confirmed by</label><div style=\"font-size:14px;font-weight:700;margin-bottom:12px\">'+(me?esc(me)+' <span style=\"font-weight:500;color:#5D5F88;font-size:12px\">· signed in · '+new Date().toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})+'</span>':'<span style=\"color:#991B1B\">Not signed in</span>')+'</div>'\n   +'<label class=\"f\">What you found (optional)</label><textarea id=\"s_note\" placeholder=\"e.g. drive bay empty, no caddy fitted; M.2 slot empty\">'+esc(S.note)+'</textarea>'\n   +'<div class=\"row\"><button class=\"btn\" id=\"s_cancel\">Cancel</button><button class=\"btn pri\" id=\"s_ok\"'+(ok?'':' disabled')+'>Confirm – no storage</button></div>';\n  var g=function(i){return document.getElementById(i);};\n  g('s_chk').onchange=function(){ S.checked=this.checked; render(); };\n  g('s_note').oninput=function(){ S.note=this.value; };\n  g('s_cancel').onclick=function(){ S.checked=false; S.note=''; appsmith.triggerEvent('onCancel'); };\n  g('s_ok').onclick=function(){ appsmith.updateModel({ req:{ checked:S.checked, who:me, note:S.note } }); appsmith.triggerEvent('onConfirm'); S.checked=false; S.note=''; };\n}\nappsmith.onReady(function(){ M=appsmith.model||{}; render(); });\nappsmith.onModelChange(function(m){ M=m||{}; render(); });"
+  },
+  "version": 1,
+  "widgetId": "9sxcxgqges",
+  "widgetName": "StorageConfirmWidget"
+}

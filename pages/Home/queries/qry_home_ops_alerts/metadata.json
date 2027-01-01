@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "SELECT * FROM (\n  SELECT collection_id,\n         'Collection date passed' AS category,\n         'Collection #' || collection_id AS ref_label,\n         address1 || ', ' || city AS sub_label,\n         (SELECT COUNT(*) FROM generate_series(collection_date + 1, CURRENT_DATE, interval '1 day') g(d)\n           WHERE EXTRACT(ISODOW FROM g.d) < 6)::int AS days\n  FROM collections\n  WHERE status <> 'Complete' AND collection_date < CURRENT_DATE\n) x\nWHERE days >= 5\nORDER BY days DESC;",
+      "body": "-- booked collections whose collection date has passed but the collection app hasn't recorded them as collected\nSELECT c.collection_id,\n       'Collection date passed – not collected' AS category,\n       'Collection #' || c.collection_id AS ref_label,\n       concat_ws(' · ', cu.customer_name, NULLIF(c.city, 'Not set')) AS sub_label,\n       GREATEST(orbit_workdays_between(c.collection_date, CURRENT_DATE), 1) AS days\nFROM collections c JOIN customers cu ON cu.customer_id = c.customer_id\nWHERE c.status = 'Booked' AND c.collection_date < CURRENT_DATE AND COALESCE(c.job_type, '') <> 'ReturnNow'\nORDER BY days DESC;",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [

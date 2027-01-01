@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "SELECT \n    si.sell_price,\n    a.asset_ref,\n    a.serial_number,\n    mk.make_name,\n    mo.model_name\nFROM sale_items si\nJOIN assets a ON si.asset_id = a.asset_id\nLEFT JOIN makes mk ON mk.make_id = a.make\nLEFT JOIN models mo ON mo.model_id = a.model\nWHERE si.sale_id = {{Number(appsmith.URL.queryParams.sale_id)}};",
+      "body": "SELECT si.sell_price, a.asset_ref, a.serial_number, mk.make_name, mo.model_name, si.returned_at, r.return_ref, r.reason AS return_reason, r.refund_amount, r.outcome AS return_outcome, r.status AS return_status FROM sale_items si JOIN assets a ON si.asset_id = a.asset_id LEFT JOIN makes mk ON mk.make_id = a.make LEFT JOIN models mo ON mo.model_id = a.model LEFT JOIN asset_returns r ON r.return_id = si.return_id WHERE si.sale_id = {{Number(appsmith.URL.queryParams.sale_id)}};",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [

@@ -330,6 +330,12 @@
   "dynamicBindingPathList": [
     {
       "key": "defaultTab"
+    },
+    {
+      "key": "tabsObj.tabu7ln1rooez.isVisible"
+    },
+    {
+      "key": "tabsObj.tabr9uf74qbkp.isVisible"
     }
   ],
   "dynamicHeight": "AUTO_HEIGHT",
@@ -415,7 +421,7 @@
       "id": "tabr9uf74qbkp",
       "index": 4,
       "isDuplicateLabel": false,
-      "isVisible": true,
+      "isVisible": "{{!(!!(((qry_GetAssetById.data||[])[0]||{}).sold || ((qry_GetAssetById.data||[])[0]||{}).status_id === 19))}}",
       "label": "Add parts",
       "widgetId": "fshtnlp6od"
     },
@@ -423,7 +429,7 @@
       "id": "tabu7ln1rooez",
       "index": 3,
       "isDuplicateLabel": false,
-      "isVisible": true,
+      "isVisible": "{{!(!!(((qry_GetAssetById.data||[])[0]||{}).sold || ((qry_GetAssetById.data||[])[0]||{}).status_id === 19))}}",
       "label": "Remove parts",
       "widgetId": "onlm3me0uv"
     }

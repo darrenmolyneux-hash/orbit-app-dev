@@ -1,9 +1,13 @@
 export default {
   confirmAssets: async function () {
-  await qry_collection_update_status.run();
-  navigateTo('Collection_job_View', {
-    collectionId: appsmith.URL.queryParams.collectionId
-  }, 'SAME_WINDOW');
+  try {
+    await qry_collection_update_status.run();
+    showAlert('All assets booked ✓', 'success');
+  } catch (e) {
+    const m = String((e && e.message) || e).replace(/^[\s\S]*?Compliance: /, '').replace(/\s*(Where|CONTEXT|HINT):[\s\S]*$/, '');
+    showAlert(m + ' See Completion checks on the job.', 'error');
+  }
+  navigateTo('Collection_job_View', { collectionId: appsmith.URL.queryParams.collectionId }, 'SAME_WINDOW');
 },
   addAsset: async function () {
   try {
