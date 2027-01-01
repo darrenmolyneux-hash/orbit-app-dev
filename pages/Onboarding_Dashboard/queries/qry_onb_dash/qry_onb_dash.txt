@@ -1,0 +1,18 @@
+WITH c AS (
+  SELECT cu.customer_id, cu.customer_name, cu.account_manager, orbit_compliance(cu.customer_id, NULL) AS comp,
+    (SELECT o FROM onboarding_links o WHERE o.customer_id = cu.customer_id ORDER BY (o.dpa_status = 'Existing client'), o.started_at DESC NULLS LAST LIMIT 1) AS link,
+    (SELECT d FROM dial_certificates d WHERE d.customer_id = cu.customer_id ORDER BY d.valid_to DESC NULLS LAST LIMIT 1) AS dial,
+    (SELECT jsonb_agg(jsonb_build_object('site_id', s.site_id, 'name', COALESCE(NULLIF(s.site_name,''), s.address1), 'comp', orbit_compliance(s.customer_id, s.site_id))) FROM sites s WHERE s.customer_id = cu.customer_id) AS sites,
+    (SELECT min(v.review_due) FROM customer_site_surveys v WHERE v.customer_id = cu.customer_id AND v.status = 'Reviewed') AS next_review,
+    (SELECT max(a.at) FROM onboarding_activity a WHERE a.customer_id = cu.customer_id) AS last_activity,
+    (SELECT count(*) FROM compliance_override_requests q WHERE q.customer_id = cu.customer_id AND q.resolved_at IS NULL) AS open_requests,
+    (SELECT count(*) FROM compliance_overrides o2 WHERE o2.customer_id = cu.customer_id) AS overrides
+  FROM customers cu)
+SELECT c.customer_id, c.customer_name, c.account_manager, c.comp->'dpa_ok' AS dpa_ok, c.comp->'dial_ok' AS dial_ok,
+  (c.link).dpa_status AS dpa_status, (c.link).schedule_status AS schedule_status, (c.link).started_at AS started_at, (c.link).started_by AS started_by,
+  (c.dial).dial_level AS dial_level, (c.dial).valid_to AS dial_valid_to,
+  COALESCE(jsonb_array_length(c.sites), 0) AS site_count,
+  (SELECT count(*) FROM jsonb_array_elements(COALESCE(c.sites,'[]')) x WHERE jsonb_array_length(x->'comp'->'missing') = 0) AS sites_ready,
+  c.sites, c.next_review, c.last_activity, c.open_requests, c.overrides,
+  (c.link) IS NOT NULL AS has_onboarding
+FROM c ORDER BY c.customer_name;

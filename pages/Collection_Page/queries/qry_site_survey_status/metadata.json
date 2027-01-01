@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "SELECT\n  ss.survey_id,\n  ss.surveyed_by,\n  ss.survey_date,\n  ss.last_reviewed_date,\n  ss.vehicle_access_height,\n  ss.parking_loading_bay,\n  ss.lift_restrictions,\n  ss.narrow_corridors,\n  ss.stairs_involved,\n  ss.escort_required,\n  ss.site_induction_required,\n  ss.ppe_requirements,\n  ss.site_hazards,\n  ss.manual_handling_required,\n  ss.security_procedures,\n  ss.security_details,\n  ss.driver_instructions,\n  CASE\n    WHEN ss.survey_id IS NULL THEN 'no_survey'\n    WHEN ss.last_reviewed_date < CURRENT_DATE - INTERVAL '12 months' THEN 'expired'\n    WHEN ss.last_reviewed_date < CURRENT_DATE - INTERVAL '11 months' THEN 'due_soon'\n    ELSE 'current'\n  END AS survey_status\nFROM sites s\nLEFT JOIN site_surveys ss ON ss.site_id = s.site_id\nWHERE s.site_id = {{Number(appsmith.store.col_site_id)}}\nORDER BY ss.survey_id DESC\nLIMIT 1;",
+      "body": "SELECT orbit_compliance({{Number(appsmith.store.col_customer_id) || 0}}, NULLIF({{Number(appsmith.store.col_site_id) || 0}}, 0), CURRENT_DATE) AS comp,\n  COALESCE((SELECT can_override_compliance FROM users WHERE lower(email) = lower({{appsmith.store.userEmail || ''}})), false) AS can_override,\n  (SELECT to_jsonb(v) FROM (SELECT ref, site_name, status, reviewed_by, reviewed_on, review_due, pdf_url FROM customer_site_surveys WHERE site_id = NULLIF({{Number(appsmith.store.col_site_id) || 0}}, 0) ORDER BY submitted_at DESC NULLS LAST LIMIT 1) v) AS latest_survey,\n  (SELECT customer_name FROM customers WHERE customer_id = {{Number(appsmith.store.col_customer_id) || 0}}) AS customer_name,\n  {{Number(appsmith.store.col_site_id) || 0}} AS site_id, {{Number(appsmith.store.col_customer_id) || 0}} AS customer_id;",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [
@@ -29,7 +29,7 @@
     ],
     "name": "qry_site_survey_status",
     "pageId": "Collection_Page",
-    "runBehaviour": "ON_PAGE_LOAD",
+    "runBehaviour": "MANUAL",
     "userSetOnLoad": true
   }
 }

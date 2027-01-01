@@ -1,0 +1,16 @@
+{
+  "gitSyncId": "6b3618f2e5188895b9539ef1_b73d356d-2d2f-46fd-83c4-9de11f7a75a5",
+  "id": "Onboarding_Dashboard_OrbitIdle",
+  "unpublishedCollection": {
+    "name": "OrbitIdle",
+    "pageId": "Onboarding_Dashboard",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": [
+      {
+        "name": "IDLE_MS",
+        "value": "900000"
+      }
+    ]
+  }
+}

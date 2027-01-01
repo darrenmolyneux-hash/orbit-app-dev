@@ -2,13 +2,14 @@ export default {
   onCustomerSelected: async () => {
   const m = CreateCollectionWidget.model;
   await storeValue('col_customer_id', m.col_customer_id);
-  await Promise.all([qry_sites_for_customer.run(), qry_compliance.run()]);
+  await storeValue('col_site_id', null);
+  await Promise.all([qry_sites_for_customer.run(), qry_compliance.run(), qry_site_survey_status.run()]);
 },
   onCancel: () => {
   navigateTo('Upcoming_Collection', {}, 'SAME_WINDOW');
 },
   onSiteSelected: async () => {
-  storeValue('col_site_id', CreateCollectionWidget.model.col_site_id);
+  await storeValue('col_site_id', CreateCollectionWidget.model.col_site_id);
   await qry_site_survey_status.run();
 },
   onGoToSurvey: () => {
@@ -57,13 +58,71 @@ export default {
     const newId = qry_collection_create.data[0].collection_id;
     storeValue('newCollectionId', newId);
     await qry_create_col_asset_ref.run();
+    const sent = await this.sendToCollectionApp(newId);
     navigateTo('Home', {}, 'SAME_WINDOW');
-    showAlert('Collection created successfully ✓', 'success');
+    if (sent.ok) showAlert('Collection ' + newId + ' created and sent to the collection app ✓' + (sent.gaps.length ? ' Still to fill in there: ' + sent.gaps.join(', ') + '.' : ''), sent.gaps.length ? 'warning' : 'success');
+    else showAlert('Collection ' + newId + ' created, but it could not be sent to the collection app (' + sent.error + '). Open the job and use "Send to collection app".', 'warning');
   } catch (err) {
-    showAlert('Failed to create collection: ' + err.message, 'error');
+    showAlert(String(err.message || err).indexOf('Compliance:') >= 0 ? String(err.message).replace(/^[\s\S]*?Compliance: /, '') : 'Failed to create collection: ' + err.message, 'error');
   }
 },
   onPageLoad: async () => {
   await storeValue('col_customer_id', null);
+},
+  onOverride: async () => {
+  const r = CreateCollectionWidget.model.req || ({});
+  try {
+    await qry_override_create.run({
+      customerId: r.customerId,
+      siteId: r.siteId,
+      checks: r.checks,
+      missing: r.missing,
+      reason: r.reason
+    });
+    await qry_site_survey_status.run();
+    showAlert('Override recorded. You can book this collection today.', 'success');
+  } catch (e) {
+    showAlert(String(e && e.message || e).replace(/^[\s\S]*?(Not authorised|Give a reason|Tick which)/, '$1'), 'error');
+    await qry_site_survey_status.run();
+  }
+},
+  onRequestOverride: async () => {
+  const r = CreateCollectionWidget.model.req || ({});
+  try {
+    await qry_override_request_log.run({
+      customerId: r.customerId,
+      siteId: r.siteId,
+      missing: r.missing,
+      note: r.note
+    });
+    const site = (qry_sites_for_customer.data || []).find(s => s.site_id === r.siteId) || ({});
+    const res = await qry_onb_call.run({
+      action: 'override',
+      data: {
+        company: (qry_site_survey_status.data[0] || ({})).customer_name || '',
+        site: [site.address1, site.city, site.postcode].filter(Boolean).join(', '),
+        date: r.date || '',
+        missing: r.missing,
+        by: appsmith.store.userName || '',
+        note: r.note || '',
+        link: 'https://orbit.mbhglobal.co.uk'
+      }
+    });
+    const b = typeof res === 'string' ? JSON.parse(res) : res;
+    if (!b || !b.ok) showAlert('Request logged, but the email did not send (' + (b && b.error || 'no reply') + '). Let Darren know directly.', 'warning'); else showAlert('Override requested. Darren has been emailed.', 'success');
+  } catch (e) {
+    showAlert('Could not send the request: ' + String(e && e.message || e), 'error');
+  }
+},
+  sendToCollectionApp: async (id) => {
+  try {
+    const p = ((await qry_custody_payload.run({ id: id }))[0] || {}).p;
+    if (!p) throw new Error('collection not found');
+    const res = await qry_onb_call.run({ action: 'col_create', data: p });
+    const b = typeof res === 'string' ? JSON.parse(res) : res;
+    if (!b || !b.ok) throw new Error(b && b.error === 'Unknown action' ? 'the onboarding app needs deploying again' : ((b && b.error) || 'no reply'));
+    await qry_custody_link.run({ appId: b.id, id: id, status: b.status || 'Booked' });
+    return { ok: true, id: b.id, gaps: b.gaps || [] };
+  } catch (e) { return { ok: false, gaps: [], error: String((e && e.message) || e).replace(/key=[A-Za-z0-9]+/g, 'key=…').replace(/https?:\/\/\S+/g, '[onboarding app]') }; }
 }
 }

@@ -1,24 +1,7 @@
-INSERT INTO customers (
-  customer_name, contact_name, contact_number, email, job_title,
-  dial_ref, dial_expiry, msa_signed, account_manager,
-  address1, address2, city, postcode, default_instructions,
-  created_by, created_at
-) VALUES (
-  {{appsmith.store.customer_name}},
-  {{appsmith.store.contact_name}},
-  {{appsmith.store.contact_number}},
-  {{appsmith.store.email}},
-  {{appsmith.store.job_title}},
-  {{appsmith.store.dial_rating}},
-  {{appsmith.store.dial_expiry}},
-  {{appsmith.store.msa_signed}},
-  {{appsmith.store.account_manager}},
-  {{appsmith.store.address1}},
-  {{appsmith.store.address2}},
-  {{appsmith.store.city}},
-  {{appsmith.store.postcode}},
-  {{appsmith.store.default_instructions}},
-  {{appsmith.store.userName}},
-  NOW()
-)
+INSERT INTO customers (customer_name, contact_name, contact_number, email, job_title, account_manager, default_instructions,
+  company_no, registered_in, registered_address, notices_email, address1, address2, city, postcode, created_by, created_at)
+VALUES ({{(this.params.f || {}).customer_name}}, {{(this.params.f || {}).contact_name || ''}}, NULLIF({{(this.params.f || {}).contact_number || ''}}, ''), {{(this.params.f || {}).email || ''}}, NULLIF({{(this.params.f || {}).job_title || ''}}, ''),
+  NULLIF({{(this.params.f || {}).account_manager || ''}}, ''), NULLIF({{(this.params.f || {}).default_instructions || ''}}, ''), NULLIF({{(this.params.f || {}).company_no || ''}}, ''), NULLIF({{(this.params.f || {}).registered_in || ''}}, ''),
+  NULLIF({{(this.params.f || {}).registered_address || ''}}, ''), NULLIF({{(this.params.f || {}).notices_email || ''}}, ''), NULLIF({{(this.params.f || {}).address1 || ''}}, ''), NULLIF({{(this.params.f || {}).address2 || ''}}, ''),
+  NULLIF({{(this.params.f || {}).city || ''}}, ''), NULLIF({{(this.params.f || {}).postcode || ''}}, ''), {{appsmith.store.userName || ''}}, NOW())
 RETURNING customer_id, customer_name;

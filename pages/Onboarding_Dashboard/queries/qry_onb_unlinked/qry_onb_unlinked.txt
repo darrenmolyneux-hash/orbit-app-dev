@@ -1,0 +1,5 @@
+SELECT
+  (SELECT count(*) FROM onboarding_links WHERE customer_id IS NULL) AS records,
+  (SELECT count(*) FROM customer_site_surveys WHERE customer_id IS NULL OR site_id IS NULL) AS surveys,
+  (SELECT count(*) FROM dial_certificates WHERE customer_id IS NULL AND valid_to >= CURRENT_DATE) AS dials,
+  (SELECT max(synced_at) FROM onboarding_links) AS synced_at;

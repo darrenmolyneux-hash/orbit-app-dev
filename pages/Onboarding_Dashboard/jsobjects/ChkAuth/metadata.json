@@ -1,0 +1,11 @@
+{
+  "gitSyncId": "6b3618f2e5188895b9539ef1_1fd6455d-fa1f-4b1a-bd7b-625525673f46",
+  "id": "Onboarding_Dashboard_ChkAuth",
+  "unpublishedCollection": {
+    "name": "ChkAuth",
+    "pageId": "Onboarding_Dashboard",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": []
+  }
+}

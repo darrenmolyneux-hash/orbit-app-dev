@@ -92,6 +92,10 @@
     {
       "id": "Asset_Pricing _History",
       "isDefault": false
+    },
+    {
+      "id": "Onboarding_Dashboard",
+      "isDefault": false
     }
   ],
   "unpublishedAppLayout": {

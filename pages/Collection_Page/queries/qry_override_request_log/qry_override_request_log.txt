@@ -1,0 +1,3 @@
+INSERT INTO compliance_override_requests (customer_id, site_id, requested_by, missing, note)
+VALUES ({{Number(this.params.customerId)}}, NULLIF({{Number(this.params.siteId) || 0}}, 0), {{appsmith.store.userName || ''}}, {{this.params.missing || ''}}, NULLIF({{this.params.note || ''}}, ''))
+RETURNING id;

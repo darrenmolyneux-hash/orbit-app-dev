@@ -1,0 +1,1 @@
+SELECT orbit_custody_sync({{JSON.stringify(this.params.p || {jobs: []})}}::jsonb) AS r;
