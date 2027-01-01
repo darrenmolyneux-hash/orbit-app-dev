@@ -1,0 +1,2 @@
+SELECT orbit_collection_checks({{Number(appsmith.URL.queryParams.collectionId)}}) AS c,
+  COALESCE((SELECT can_override_compliance FROM users WHERE lower(email) = lower({{appsmith.store.userEmail || ''}})), false) AS can;

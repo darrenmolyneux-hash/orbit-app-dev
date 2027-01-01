@@ -1,0 +1,1 @@
+SELECT orbit_waste_batches_view() AS v;

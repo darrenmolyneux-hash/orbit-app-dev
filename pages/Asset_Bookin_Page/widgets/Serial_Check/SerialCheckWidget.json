@@ -1,0 +1,89 @@
+{
+  "backgroundColor": "#FFFFFF",
+  "borderColor": "#E0DEDE",
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "borderWidth": "1",
+  "bottomRow": 40,
+  "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
+  "defaultModel": "{{ { check: appsmith.store.serialCheck || null, collectionId: Number(appsmith.URL.queryParams.collectionId) || null } }}",
+  "dynamicBindingPathList": [
+    {
+      "key": "theme"
+    },
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "boxShadow"
+    },
+    {
+      "key": "defaultModel"
+    }
+  ],
+  "dynamicHeight": "FIXED",
+  "dynamicPropertyPathList": [
+    {
+      "key": "onBookNew"
+    },
+    {
+      "key": "onOpen"
+    },
+    {
+      "key": "onCancel"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onBookNew"
+    },
+    {
+      "key": "onOpen"
+    },
+    {
+      "key": "onCancel"
+    }
+  ],
+  "events": [
+    "onBookNew",
+    "onOpen",
+    "onCancel"
+  ],
+  "isCanvas": false,
+  "isLoading": false,
+  "isSearchWildcard": true,
+  "isVisible": true,
+  "key": "umq226nmjb",
+  "leftColumn": 0,
+  "maxDynamicHeight": 9000,
+  "minDynamicHeight": 4,
+  "mobileBottomRow": 63,
+  "mobileLeftColumn": 0,
+  "mobileRightColumn": 22,
+  "mobileTopRow": 33,
+  "needsErrorInfo": false,
+  "onBookNew": "{{SerialCheck.bookNew()}}",
+  "onCancel": "{{SerialCheck.cancel()}}",
+  "onOpen": "{{SerialCheck.open(SerialCheckWidget.model.openId)}}",
+  "parentColumnSpace": 6.9375,
+  "parentId": "vzr8p1m14w",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "rightColumn": 62,
+  "shouldScrollContents": true,
+  "srcDoc": {
+    "css": "@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap');\n*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Inter',sans-serif;color:#0B0A2E;padding:4px 18px 16px;background:transparent}\nh2{font-family:'Sora',sans-serif;font-size:18px;margin-bottom:4px}.sub{font-size:13px;color:#5D5F88;margin-bottom:12px}\n.warn{background:#FFF4E5;border:1px solid #f5c98a;color:#8a4b00;border-radius:8px;padding:10px 12px;font-size:12.5px;font-weight:600;margin-bottom:12px}\n.chk{display:flex;gap:10px;align-items:flex-start;border:1px solid #DDE3EE;border-radius:10px;padding:10px 12px;cursor:pointer;margin-bottom:12px;font-size:13px}\n.chk input{margin-top:2px;width:16px;height:16px;accent-color:#0B0A2E}\nlabel.f{display:block;font-size:11px;font-weight:700;color:#5D5F88;text-transform:uppercase;letter-spacing:.08em;margin:0 0 4px}\ninput.t,textarea{width:100%;font:500 13px 'Inter',sans-serif;padding:8px 10px;border:1px solid #DDE3EE;border-radius:6px;margin-bottom:10px}\ntextarea{min-height:54px;resize:vertical}.row{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}\n.btn{font:700 12px 'Inter',sans-serif;border-radius:6px;padding:9px 14px;border:1px solid #DDE3EE;background:#fff;color:#0B0A2E;cursor:pointer}\n.btn.pri{background:#0B0A2E;color:#fff;border-color:#0B0A2E}.btn:disabled{opacity:.45;cursor:default}\n.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}\nselect.t{width:100%;font:500 13px 'Inter',sans-serif;padding:8px 10px;border:1px solid #DDE3EE;border-radius:6px;margin-bottom:10px;background:#fff}\n.pre{display:flex;align-items:center;border:1px solid #DDE3EE;border-radius:6px;margin-bottom:10px;background:#fff}.pre span{padding:0 0 0 10px;color:#5D5F88;font-weight:600;font-size:13px}.pre input{border:0;margin:0}\n.sum{background:#F6F7FB;border-radius:10px;padding:10px 12px;margin:2px 0 12px;font-size:13px}.sum div{display:flex;justify-content:space-between;padding:2px 0}.sum .net{font-weight:700;border-top:1px solid #DDE3EE;margin-top:4px;padding-top:6px}\n.err{background:#FEE2E2;color:#991B1B;border-radius:8px;padding:9px 12px;font-size:12.5px;font-weight:600;margin-bottom:10px}.hint{font-size:11.5px;color:#5D5F88;margin:-6px 0 10px}\n.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.chip{font:600 12.5px 'Inter',sans-serif;border:1px solid #DDE3EE;background:#fff;color:#0B0A2E;border-radius:999px;padding:7px 12px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}.chip small{font-size:10.5px;color:#8E91BB;font-weight:600}.chip:hover{border-color:#0B0A2E}.chip.on{background:#0B0A2E;color:#fff;border-color:#0B0A2E}.chip.on small{color:#A3E851}\n.hit{border:1px solid #DDE3EE;border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:12.5px}.hit.same{border-color:#F5B5AE;background:#FFF5F4}\n.hit .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.hit .ref{font:700 14px Inter,sans-serif}\n.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 12px}.kv span{display:block;font-size:10.5px;color:#8E91BB;font-weight:600}.kv b{font-size:12.5px}\n.big{display:flex;gap:10px;align-items:flex-start;border-radius:10px;padding:11px 13px;margin-bottom:12px;font-size:13px}.big i{font-size:20px;margin-top:1px}\n.b-red{background:#FEE2E2;color:#7F1D1D}.b-blue{background:#EEF6FF;color:#0B3B6E}\n.lnk{font:600 12px Inter,sans-serif;background:none;border:0;color:#016F8B;cursor:pointer;padding:0;text-decoration:underline}",
+    "html": "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css\"><div id=\"root\"></div>",
+    "js": "var M={};\nfunction esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;');}\nfunction dt(d){if(!d)return '—';var x=new Date(d);return isNaN(x)?esc(d):x.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});}\nfunction ago(n){n=Number(n)||0;if(n<1)return 'today';if(n<45)return n+' day'+(n===1?'':'s')+' ago';if(n<730)return Math.round(n/30)+' months ago';return Math.round(n/365)+' years ago';}\nfunction render(){var c=M.check; var root=document.getElementById('root'); if(!c){root.innerHTML='';return;}\n  var list=c.matches||[]; var same=list.filter(function(x){return x.same_collection;}); var other=list.filter(function(x){return !x.same_collection;});\n  var h='<h2>Serial already in Orbit</h2><div class=\"sub\">Serial <b>'+esc(c.serial)+'</b></div>';\n  if(same.length){ h+='<div class=\"big b-red\"><i class=\"ti ti-copy\"></i><div><b>Already booked into this collection.</b> This is almost certainly a duplicate – the same device scanned twice. It has <b>not</b> been added again.</div></div>'; }\n  else { h+='<div class=\"big b-blue\"><i class=\"ti ti-history\"></i><div><b>This device has been through MBH before</b> on a different collection. If it has come back in, book it in as a <b>new record for this collection</b> – it keeps its own chain of custody, erasure and certificate, and is linked to its history.</div></div>'; }\n  h+=list.map(function(x){return '<div class=\"hit'+(x.same_collection?' same':'')+'\"><div class=\"top\"><span class=\"ref\">'+esc(x.asset_ref)+'</span><button class=\"lnk\" data-open=\"'+x.asset_id+'\">Open record ↗</button></div>'\n    +'<div class=\"kv\"><div><span>Collection</span><b>#'+esc(x.collection_id)+(x.same_collection?' (this one)':'')+'</b></div><div><span>Customer</span><b>'+esc(x.customer||'—')+'</b></div><div><span>Booked in</span><b>'+dt(x.date_added)+' · '+ago(x.days_ago)+'</b></div>'\n    +'<div><span>Device</span><b>'+esc(x.device||'—')+'</b></div><div><span>Status</span><b>'+esc(x.status||'—')+'</b></div><div><span>Sale / returns</span><b>'+(x.sale_ref?esc(x.sale_ref):(x.sold?'Sold':'—'))+(Number(x.returns)?' · '+x.returns+' return'+(x.returns>1?'s':''):'')+'</b></div></div></div>';}).join('');\n  h+='<div class=\"row\" style=\"margin-top:10px\"><button class=\"btn\" id=\"x_cancel\">'+(same.length?'OK – don\\'t add':'Cancel')+'</button>'+(same.length?'':'<button class=\"btn pri\" id=\"x_new\">Book in as new record (linked)</button>')+'</div>';\n  root.innerHTML=h;\n  Array.prototype.forEach.call(document.querySelectorAll('[data-open]'),function(b){b.onclick=function(){appsmith.updateModel({openId:Number(b.getAttribute('data-open'))});setTimeout(function(){appsmith.triggerEvent('onOpen');},80);};});\n  document.getElementById('x_cancel').onclick=function(){appsmith.triggerEvent('onCancel');};\n  var n=document.getElementById('x_new'); if(n) n.onclick=function(){n.disabled=true;n.textContent='Booking in…';appsmith.triggerEvent('onBookNew');};\n}\nappsmith.onReady(function(){M=appsmith.model||{};render();});\nappsmith.onModelChange(function(m){M=m||{};render();});"
+  },
+  "theme": "{{appsmith.theme}}",
+  "topRow": 4,
+  "type": "CUSTOM_WIDGET",
+  "uncompiledSrcDoc": {
+    "css": "@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap');\n*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Inter',sans-serif;color:#0B0A2E;padding:4px 18px 16px;background:transparent}\nh2{font-family:'Sora',sans-serif;font-size:18px;margin-bottom:4px}.sub{font-size:13px;color:#5D5F88;margin-bottom:12px}\n.warn{background:#FFF4E5;border:1px solid #f5c98a;color:#8a4b00;border-radius:8px;padding:10px 12px;font-size:12.5px;font-weight:600;margin-bottom:12px}\n.chk{display:flex;gap:10px;align-items:flex-start;border:1px solid #DDE3EE;border-radius:10px;padding:10px 12px;cursor:pointer;margin-bottom:12px;font-size:13px}\n.chk input{margin-top:2px;width:16px;height:16px;accent-color:#0B0A2E}\nlabel.f{display:block;font-size:11px;font-weight:700;color:#5D5F88;text-transform:uppercase;letter-spacing:.08em;margin:0 0 4px}\ninput.t,textarea{width:100%;font:500 13px 'Inter',sans-serif;padding:8px 10px;border:1px solid #DDE3EE;border-radius:6px;margin-bottom:10px}\ntextarea{min-height:54px;resize:vertical}.row{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}\n.btn{font:700 12px 'Inter',sans-serif;border-radius:6px;padding:9px 14px;border:1px solid #DDE3EE;background:#fff;color:#0B0A2E;cursor:pointer}\n.btn.pri{background:#0B0A2E;color:#fff;border-color:#0B0A2E}.btn:disabled{opacity:.45;cursor:default}\n.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}\nselect.t{width:100%;font:500 13px 'Inter',sans-serif;padding:8px 10px;border:1px solid #DDE3EE;border-radius:6px;margin-bottom:10px;background:#fff}\n.pre{display:flex;align-items:center;border:1px solid #DDE3EE;border-radius:6px;margin-bottom:10px;background:#fff}.pre span{padding:0 0 0 10px;color:#5D5F88;font-weight:600;font-size:13px}.pre input{border:0;margin:0}\n.sum{background:#F6F7FB;border-radius:10px;padding:10px 12px;margin:2px 0 12px;font-size:13px}.sum div{display:flex;justify-content:space-between;padding:2px 0}.sum .net{font-weight:700;border-top:1px solid #DDE3EE;margin-top:4px;padding-top:6px}\n.err{background:#FEE2E2;color:#991B1B;border-radius:8px;padding:9px 12px;font-size:12.5px;font-weight:600;margin-bottom:10px}.hint{font-size:11.5px;color:#5D5F88;margin:-6px 0 10px}\n.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.chip{font:600 12.5px 'Inter',sans-serif;border:1px solid #DDE3EE;background:#fff;color:#0B0A2E;border-radius:999px;padding:7px 12px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}.chip small{font-size:10.5px;color:#8E91BB;font-weight:600}.chip:hover{border-color:#0B0A2E}.chip.on{background:#0B0A2E;color:#fff;border-color:#0B0A2E}.chip.on small{color:#A3E851}\n.hit{border:1px solid #DDE3EE;border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:12.5px}.hit.same{border-color:#F5B5AE;background:#FFF5F4}\n.hit .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.hit .ref{font:700 14px Inter,sans-serif}\n.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 12px}.kv span{display:block;font-size:10.5px;color:#8E91BB;font-weight:600}.kv b{font-size:12.5px}\n.big{display:flex;gap:10px;align-items:flex-start;border-radius:10px;padding:11px 13px;margin-bottom:12px;font-size:13px}.big i{font-size:20px;margin-top:1px}\n.b-red{background:#FEE2E2;color:#7F1D1D}.b-blue{background:#EEF6FF;color:#0B3B6E}\n.lnk{font:600 12px Inter,sans-serif;background:none;border:0;color:#016F8B;cursor:pointer;padding:0;text-decoration:underline}",
+    "html": "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css\"><div id=\"root\"></div>",
+    "js": "var M={};\nfunction esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;');}\nfunction dt(d){if(!d)return '—';var x=new Date(d);return isNaN(x)?esc(d):x.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});}\nfunction ago(n){n=Number(n)||0;if(n<1)return 'today';if(n<45)return n+' day'+(n===1?'':'s')+' ago';if(n<730)return Math.round(n/30)+' months ago';return Math.round(n/365)+' years ago';}\nfunction render(){var c=M.check; var root=document.getElementById('root'); if(!c){root.innerHTML='';return;}\n  var list=c.matches||[]; var same=list.filter(function(x){return x.same_collection;}); var other=list.filter(function(x){return !x.same_collection;});\n  var h='<h2>Serial already in Orbit</h2><div class=\"sub\">Serial <b>'+esc(c.serial)+'</b></div>';\n  if(same.length){ h+='<div class=\"big b-red\"><i class=\"ti ti-copy\"></i><div><b>Already booked into this collection.</b> This is almost certainly a duplicate – the same device scanned twice. It has <b>not</b> been added again.</div></div>'; }\n  else { h+='<div class=\"big b-blue\"><i class=\"ti ti-history\"></i><div><b>This device has been through MBH before</b> on a different collection. If it has come back in, book it in as a <b>new record for this collection</b> – it keeps its own chain of custody, erasure and certificate, and is linked to its history.</div></div>'; }\n  h+=list.map(function(x){return '<div class=\"hit'+(x.same_collection?' same':'')+'\"><div class=\"top\"><span class=\"ref\">'+esc(x.asset_ref)+'</span><button class=\"lnk\" data-open=\"'+x.asset_id+'\">Open record ↗</button></div>'\n    +'<div class=\"kv\"><div><span>Collection</span><b>#'+esc(x.collection_id)+(x.same_collection?' (this one)':'')+'</b></div><div><span>Customer</span><b>'+esc(x.customer||'—')+'</b></div><div><span>Booked in</span><b>'+dt(x.date_added)+' · '+ago(x.days_ago)+'</b></div>'\n    +'<div><span>Device</span><b>'+esc(x.device||'—')+'</b></div><div><span>Status</span><b>'+esc(x.status||'—')+'</b></div><div><span>Sale / returns</span><b>'+(x.sale_ref?esc(x.sale_ref):(x.sold?'Sold':'—'))+(Number(x.returns)?' · '+x.returns+' return'+(x.returns>1?'s':''):'')+'</b></div></div></div>';}).join('');\n  h+='<div class=\"row\" style=\"margin-top:10px\"><button class=\"btn\" id=\"x_cancel\">'+(same.length?'OK – don\\'t add':'Cancel')+'</button>'+(same.length?'':'<button class=\"btn pri\" id=\"x_new\">Book in as new record (linked)</button>')+'</div>';\n  root.innerHTML=h;\n  Array.prototype.forEach.call(document.querySelectorAll('[data-open]'),function(b){b.onclick=function(){appsmith.updateModel({openId:Number(b.getAttribute('data-open'))});setTimeout(function(){appsmith.triggerEvent('onOpen');},80);};});\n  document.getElementById('x_cancel').onclick=function(){appsmith.triggerEvent('onCancel');};\n  var n=document.getElementById('x_new'); if(n) n.onclick=function(){n.disabled=true;n.textContent='Booking in…';appsmith.triggerEvent('onBookNew');};\n}\nappsmith.onReady(function(){M=appsmith.model||{};render();});\nappsmith.onModelChange(function(m){M=m||{};render();});"
+  },
+  "version": 1,
+  "widgetId": "p5185jwsgh",
+  "widgetName": "SerialCheckWidget"
+}

@@ -1,13 +1,28 @@
 export default {
   confirmAssets: async function () {
-  await qry_collection_update_status.run();
-  navigateTo('Collection_job_View', {
-    collectionId: appsmith.URL.queryParams.collectionId
-  }, 'SAME_WINDOW');
-},
-  addAsset: async function () {
   try {
-    var asset = Custom3.model.asset;
+    await qry_collection_update_status.run();
+    showAlert('All assets booked ✓', 'success');
+  } catch (e) {
+    const m = String((e && e.message) || e).replace(/^[\s\S]*?Compliance: /, '').replace(/\s*(Where|CONTEXT|HINT):[\s\S]*$/, '');
+    showAlert(m + ' See Completion checks on the job.', 'error');
+  }
+  navigateTo('Collection_job_View', { collectionId: appsmith.URL.queryParams.collectionId }, 'SAME_WINDOW');
+},
+  addAsset: async function (opts) {
+  try {
+    var asset = (opts && opts.asset) || Custom3.model.asset;
+    if (asset.serial_no && !(opts && opts.checked)) {
+      const lk = await qry_serial_lookup.run({ serial: asset.serial_no });
+      const matches = (lk && lk[0] && lk[0].r) || [];
+      if (matches.length) {
+        await storeValue('serialCheck', { serial: asset.serial_no, asset: asset, matches: matches, at: Date.now() });
+        showModal('Serial_Check');
+        return false;
+      }
+    }
+    await storeValue('pendingPrevAsset', (opts && opts.linkTo) ? Number(opts.linkTo) : 0);
+    await storeValue('pendingAssetTag', asset.asset_tag || '');
     var qty = parseInt(asset.qty) || 1;
     await storeValue('pendingItemType', Number(asset.item_type_id));
     await storeValue('pendingMake', Number(asset.make_id));

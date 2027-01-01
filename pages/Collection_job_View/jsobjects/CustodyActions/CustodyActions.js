@@ -34,9 +34,11 @@ export default {
   });
 },
   pageLoad: async () => {
-  await storeValue('cc_msg', null); await storeValue('cc_busy', '');
-  const r = await qry_custody_get.run(); const cc = r && r[0] && r[0].cc;
-  if (cc && (cc.app_status !== 'Received' || !cc.sigs || !cc.sigs.driver)) await this.refresh(true);
+  await storeValue('cc_msg', null);
+  await storeValue('cc_busy', '');
+  const r = await qry_custody_get.run();
+  const cc = r && r[0] && r[0].cc;
+  if (cc && (cc.app_status !== 'Received' || !cc.sigs || !cc.sigs.driver)) await CustodyActions.refresh(true);
 },
   current: () => qry_custody_get.data && qry_custody_get.data[0] && qry_custody_get.data[0].cc || null,
   refresh: async silent => {
@@ -61,7 +63,7 @@ export default {
       if (!silent) await CustodyActions.say('Updated from the collection app.');
     } else if (!silent) await CustodyActions.say(cc ? 'This job was not found in the collection app.' : 'This collection is not in the collection app yet.', !!cc);
     await qry_custody_get.run();
-    await qry_collection_get.run();
+    await qry_collection_get.run(); try { await qry_checks_get.run(); } catch (e) {}
     try {
       await qry_collection_notes_get.run();
     } catch (e) {}

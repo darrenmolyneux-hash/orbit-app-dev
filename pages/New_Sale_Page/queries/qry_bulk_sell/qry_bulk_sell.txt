@@ -1,0 +1,1 @@
+SELECT orbit_bulk_sell({{JSON.stringify(this.params.p || {})}}::jsonb) AS r;

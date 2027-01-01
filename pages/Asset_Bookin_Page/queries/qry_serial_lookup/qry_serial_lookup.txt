@@ -1,0 +1,1 @@
+SELECT orbit_serial_lookup({{String(this.params.serial || '')}}, {{Number(appsmith.URL.queryParams.collectionId) || 0}}) AS r;

@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "UPDATE assets\nSET last_changed_by = {{appsmith.store.userEmail}}, status_id = 4\nWHERE asset_id = {{ qry_GetAssetById.data[0].asset_id }};",
+      "body": "-- Only moves intake assets (Received / Awaiting Arrival) to Data Erasure; anything further along keeps its status\n-- (the update still re-runs the automatic status rules, so a graded, priced, lock-free asset goes to Available for Sale)\nUPDATE assets\nSET last_changed_by = {{appsmith.store.userEmail}},\n    status_id = CASE WHEN status_id IN (1, 2) THEN 4 ELSE status_id END\nWHERE asset_id = {{ qry_GetAssetById.data[0].asset_id }};",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [

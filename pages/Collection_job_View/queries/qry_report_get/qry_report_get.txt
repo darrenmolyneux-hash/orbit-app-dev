@@ -1,0 +1,1 @@
+SELECT orbit_collection_report({{Number(appsmith.URL.queryParams.collectionId)}}) AS r;

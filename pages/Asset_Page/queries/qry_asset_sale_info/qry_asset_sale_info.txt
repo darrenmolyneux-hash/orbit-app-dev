@@ -1,0 +1,3 @@
+SELECT s.sale_id, s.sale_ref, s.platform, orbit_platform_name(s.platform) AS platform_label, s.platform_order_ref, s.sale_date, s.buyer_name, COALESCE(si.sell_price, s.total_price) AS price, COALESCE(s.sold_by, orbit_person(s.created_by)) AS sold_by
+FROM assets a JOIN sales s ON s.sale_id = a.sale_id LEFT JOIN sale_items si ON si.sale_id = s.sale_id AND si.asset_id = a.asset_id
+WHERE a.asset_id = {{Number(appsmith.URL.queryParams.asset_id) || 0}};

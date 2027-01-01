@@ -1,0 +1,11 @@
+{
+  "gitSyncId": "6b3618f2e5188895b9539ef1_94d0225a-b748-4132-9718-b6f1bba9adc8",
+  "id": "Asset_Bookin_Page_SerialCheck",
+  "unpublishedCollection": {
+    "name": "SerialCheck",
+    "pageId": "Asset_Bookin_Page",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": []
+  }
+}

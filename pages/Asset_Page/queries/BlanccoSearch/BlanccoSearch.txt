@@ -2,7 +2,7 @@
   "filter": {
    "date": {
   "gte": "2024-01-01T00:00:00Z",
-  "lt": "2026-12-31T23:59:59Z"
+  "lt": "{{ new Date(Date.now() + 86400000).toISOString() }}"
 },
     "fields": [
       {

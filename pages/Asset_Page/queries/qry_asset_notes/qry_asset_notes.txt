@@ -1,0 +1,1 @@
+SELECT orbit_asset_notes({{Number(appsmith.URL.queryParams.asset_id)}}) AS n;

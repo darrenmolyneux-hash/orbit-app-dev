@@ -1,0 +1,11 @@
+{
+  "gitSyncId": "6b3618f2e5188895b9539ef1_87e2345b-25c3-426b-8c6c-754432a47e74",
+  "id": "Collection_job_View_ReportActions",
+  "unpublishedCollection": {
+    "name": "ReportActions",
+    "pageId": "Collection_job_View",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": []
+  }
+}

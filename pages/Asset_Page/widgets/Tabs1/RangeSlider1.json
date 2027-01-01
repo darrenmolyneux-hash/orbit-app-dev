@@ -1,7 +1,7 @@
 {
   "accentColor": "{{ (BatteryManualCheck.isChecked && BatteryManualInput.text !== '' ? Number(BatteryManualInput.text) : (qry_GetAssetById.data?.[0]?.battery_health_manual !== null && qry_GetAssetById.data?.[0]?.battery_health_manual !== undefined ? Number(qry_GetAssetById.data?.[0]?.battery_health_manual) : Number((BlanccoParser.parseBlancco().battery_health || '0').replace('%', '')))) >= 80 ? \"#04CD82\" : \"#D50000\" }}",
   "animateLoading": true,
-  "bottomRow": 58,
+  "bottomRow": 358,
   "defaultEndValue": "{{ (BatteryManualCheck.isChecked && BatteryManualInput.text !== '' ? Number(BatteryManualInput.text) : (qry_GetAssetById.data?.[0]?.battery_health_manual !== null && qry_GetAssetById.data?.[0]?.battery_health_manual !== undefined ? Number(qry_GetAssetById.data?.[0]?.battery_health_manual) : Number((BlanccoParser.parseBlancco().battery_health || '0').replace('%', '')))) }}",
   "defaultStartValue": "{{0}}",
   "dynamicBindingPathList": [
@@ -26,7 +26,7 @@
   "dynamicTriggerPathList": [],
   "isDisabled": false,
   "isLoading": false,
-  "isVisible": true,
+  "isVisible": false,
   "key": "w1pddf53z0",
   "labelAlignment": "left",
   "labelPosition": "Top",
@@ -70,7 +70,7 @@
   "sliderSize": "m",
   "step": "1",
   "tooltipAlwaysOn": false,
-  "topRow": 50,
+  "topRow": 350,
   "type": "RANGE_SLIDER_WIDGET",
   "version": 1,
   "widgetId": "4mjimeappi",

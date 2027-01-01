@@ -1,0 +1,1 @@
+SELECT orbit_waste_batch({{JSON.stringify(Object.assign({}, this.params.p || {}, { by: appsmith.store.userEmail || appsmith.store.userName || '' }))}}::jsonb) AS r;

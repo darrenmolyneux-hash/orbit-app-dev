@@ -1,4 +1,0 @@
-INSERT INTO waste_batch_pallets (batch_id, pallet_id)
-SELECT {{Number(this.params.batchId)}}, x::int
-FROM jsonb_array_elements_text(CAST({{Array.isArray(this.params.palletIds) ? JSON.stringify(this.params.palletIds) : JSON.stringify(String(this.params.palletIds || '').split(',').map(s => s.trim()).filter(Boolean))}} AS jsonb)) AS x
-ON CONFLICT DO NOTHING;

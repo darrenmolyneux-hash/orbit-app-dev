@@ -115,6 +115,14 @@ export default {
         return;
       }
     }
+    const sl = await qry_home_search_sale.run({
+      query: q
+    });
+    if (sl && sl[0]) {
+      if (Number(sl[0].items) === 1 && sl[0].asset_id) navigateTo('Asset_Page', { asset_id: sl[0].asset_id }, 'SAME_WINDOW');
+      else navigateTo('SaleDetails', { sale_id: sl[0].sale_id }, 'SAME_WINDOW');
+      return;
+    }
     const a = await qry_home_search_asset_ref.run({
       query: q + '%'
     });
@@ -133,10 +141,12 @@ export default {
       }, 'SAME_WINDOW');
       return;
     }
-    await storeValue('searchErrorMessage', 'Nothing found for "' + q + '". Try an asset ref (e.g. 001-00245), a serial number or a collection number.');
+    await storeValue('searchErrorMessage', 'Nothing found for "' + q + '". Try an asset ref (e.g. 001-00245), a serial number, a collection number, a platform sale number or an invoice number.');
   } catch (err) {
     await storeValue('searchErrorMessage', 'Search failed: ' + err.message);
   }
 },
-  clearSearchError: async () => { await storeValue('searchErrorMessage', ''); }
+  clearSearchError: async () => {
+  await storeValue('searchErrorMessage', '');
+}
 }

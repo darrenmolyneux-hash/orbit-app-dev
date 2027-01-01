@@ -1,0 +1,11 @@
+{
+  "gitSyncId": "6b3618f2e5188895b9539ef1_48cc365b-63e6-4b64-afef-f92389410667",
+  "id": "Waste_Detail_Page_WasteBatchActions",
+  "unpublishedCollection": {
+    "name": "WasteBatchActions",
+    "pageId": "Waste_Detail_Page",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": []
+  }
+}

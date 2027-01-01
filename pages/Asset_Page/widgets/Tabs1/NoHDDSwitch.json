@@ -2,15 +2,12 @@
   "accentColor": "#04CD82",
   "alignWidget": "LEFT",
   "animateLoading": true,
-  "bottomRow": 18,
+  "bottomRow": 318,
   "boxShadow": "none",
-  "defaultSwitchState": "{{\n  [\"no hard drive\", \"no hdd\"].includes(\n    (qry_GetAssetById.data?.[0]?.hdd || \"\").trim().toLowerCase()\n  )\n}}",
+  "defaultSwitchState": "{{ !!qry_GetAssetById.data?.[0]?.storage_missing || [\"no hard drive\",\"no hdd\",\"no storage\"].includes((qry_GetAssetById.data?.[0]?.hdd || \"\").trim().toLowerCase()) }}",
   "dynamicBindingPathList": [
     {
       "key": "defaultSwitchState"
-    },
-    {
-      "key": "isVisible"
     }
   ],
   "dynamicHeight": "AUTO_HEIGHT",
@@ -32,10 +29,10 @@
   ],
   "isDisabled": false,
   "isLoading": false,
-  "isVisible": "{{\n  (() => {\n    const hdd = (HDDInput.text || \"\").trim().toLowerCase();\n\n    if (!hdd) return false;\n\n    if (hdd === \"no hard drive\" || hdd === \"no hdd\") return false;\n\n    return true;\n  })()\n}}",
+  "isVisible": false,
   "key": "d2iiwwpkv8",
-  "label": "No Ram",
-  "labelPosition": "Left",
+  "label": "No storage",
+  "labelPosition": "Right",
   "leftColumn": 14,
   "maxDynamicHeight": 9000,
   "minDynamicHeight": 4,
@@ -44,7 +41,7 @@
   "mobileRightColumn": 40,
   "mobileTopRow": 38,
   "needsErrorInfo": false,
-  "onChange": "{{\n  NoHDDSwitch.isSwitchedOn\n    ? HDDInput.setValue(\"No Hard Drive\")\n    : HDDInput.setValue(\"\")\n}}",
+  "onChange": "{{MissingParts.switchStorage()}}",
   "originalBottomRow": 20,
   "originalTopRow": 15,
   "parentColumnSpace": 19.1875,
@@ -52,8 +49,8 @@
   "parentRowSpace": 10,
   "renderMode": "CANVAS",
   "responsiveBehavior": "fill",
-  "rightColumn": 20,
-  "topRow": 14,
+  "rightColumn": 21,
+  "topRow": 314,
   "type": "SWITCH_WIDGET",
   "version": 1,
   "widgetId": "2ufxvk5s3x",

@@ -1,0 +1,1 @@
+SELECT orbit_asset_set_missing({{Number(appsmith.URL.queryParams.asset_id)}}, {{this.params.part}}, ({{String(!!this.params.on)}})::boolean, {{appsmith.store.userName || ''}}, {{this.params.who || ''}}, {{this.params.note || ''}}, ({{String(!!this.params.checked)}})::boolean) AS r;

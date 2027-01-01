@@ -3,15 +3,12 @@
   "animateLoading": true,
   "autoFocus": false,
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-  "bottomRow": 48,
+  "bottomRow": 348,
   "boxShadow": "none",
   "defaultText": "{{ qry_GetAssetById.data?.[0]?.battery_health_manual ?? '' }}",
   "dynamicBindingPathList": [
     {
       "key": "defaultText"
-    },
-    {
-      "key": "isVisible"
     },
     {
       "key": "validation"
@@ -38,7 +35,7 @@
   "isDisabled": false,
   "isLoading": false,
   "isRequired": false,
-  "isVisible": "{{ BatteryManualCheck.isChecked }}",
+  "isVisible": false,
   "key": "tyoquv0vre",
   "label": "",
   "labelAlignment": "left",
@@ -66,7 +63,7 @@
   "responsiveBehavior": "fill",
   "rightColumn": 30,
   "showStepArrows": false,
-  "topRow": 44,
+  "topRow": 344,
   "type": "INPUT_WIDGET_V2",
   "validation": "{{ BatteryManualInput.text === '' || (Number(BatteryManualInput.text) >= 0 && Number(BatteryManualInput.text) <= 100) }}",
   "version": 2,

@@ -1,12 +1,9 @@
-SELECT * FROM (
-  SELECT collection_id,
-         'Collection date passed' AS category,
-         'Collection #' || collection_id AS ref_label,
-         address1 || ', ' || city AS sub_label,
-         (SELECT COUNT(*) FROM generate_series(collection_date + 1, CURRENT_DATE, interval '1 day') g(d)
-           WHERE EXTRACT(ISODOW FROM g.d) < 6)::int AS days
-  FROM collections
-  WHERE status <> 'Complete' AND collection_date < CURRENT_DATE
-) x
-WHERE days >= 5
+-- booked collections whose collection date has passed but the collection app hasn't recorded them as collected
+SELECT c.collection_id,
+       'Collection date passed – not collected' AS category,
+       'Collection #' || c.collection_id AS ref_label,
+       concat_ws(' · ', cu.customer_name, NULLIF(c.city, 'Not set')) AS sub_label,
+       GREATEST(orbit_workdays_between(c.collection_date, CURRENT_DATE), 1) AS days
+FROM collections c JOIN customers cu ON cu.customer_id = c.customer_id
+WHERE c.status = 'Booked' AND c.collection_date < CURRENT_DATE AND COALESCE(c.job_type, '') <> 'ReturnNow'
 ORDER BY days DESC;

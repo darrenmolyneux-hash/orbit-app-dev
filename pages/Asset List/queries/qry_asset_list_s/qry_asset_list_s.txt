@@ -24,6 +24,6 @@ AND (
   OR mk.make_name ILIKE {{'%' + (appsmith.store.asset_search || '') + '%'}}
   OR md.model_name ILIKE {{'%' + (appsmith.store.asset_search || '') + '%'}}
 )
-ORDER BY a.date_added DESC
+ORDER BY a.asset_id DESC
 LIMIT {{appsmith.store.asset_page_size || 50}}
 OFFSET {{((appsmith.store.asset_page || 1) - 1) * (appsmith.store.asset_page_size || 50)}};

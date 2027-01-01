@@ -1,0 +1,11 @@
+{
+  "gitSyncId": "6b3618f2e5188895b9539ef1_520d0a24-00d0-4e9a-92ca-ebf723cd7abd",
+  "id": "Asset_Page_SpecActions",
+  "unpublishedCollection": {
+    "name": "SpecActions",
+    "pageId": "Asset_Page",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": []
+  }
+}

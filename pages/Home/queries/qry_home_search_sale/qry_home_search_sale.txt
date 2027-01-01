@@ -1,0 +1,4 @@
+SELECT s.sale_id, (SELECT min(si.asset_id) FROM sale_items si WHERE si.sale_id = s.sale_id) AS asset_id, (SELECT count(*) FROM sale_items si WHERE si.sale_id = s.sale_id) AS items
+FROM sales s
+WHERE lower(trim(s.platform_order_ref)) = lower(trim({{this.params.query}})) OR upper(s.sale_ref) = upper(trim({{this.params.query}}))
+ORDER BY s.sale_id DESC LIMIT 1;
