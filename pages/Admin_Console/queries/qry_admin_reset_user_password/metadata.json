@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "UPDATE users\nSET password_hash = crypt('{{this.params.tempPassword}}', gen_salt('bf')),\n    must_change_password = true,\n    failed_login_attempts = 0,\n    locked_until = NULL\nWHERE user_id = {{Number(Custom_Admin.model.row.user_id)}};",
+      "body": "UPDATE users\nSET password_hash = crypt({{((this.params.tempPassword) ?? '')}}, gen_salt('bf')),\n    must_change_password = true,\n    failed_login_attempts = 0,\n    locked_until = NULL\nWHERE user_id = {{Number(Custom_Admin.model.row?.user_id)}};",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [

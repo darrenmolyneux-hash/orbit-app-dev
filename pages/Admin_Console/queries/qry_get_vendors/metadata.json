@@ -25,7 +25,7 @@
     "dynamicBindingPathList": [],
     "name": "qry_get_vendors",
     "pageId": "Admin_Console",
-    "runBehaviour": "ON_PAGE_LOAD",
+    "runBehaviour": "MANUAL",
     "userSetOnLoad": true
   }
 }

@@ -16,8 +16,8 @@ SELECT
   next_ref.ref,
   {{Number(appsmith.URL.queryParams.asset_id)}},
   {{Number(RepairPartsWidget.model.scrapPart.part_type_id)}},
-  '{{RepairPartsWidget.model.scrapPart.notes}}',
-  '{{RepairPartsWidget.model.scrapPart.removed_by}}',
+  {{((RepairPartsWidget.model.scrapPart.notes) ?? '')}},
+  {{((RepairPartsWidget.model.scrapPart.removed_by) ?? '')}},
   NOW(), 'scrapped', false, 'scrap_general'
 FROM next_ref, check_dup
 WHERE check_dup.already_exists = false

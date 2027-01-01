@@ -31,11 +31,11 @@ LEFT JOIN locations l ON l.location_id = hp.current_location_id
 WHERE hp.status = 'in_stock'
 AND hp.source_asset_id != {{Number(appsmith.URL.queryParams.asset_id)}}
 AND (
-  '{{appsmith.store.stock_type_filter}}' = '' 
-  OR pt.name = '{{appsmith.store.stock_type_filter}}'
+  {{appsmith.store.stock_type_filter || ''}} = ''
+  OR pt.name = {{appsmith.store.stock_type_filter || ''}}
 )
 AND (
-  '{{appsmith.store.stock_grade_filter}}' = '' 
-  OR POSITION(hp.condition_grade IN '{{appsmith.store.stock_grade_filter}}') > 0
+  {{appsmith.store.stock_grade_filter || ''}} = ''
+  OR POSITION(hp.condition_grade IN {{appsmith.store.stock_grade_filter || ''}}) > 0
 )
 ORDER BY hp.date_added_to_stock ASC;

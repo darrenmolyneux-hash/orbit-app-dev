@@ -1,3 +1,3 @@
 UPDATE assets
-SET last_changed_by = {{appsmith.store.userEmail}}, cpu = '{{CPUInput.text}}'
+SET last_changed_by = {{appsmith.store.userEmail}}, cpu = {{((CPUInput.text) ?? '')}}
 WHERE asset_id = {{Number(appsmith.URL.queryParams.asset_id)}};

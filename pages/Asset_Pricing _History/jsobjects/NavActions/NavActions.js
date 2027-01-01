@@ -1,12 +1,15 @@
 export default {
   onNavClick: () => {
-    const page = NavWidget.model.targetPage;
-    navigateTo(page, {}, 'SAME_WINDOW');
-  },
-  onAvatarClick: () => {
-    navigateTo('Profile_Page', {}, 'SAME_WINDOW');
-  },
+  const page = NavWidget.model.targetPage;
+  navigateTo(page, {}, 'SAME_WINDOW');
+},
   onSignOutClick: () => {
-    HomeActions.onSignOut();
-  }
+  storeValue('userEmail', '');
+  storeValue('userName', '');
+  storeValue('userRole', '');
+  storeValue('userId', '');
+  storeValue('orbitLastActive', 0);
+  navigateTo('Login_Page', {}, 'SAME_WINDOW');
+},
+  onAvatarClick: () => {}
 }

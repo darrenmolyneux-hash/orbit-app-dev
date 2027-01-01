@@ -1,3 +1,0 @@
-UPDATE assets
-SET last_changed_by = {{appsmith.store.userEmail}}, sell_price = {{Number(Custom2.model.priceUpdate?.value)}}
-WHERE asset_id = {{Number(appsmith.store.saleList?.[Custom2.model.priceUpdate?.idx]?.asset_id)}};

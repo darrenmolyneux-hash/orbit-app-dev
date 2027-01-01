@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "UPDATE platform_fees\nSET \n  platform = '{{this.params.platform}}',\n  fee_percentage = {{this.params.fee_percentage}},\n  effective_from = '{{this.params.effective_from}}',\n  active = {{this.params.active}}\nWHERE platform_fee_id = {{this.params.platform_fee_id}};",
+      "body": "UPDATE platform_fees\nSET \n  platform = {{((this.params.platform) ?? '')}},\n  fee_percentage = {{this.params.fee_percentage}},\n  effective_from = {{((this.params.effective_from) ?? '')}},\n  active = {{this.params.active}}\nWHERE platform_fee_id = {{this.params.platform_fee_id}};",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [

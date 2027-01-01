@@ -1,7 +1,7 @@
 UPDATE customers SET
-  onboarding_token = NULLIF('{{this.params.token || ''}}', ''),
-  msa_signed = COALESCE(NULLIF('{{this.params.dpa || ''}}', ''), msa_signed),
-  dial_ref = COALESCE(NULLIF('{{this.params.dial || ''}}', ''), dial_ref),
-  dial_expiry = COALESCE(NULLIF('{{this.params.expiry || ''}}', '')::date, dial_expiry)
+  onboarding_token = NULLIF({{((this.params.token || '') ?? '')}}, ''),
+  msa_signed = COALESCE(NULLIF({{((this.params.dpa || '') ?? '')}}, ''), msa_signed),
+  dial_ref = COALESCE(NULLIF({{((this.params.dial || '') ?? '')}}, ''), dial_ref),
+  dial_expiry = COALESCE(NULLIF({{((this.params.expiry || '') ?? '')}}, '')::date, dial_expiry)
 WHERE customer_id = {{Number(appsmith.URL.queryParams.customer_id)}}
 RETURNING customer_id, onboarding_token, msa_signed, dial_ref, dial_expiry;

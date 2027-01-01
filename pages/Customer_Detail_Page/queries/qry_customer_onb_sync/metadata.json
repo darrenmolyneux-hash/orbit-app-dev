@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "UPDATE customers SET\n  onboarding_token = NULLIF('{{this.params.token || ''}}', ''),\n  msa_signed = COALESCE(NULLIF('{{this.params.dpa || ''}}', ''), msa_signed),\n  dial_ref = COALESCE(NULLIF('{{this.params.dial || ''}}', ''), dial_ref),\n  dial_expiry = COALESCE(NULLIF('{{this.params.expiry || ''}}', '')::date, dial_expiry)\nWHERE customer_id = {{Number(appsmith.URL.queryParams.customer_id)}}\nRETURNING customer_id, onboarding_token, msa_signed, dial_ref, dial_expiry;",
+      "body": "UPDATE customers SET\n  onboarding_token = NULLIF({{((this.params.token || '') ?? '')}}, ''),\n  msa_signed = COALESCE(NULLIF({{((this.params.dpa || '') ?? '')}}, ''), msa_signed),\n  dial_ref = COALESCE(NULLIF({{((this.params.dial || '') ?? '')}}, ''), dial_ref),\n  dial_expiry = COALESCE(NULLIF({{((this.params.expiry || '') ?? '')}}, '')::date, dial_expiry)\nWHERE customer_id = {{Number(appsmith.URL.queryParams.customer_id)}}\nRETURNING customer_id, onboarding_token, msa_signed, dial_ref, dial_expiry;",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [

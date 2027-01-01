@@ -1,0 +1,4 @@
+UPDATE assets
+SET location_id = NULLIF({{this.params.loc}}, '')::int, last_changed_by = {{appsmith.store.userEmail}}
+WHERE asset_id = {{Number(appsmith.URL.queryParams.asset_id)}}
+RETURNING location_id;

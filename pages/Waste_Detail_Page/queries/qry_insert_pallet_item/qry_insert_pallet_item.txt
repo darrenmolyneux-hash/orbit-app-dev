@@ -1,13 +1,12 @@
-INSERT INTO pallet_items (
-  pallet_id, item_type, asset_id, harvested_part_id, description, quantity, notes, added_by, added_at
-) VALUES (
-  {{this.params.palletId}},
-  '{{this.params.itemType}}',
-  {{this.params.itemAssetId}},
-  {{this.params.itemPartId}},
-  '{{this.params.description.replace(/'/g, "''")}}',
-  {{this.params.quantity}},
-  '{{this.params.notes.replace(/'/g, "''")}}',
-  '{{this.params.addedBy}}',
+INSERT INTO pallet_items (pallet_id, item_type, asset_id, harvested_part_id, description, quantity, notes, added_by, added_at)
+VALUES (
+  {{Number(this.params.palletId)}},
+  {{String(this.params.itemType || '')}},
+  CAST(NULLIF({{this.params.itemAssetId == null || this.params.itemAssetId === 'NULL' ? '' : String(this.params.itemAssetId)}}, '') AS int),
+  CAST(NULLIF({{this.params.itemPartId == null || this.params.itemPartId === 'NULL' ? '' : String(this.params.itemPartId)}}, '') AS int),
+  {{String(this.params.description || '')}},
+  CAST(NULLIF({{this.params.quantity == null || String(this.params.quantity).toUpperCase() === 'NULL' ? '' : String(this.params.quantity)}}, '') AS numeric),
+  {{String(this.params.notes || '')}},
+  {{String(this.params.addedBy || '')}},
   NOW()
 );

@@ -1,8 +1,0 @@
-SELECT
-  hp.id AS harvested_part_id,
-  pt.name AS part_type,
-  hp.condition_grade,
-  hp.status
-FROM harvested_parts hp
-LEFT JOIN part_types pt ON pt.part_type_id = hp.part_type_id
-WHERE hp.status = 'in_stock'

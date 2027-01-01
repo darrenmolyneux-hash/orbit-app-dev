@@ -17,8 +17,8 @@ VALUES (
   {{GradingData.getIntune()}},
   {{GradingData.getNoHdd()}},
   {{GradingData.getNoRam()}},
-  {{GradingData.getGrade() ? `'${GradingData.getGrade()}'` : 'NULL'}},
-  '{{GradingData.getNotes()}}'
+  NULLIF({{GradingData.getGrade() || ''}}, ''),
+  {{GradingData.getNotes() || ''}}
 )
 ON CONFLICT (asset_id) DO UPDATE SET
   cosmetics_option_id = EXCLUDED.cosmetics_option_id,

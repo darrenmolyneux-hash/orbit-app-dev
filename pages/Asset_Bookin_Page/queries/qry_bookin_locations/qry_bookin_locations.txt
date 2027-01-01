@@ -1,0 +1,4 @@
+SELECT l.location_id, l.location_code, l.location_name
+FROM locations l
+WHERE l.is_active AND COALESCE(l.location_type, '') NOT IN ('disposed','scrap_weee','scrap_metal','scrap_general')
+ORDER BY l.location_code;

@@ -1,12 +1,9 @@
 INSERT INTO asset_status_history (asset_id, status_id, changed_by)
-SELECT
-  {{Number(qry_GetAssetById.data[0].asset_id)}},
-  {{Number(Custom5.model.selectedStatusId)}},
-  '{{appsmith.store.userName}}'
-WHERE {{Number(Custom5.model.selectedStatusId)}} > 0
+SELECT {{Number(qry_GetAssetById.data[0].asset_id)}}, {{Number(Custom5.model.selectedStatusId) || 0}}, {{appsmith.store.userName || ''}}
+WHERE {{Number(Custom5.model.selectedStatusId) || 0}} > 0
 AND NOT EXISTS (
   SELECT 1 FROM asset_status_history
   WHERE asset_id = {{Number(qry_GetAssetById.data[0].asset_id)}}
-  AND status_id = {{Number(Custom5.model.selectedStatusId)}}
+  AND status_id = {{Number(Custom5.model.selectedStatusId) || 0}}
   AND changed_at > NOW() - INTERVAL '5 seconds'
 );

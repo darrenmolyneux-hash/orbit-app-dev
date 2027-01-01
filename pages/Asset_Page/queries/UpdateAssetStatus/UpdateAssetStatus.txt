@@ -1,10 +1,8 @@
-UPDATE assets
-SET last_changed_by = {{appsmith.store.userEmail}}, status_id = {{Number(Custom5.model.selectedStatusId)}}
-WHERE asset_id = {{Number(appsmith.URL.queryParams.asset_id)}};
-
+WITH upd AS (
+  UPDATE assets
+  SET last_changed_by = {{appsmith.store.userEmail || ''}}, status_id = {{Number(Custom5.model.selectedStatusId)}}
+  WHERE asset_id = {{Number(appsmith.URL.queryParams.asset_id)}}
+  RETURNING asset_id, status_id
+)
 INSERT INTO asset_status_history (asset_id, status_id, changed_by)
-VALUES (
-  {{Number(appsmith.URL.queryParams.asset_id)}},
-  {{Number(Custom5.model.selectedStatusId)}},
-  {{appsmith.store.userEmail}}
-);
+SELECT asset_id, status_id, {{appsmith.store.userEmail || ''}} FROM upd;

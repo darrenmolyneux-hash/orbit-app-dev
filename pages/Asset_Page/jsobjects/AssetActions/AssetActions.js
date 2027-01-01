@@ -1,25 +1,4 @@
 export default {
-  confirmHarvest: async () => {
-  try {
-    const previousStatus = qry_GetAssetById.data[0]?.status_id;
-    await UpdateAssetStatus.run();
-    await InsertAssetAuditLog.run({
-      fieldName: 'status',
-      oldValue: previousStatus ?? '—',
-      newValue: Custom5.model.selectedStatusId
-    });
-    await qry_insert_status_history.run();
-    await qry_set_stripped_date.run();
-    closeModal('Harvest_Warning');
-    storeValue('pending_status_id', null);
-    showAlert('Asset status updated. Starting pre-inventory...', 'success');
-    navigateTo('PreInventory_Page', {
-      asset_id: appsmith.URL.queryParams.asset_id
-    }, 'SAME_WINDOW');
-  } catch (err) {
-    showAlert('Error: ' + err.message, 'error');
-  }
-},
   updateStatus: async () => {
   const v = Custom5.model.selectedStatusId;
   if (v === 'recycle') {
@@ -55,19 +34,26 @@ export default {
   try {
     let palletId = m.shred_pallet_id ? String(m.shred_pallet_id) : '';
     if (m.shred_create_new_pallet) {
-      const res = await qry_insert_hdd_waste_pallet.run({ by: by });
+      const res = await qry_insert_hdd_waste_pallet.run({
+        by: by
+      });
       palletId = res && res[0] ? String(res[0].pallet_id) : '';
     }
     await qry_insert_shred_record.run({
-      serial: m.shred_serial || '', model: m.shred_model || '', iface: m.shred_interface || '',
-      capacity: m.shred_capacity || '', shredType: m.shred_type || 'manual', by: by,
-      palletId: palletId, notes: m.shred_notes || ''
+      serial: m.shred_serial || '',
+      model: m.shred_model || '',
+      iface: m.shred_interface || '',
+      capacity: m.shred_capacity || '',
+      shredType: m.shred_type || 'manual',
+      by: by,
+      palletId: palletId,
+      notes: m.shred_notes || ''
     });
     await Promise.all([qry_get_shred_records.run(), qry_get_open_hdd_pallets.run(), qry_GetAssetById.run()]);
     qry_asset_history.run();
     showAlert('Shred record logged', 'success');
   } catch (err) {
-    showAlert('Shred error: ' + ((err && err.message) || err), 'error');
+    showAlert('Shred error: ' + (err && err.message || err), 'error');
   }
 },
   applyLockStatus: async locks => {

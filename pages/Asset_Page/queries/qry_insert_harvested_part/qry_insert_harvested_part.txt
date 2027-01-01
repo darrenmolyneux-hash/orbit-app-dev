@@ -1,52 +1,31 @@
 INSERT INTO harvested_parts (
-  part_ref,
-  source_asset_id,
-  part_type_id,
-  spec,
-  part_make,
-  part_model,
-  serial_number,
-  condition_grade,
-  is_battery,
-  battery_chemistry,
-  battery_wh,
-  removed_by,
-  removed_at,
-  removal_notes,
-  technician_signature,
-  destination_type,
-  current_location_id,
-  installed_in_asset_id,
-  date_added_to_stock,
-  disposition_due,
-  status
-) VALUES (
-  '{{qry_get_next_part_ref.data[0].next_part_ref}}',
+  part_ref, source_asset_id, part_type_id, spec, part_make, part_model, serial_number, condition_grade,
+  is_battery, battery_chemistry, battery_wh, removed_by, removed_at, removal_notes, technician_signature,
+  destination_type, current_location_id, installed_in_asset_id, date_added_to_stock, disposition_due, status
+)
+SELECT
+  {{qry_get_next_part_ref.data[0].next_part_ref}},
   {{Number(appsmith.URL.queryParams.asset_id)}},
   {{Number(appsmith.store.hp_part_type_id)}},
-  '{{appsmith.store.hp_spec}}',
-  '{{appsmith.store.hp_part_make}}',
-  '{{appsmith.store.hp_part_model}}',
-  '{{appsmith.store.hp_serial}}',
-  '{{appsmith.store.hp_condition_grade}}',
-  {{appsmith.store.hp_is_battery}},
-  '{{appsmith.store.hp_battery_chem}}',
-{{appsmith.store.hp_battery_wh ? appsmith.store.hp_battery_wh : null}},
-  '{{appsmith.store.hp_removed_by}}',
+  {{appsmith.store.hp_spec || ''}},
+  {{appsmith.store.hp_part_make || ''}},
+  {{appsmith.store.hp_part_model || ''}},
+  {{appsmith.store.hp_serial || ''}},
+  {{appsmith.store.hp_condition_grade || ''}},
+  {{appsmith.store.hp_is_battery === true || appsmith.store.hp_is_battery === 'true'}},
+  {{appsmith.store.hp_battery_chem || ''}},
+  CAST(NULLIF({{String(appsmith.store.hp_battery_wh || '')}}, '') AS numeric),
+  {{appsmith.store.hp_removed_by || ''}},
   NOW(),
-  '{{appsmith.store.hp_notes}}',
-  '{{appsmith.store.hp_signature}}',
-  '{{appsmith.store.hp_dest_type}}',
-{{appsmith.store.hp_dest_location_id ? Number(appsmith.store.hp_dest_location_id) : null}},
- {{appsmith.store.hp_dest_type === 'asset' ? Number(appsmith.store.hp_dest_asset_id) : null}},
-  CASE WHEN '{{appsmith.store.hp_dest_type}}' != 'asset' 
-       THEN NOW() ELSE NULL END,
-  CASE WHEN '{{appsmith.store.hp_dest_type}}' != 'asset'
-       THEN (CURRENT_DATE + INTERVAL '12 months') ELSE NULL END,
-  CASE 
-    WHEN '{{appsmith.store.hp_dest_type}}' = 'asset' THEN 'in_asset'
-    WHEN '{{appsmith.store.hp_dest_type}}' IN ('scrap_weee','scrap_metal','scrap_general') 
-         THEN 'scrapped'
-ELSE 'in_stock'
-  END
-) RETURNING id;
+  {{appsmith.store.hp_notes || ''}},
+  {{appsmith.store.hp_signature || ''}},
+  d.t,
+  CAST(NULLIF({{String(appsmith.store.hp_dest_location_id || '')}}, '') AS int),
+  CASE WHEN d.t = 'asset' THEN CAST(NULLIF({{String(appsmith.store.hp_dest_asset_id || '')}}, '') AS int) END,
+  CASE WHEN d.t <> 'asset' THEN NOW() END,
+  CASE WHEN d.t <> 'asset' THEN (CURRENT_DATE + INTERVAL '12 months') END,
+  CASE WHEN d.t = 'asset' THEN 'in_asset'
+       WHEN d.t IN ('scrap_weee','scrap_metal','scrap_general') THEN 'scrapped'
+       ELSE 'in_stock' END
+FROM (SELECT {{appsmith.store.hp_dest_type || ''}}::text AS t) d
+RETURNING id;

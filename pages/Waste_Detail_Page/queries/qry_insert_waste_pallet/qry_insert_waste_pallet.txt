@@ -1,12 +1,11 @@
-INSERT INTO waste_pallets (
-  waste_id, status, weight_kg, notes, waste_type, created_by, created_at
-) VALUES (
-  '{{ this.params.wasteId }}', 
-  'open', 
-  {{ this.params.weight === null || this.params.weight === undefined ? "NULL" : this.params.weight }}, 
-  '{{ this.params.notes }}', 
-  '{{ this.params.wasteType }}', 
-  '{{ this.params.createdBy }}', 
+INSERT INTO waste_pallets (waste_id, status, weight_kg, notes, waste_type, created_by, created_at)
+VALUES (
+  {{String(this.params.wasteId || '')}},
+  'open',
+  CAST(NULLIF({{this.params.weight == null || String(this.params.weight).toUpperCase() === 'NULL' ? '' : String(this.params.weight)}}, '') AS numeric),
+  {{String(this.params.notes || '')}},
+  {{String(this.params.wasteType || '')}},
+  {{String(this.params.createdBy || '')}},
   NOW()
 )
 RETURNING pallet_id;

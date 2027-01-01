@@ -1,16 +1,5 @@
 INSERT INTO assets (
-  collection_id,
-  customer,
-  item_type,
-  make,
-  model,
-  serial_number,
-  asset_ref,
-  data_bearing,
-  added_by,
-  date_added,
-  status_id,
-  weight_kg
+  collection_id, customer, item_type, make, model, serial_number, asset_ref, data_bearing, added_by, date_added, status_id, weight_kg, location_id
 )
 SELECT
   {{Number(appsmith.URL.queryParams.collectionId)}},
@@ -23,11 +12,12 @@ SELECT
   serial.value,
   ref.value,
   {{appsmith.store.pendingDataBearing === true}},
-  '{{appsmith.user.name}}',
+  {{appsmith.user.name || appsmith.store.userName || ''}},
   NOW(),
   (SELECT status_id FROM status_types WHERE status_name = 'Received'),
-  (SELECT weight FROM models WHERE model_id = NULLIF({{Number(appsmith.store.pendingModel) || 0}}, 0))
-FROM jsonb_array_elements_text('{{appsmith.store.pendingSerials || "[]"}}'::jsonb) WITH ORDINALITY AS serial(value, idx)
-JOIN jsonb_array_elements_text('{{appsmith.store.pendingAssetRefs || "[]"}}'::jsonb) WITH ORDINALITY AS ref(value, idx2)
+  (SELECT weight FROM models WHERE model_id = NULLIF({{Number(appsmith.store.pendingModel) || 0}}, 0)),
+  CAST(NULLIF({{String(appsmith.store.pendingLocation || '')}}, '') AS int)
+FROM jsonb_array_elements_text(CAST({{typeof appsmith.store.pendingSerials === 'string' ? appsmith.store.pendingSerials : JSON.stringify(appsmith.store.pendingSerials || [])}} AS jsonb)) WITH ORDINALITY AS serial(value, idx)
+JOIN jsonb_array_elements_text(CAST({{typeof appsmith.store.pendingAssetRefs === 'string' ? appsmith.store.pendingAssetRefs : JSON.stringify(appsmith.store.pendingAssetRefs || [])}} AS jsonb)) WITH ORDINALITY AS ref(value, idx2)
   ON serial.idx = ref.idx2
 RETURNING asset_id, asset_ref, item_type, make, model, serial_number;

@@ -29,7 +29,7 @@
     ],
     "name": "qry_asset_list_count",
     "pageId": "Admin_Console",
-    "runBehaviour": "ON_PAGE_LOAD",
+    "runBehaviour": "MANUAL",
     "userSetOnLoad": true
   }
 }

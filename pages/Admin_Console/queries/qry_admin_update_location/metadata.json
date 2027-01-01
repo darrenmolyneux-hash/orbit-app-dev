@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "UPDATE locations \nSET location_code = '{{Custom_Admin.model.row.location_code}}',\n    location_name = '{{Custom_Admin.model.row.location_name}}',\n    location_type = '{{Custom_Admin.model.row.location_type}}',\n    is_weee_registered = {{Custom_Admin.model.row.is_weee_registered || false}},\n    weee_reg_number = '{{Custom_Admin.model.row.weee_reg_number || \"\"}}',\n    is_active = {{Custom_Admin.model.row.is_active !== false}},\n    notes = '{{Custom_Admin.model.row.notes || \"\"}}'\nWHERE location_id = {{Custom_Admin.model.row.location_id}};",
+      "body": "UPDATE locations\nSET location_code = {{Custom_Admin.model.row?.location_code}},\n    location_name = {{Custom_Admin.model.row?.location_name}},\n    location_type = {{Custom_Admin.model.row?.location_type}},\n    is_weee_registered = {{Custom_Admin.model.row?.is_weee_registered === true}},\n    weee_reg_number = NULLIF({{Custom_Admin.model.row?.weee_reg_number || ''}}, ''),\n    is_active = {{Custom_Admin.model.row?.is_active !== false}},\n    notes = NULLIF({{Custom_Admin.model.row?.notes || ''}}, '')\nWHERE location_id = {{Number(Custom_Admin.model.row?.location_id)}};",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [

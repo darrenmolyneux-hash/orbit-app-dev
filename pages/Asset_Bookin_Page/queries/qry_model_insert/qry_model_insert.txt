@@ -1,6 +1,6 @@
 INSERT INTO models (model_name, make_id, weight)
 VALUES (
-  '{{FormatUtils.titleCase(appsmith.store.newModelNameInput)}}',
+  {{((FormatUtils.titleCase(appsmith.store.newModelNameInput)) ?? '')}},
   {{Number(appsmith.store.reviewContext?.make_id || Custom3.model.selectedMakeId)}},
   {{Number(appsmith.store.newModelWeightInput)}}
 )

@@ -41,7 +41,7 @@ export default {
         palletId: Number(m.pallet_id),
         status: m.pallet_status,
         weight: m.pallet_weight ? Number(m.pallet_weight) : null,
-        notes: (m.pallet_notes || '').replace(/'/g, "''"),
+        notes: (m.pallet_notes || ''),
         wasteType: m.pallet_waste_type
       });
     } else {
@@ -50,7 +50,7 @@ export default {
       await qry_insert_waste_pallet.run({
         wasteId: nextWasteId,
         weight: m.pallet_weight ? Number(m.pallet_weight) : null,
-        notes: (m.pallet_notes || '').replace(/'/g, "''"),
+        notes: (m.pallet_notes || ''),
         wasteType: m.pallet_waste_type,
         createdBy: appsmith.store.userEmail
       });

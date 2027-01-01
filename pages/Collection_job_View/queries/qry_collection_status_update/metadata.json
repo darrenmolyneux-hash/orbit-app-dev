@@ -5,12 +5,12 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "UPDATE collections\nSET status = '{{appsmith.store.newStatus}}'\nWHERE collection_id = {{Number(appsmith.URL.queryParams.collectionId)}};\n\nINSERT INTO job_notes (\n  collection_id,\n  note_text,\n  note_type,\n  is_system,\n  created_by,\n  created_at\n) VALUES (\n  {{Number(appsmith.URL.queryParams.collectionId)}},\n  '{{\"Status changed from \" + qry_collection_get.data[0]?.status + \" to \" + appsmith.store.newStatus}}',\n  'status_change',\n  true,\n  '{{appsmith.store.userName}}',\n  NOW()\n);",
+      "body": "WITH upd AS (\n  UPDATE collections SET status = {{appsmith.store.newStatus || ''}}\n  WHERE collection_id = {{Number(appsmith.URL.queryParams.collectionId)}}\n  RETURNING collection_id\n)\nINSERT INTO job_notes (collection_id, note_text, note_type, is_system, created_by, created_at)\nSELECT collection_id, {{\"Status changed from \" + (qry_collection_get.data[0]?.status || '') + \" to \" + (appsmith.store.newStatus || '')}}, 'status_change', true, {{appsmith.store.userName || ''}}, NOW()\nFROM upd;",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [
         {
-          "value": false
+          "value": true
         }
       ],
       "timeoutInMillisecond": 10000

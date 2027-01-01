@@ -1,9 +1,9 @@
-UPDATE waste_batches
-SET status = 'dispatched', dispatched_at = now(), dispatched_by = {{this.params.dispatchedBy}}
-WHERE batch_id = {{this.params.batchId}};
-
+WITH b AS (
+  UPDATE waste_batches
+  SET status = 'dispatched', dispatched_at = now(), dispatched_by = {{String(this.params.dispatchedBy || '')}}
+  WHERE batch_id = {{Number(this.params.batchId)}}
+  RETURNING batch_id
+)
 UPDATE waste_pallets
 SET status = 'dispatched'
-WHERE pallet_id IN (
-  SELECT pallet_id FROM waste_batch_pallet WHERE batch_id = {{this.params.batchId}}
-);
+WHERE pallet_id IN (SELECT wbp.pallet_id FROM waste_batch_pallets wbp JOIN b ON b.batch_id = wbp.batch_id);

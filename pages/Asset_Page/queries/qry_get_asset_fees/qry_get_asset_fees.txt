@@ -1,3 +1,0 @@
-SELECT COALESCE(SUM(fee_amount), 0) AS total_fees
-FROM asset_fees
-WHERE erasure_status ILIKE '%success%' THEN 5.00 ELSE 0 END

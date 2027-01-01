@@ -1,3 +1,0 @@
-UPDATE assets
-SET last_changed_by = {{appsmith.store.userEmail}}, {{this.params.column}} = '{{this.params.value}}'
-WHERE asset_id = {{Number(this.params.asset_id)}};

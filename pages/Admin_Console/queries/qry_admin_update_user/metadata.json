@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "UPDATE users \nSET email = '{{Custom_Admin.model.row.email}}',\n    full_name = '{{Custom_Admin.model.row.full_name}}',\n    role = '{{Custom_Admin.model.row.role}}',\n    is_active = {{Custom_Admin.model.row.is_active !== false}},\n    notes = '{{Custom_Admin.model.row.notes || \"\"}}'\nWHERE user_id = {{Custom_Admin.model.row.user_id}};",
+      "body": "UPDATE users \nSET email = {{((Custom_Admin.model.row?.email) ?? '')}},\n    full_name = {{((Custom_Admin.model.row?.full_name) ?? '')}},\n    role = {{((Custom_Admin.model.row?.role) ?? '')}},\n    is_active = {{Custom_Admin.model.row?.is_active !== false}},\n    notes = {{((Custom_Admin.model.row?.notes || \"\") ?? '')}}\nWHERE user_id = {{Custom_Admin.model.row?.user_id}};",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [

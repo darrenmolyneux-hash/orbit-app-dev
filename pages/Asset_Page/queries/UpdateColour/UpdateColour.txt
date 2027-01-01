@@ -1,3 +1,3 @@
 UPDATE assets
-SET last_changed_by = {{appsmith.store.userEmail}}, colour = '{{ColourInput.text}}'
+SET last_changed_by = {{appsmith.store.userEmail}}, colour = {{((ColourInput.text) ?? '')}}
 WHERE asset_id = {{Number(appsmith.URL.queryParams.asset_id)}};

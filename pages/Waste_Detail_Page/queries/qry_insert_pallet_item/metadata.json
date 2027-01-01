@@ -5,12 +5,12 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "INSERT INTO pallet_items (\n  pallet_id, item_type, asset_id, harvested_part_id, description, quantity, notes, added_by, added_at\n) VALUES (\n  {{this.params.palletId}},\n  '{{this.params.itemType}}',\n  {{this.params.itemAssetId}},\n  {{this.params.itemPartId}},\n  '{{this.params.description.replace(/'/g, \"''\")}}',\n  {{this.params.quantity}},\n  '{{this.params.notes.replace(/'/g, \"''\")}}',\n  '{{this.params.addedBy}}',\n  NOW()\n);",
+      "body": "INSERT INTO pallet_items (pallet_id, item_type, asset_id, harvested_part_id, description, quantity, notes, added_by, added_at)\nVALUES (\n  {{Number(this.params.palletId)}},\n  {{String(this.params.itemType || '')}},\n  CAST(NULLIF({{this.params.itemAssetId == null || this.params.itemAssetId === 'NULL' ? '' : String(this.params.itemAssetId)}}, '') AS int),\n  CAST(NULLIF({{this.params.itemPartId == null || this.params.itemPartId === 'NULL' ? '' : String(this.params.itemPartId)}}, '') AS int),\n  {{String(this.params.description || '')}},\n  CAST(NULLIF({{this.params.quantity == null || String(this.params.quantity).toUpperCase() === 'NULL' ? '' : String(this.params.quantity)}}, '') AS numeric),\n  {{String(this.params.notes || '')}},\n  {{String(this.params.addedBy || '')}},\n  NOW()\n);",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [
         {
-          "value": false
+          "value": true
         }
       ],
       "timeoutInMillisecond": 10000

@@ -13,7 +13,7 @@ new_sale AS (
     pd.customer_name,
     NOW(),
     pd.total_value,
-    '{{this.params.processedBy}}',
+    {{((this.params.processedBy) ?? '')}},
     'SAL-' || LPAD(NEXTVAL('sale_seq')::text, 5, '0'),
     'Direct'
   FROM pallet_data pd
@@ -36,7 +36,7 @@ update_assets AS (
 ),
 log_status AS (
   INSERT INTO asset_status_history (asset_id, status_id, changed_by, changed_at)
-  SELECT asset_id, 19, '{{this.params.processedBy}}', NOW()
+  SELECT asset_id, 19, {{((this.params.processedBy) ?? '')}}, NOW()
   FROM sale_items_insert
 ),
 close_pallet AS (

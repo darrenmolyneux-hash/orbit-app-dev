@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "UPDATE waste_pallets \nSET \n  status = '{{ this.params.status }}', \n  weight_kg = {{ this.params.weight }}, \n  notes = '{{ this.params.notes }}', \n  waste_type = '{{ this.params.wasteType }}'\nWHERE pallet_id = {{ this.params.palletId }};",
+      "body": "UPDATE waste_pallets \nSET \n  status = {{((this.params.status) ?? '')}}, \n  weight_kg = {{ this.params.weight }}, \n  notes = {{((this.params.notes) ?? '')}}, \n  waste_type = {{((this.params.wasteType) ?? '')}}\nWHERE pallet_id = {{ this.params.palletId }};",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [

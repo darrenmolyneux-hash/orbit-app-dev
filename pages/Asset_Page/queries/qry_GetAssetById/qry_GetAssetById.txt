@@ -16,6 +16,7 @@ SELECT
   EXISTS (SELECT 1 FROM sickw_checks sc WHERE sc.asset_id = a.asset_id AND sc.check_type = 'full') AS has_full_check,
   sts.status_types,
   orbit_data_cleared(a.asset_id, a.erasure_status) AS data_cleared,
+  loc.location_code, loc.location_name, loc.location_type, orbit_location_label(a.location_id) AS location_label,
   (SELECT json_object_agg(lp.service_id, lp.cost_usd) FROM (SELECT DISTINCT ON (service_id) service_id, cost_usd FROM sickw_checks WHERE NOT from_history AND cost_usd > 0 ORDER BY service_id, checked_at DESC) lp) AS sickw_prices
 FROM assets a
 LEFT JOIN item_types it ON it.item_type_id = a.item_type
@@ -24,6 +25,7 @@ LEFT JOIN models mo     ON mo.model_id = a.model
 LEFT JOIN collections c ON c.collection_id = a.collection_id
 LEFT JOIN customers cu  ON cu.customer_id = c.customer_id
 LEFT JOIN status_types st ON st.status_id = a.status_id
+LEFT JOIN locations loc ON loc.location_id = a.location_id
 LEFT JOIN LATERAL (SELECT sale_item_id FROM sale_items WHERE asset_id = a.asset_id ORDER BY sale_item_id DESC LIMIT 1) si ON true
 LEFT JOIN LATERAL (SELECT json_agg(f ORDER BY f.fee_id DESC) AS fees FROM sales_fee f WHERE f.sale_item_id = si.sale_item_id) sf ON true
 LEFT JOIN LATERAL (

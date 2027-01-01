@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "UPDATE waste_batches\nSET status = 'dispatched', dispatched_at = now(), dispatched_by = {{this.params.dispatchedBy}}\nWHERE batch_id = {{this.params.batchId}};\n\nUPDATE waste_pallets\nSET status = 'dispatched'\nWHERE pallet_id IN (\n  SELECT pallet_id FROM waste_batch_pallet WHERE batch_id = {{this.params.batchId}}\n);",
+      "body": "WITH b AS (\n  UPDATE waste_batches\n  SET status = 'dispatched', dispatched_at = now(), dispatched_by = {{String(this.params.dispatchedBy || '')}}\n  WHERE batch_id = {{Number(this.params.batchId)}}\n  RETURNING batch_id\n)\nUPDATE waste_pallets\nSET status = 'dispatched'\nWHERE pallet_id IN (SELECT wbp.pallet_id FROM waste_batch_pallets wbp JOIN b ON b.batch_id = wbp.batch_id);",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [

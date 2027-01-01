@@ -14,21 +14,21 @@ INSERT INTO harvested_parts (
   fully_serialised,
   removal_notes
 ) VALUES (
-  '{{qry_get_next_part_ref.data[0].next_part_ref}}',
+  {{((qry_get_next_part_ref.data[0].next_part_ref) ?? '')}},
   {{Number(appsmith.URL.queryParams.asset_id)}},
   {{Number(appsmith.store.pi_part_type_id)}},
-  '{{appsmith.store.pi_make}}',
-  '{{appsmith.store.pi_model}}',
+  {{((appsmith.store.pi_make) ?? '')}},
+  {{((appsmith.store.pi_model) ?? '')}},
   NULL,
-  '{{appsmith.store.pi_condition}}',
+  {{((appsmith.store.pi_condition) ?? '')}},
   {{appsmith.store.pi_is_battery}},
   CASE WHEN {{appsmith.store.pi_salvageable}} = true 
        THEN 'in_asset' 
        ELSE 'scrapped' END,
   {{appsmith.store.pi_salvageable}},
-  '{{appsmith.store.userName}}',
+  {{((appsmith.store.userName) ?? '')}},
   NOW(),
   false,
-  '{{appsmith.store.pi_notes}}'
+  {{((appsmith.store.pi_notes) ?? '')}}
 )
 RETURNING id;

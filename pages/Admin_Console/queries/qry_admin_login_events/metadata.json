@@ -24,7 +24,7 @@
     },
     "name": "qry_admin_login_events",
     "pageId": "Admin_Console",
-    "runBehaviour": "ON_PAGE_LOAD",
+    "runBehaviour": "MANUAL",
     "userSetOnLoad": true
   }
 }

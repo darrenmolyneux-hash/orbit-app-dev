@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "INSERT INTO models (model_name, make_id, weight)\nVALUES ('{{Custom_Admin.model.row.model_name}}', {{Custom_Admin.model.row.make_id}}, {{Custom_Admin.model.row.weight || null}})\nRETURNING model_id;",
+      "body": "INSERT INTO models (model_name, make_id, weight)\nVALUES ({{((Custom_Admin.model.row?.model_name) ?? '')}}, {{Custom_Admin.model.row?.make_id}}, {{Custom_Admin.model.row?.weight || null}})\nRETURNING model_id;",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [

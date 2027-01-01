@@ -1,1 +1,0 @@
-SELECT generate_sale_ref() AS sale_ref;

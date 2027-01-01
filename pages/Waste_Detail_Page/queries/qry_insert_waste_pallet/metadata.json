@@ -5,12 +5,12 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "INSERT INTO waste_pallets (\n  waste_id, status, weight_kg, notes, waste_type, created_by, created_at\n) VALUES (\n  '{{ this.params.wasteId }}', \n  'open', \n  {{ this.params.weight === null || this.params.weight === undefined ? \"NULL\" : this.params.weight }}, \n  '{{ this.params.notes }}', \n  '{{ this.params.wasteType }}', \n  '{{ this.params.createdBy }}', \n  NOW()\n)\nRETURNING pallet_id;",
+      "body": "INSERT INTO waste_pallets (waste_id, status, weight_kg, notes, waste_type, created_by, created_at)\nVALUES (\n  {{String(this.params.wasteId || '')}},\n  'open',\n  CAST(NULLIF({{this.params.weight == null || String(this.params.weight).toUpperCase() === 'NULL' ? '' : String(this.params.weight)}}, '') AS numeric),\n  {{String(this.params.notes || '')}},\n  {{String(this.params.wasteType || '')}},\n  {{String(this.params.createdBy || '')}},\n  NOW()\n)\nRETURNING pallet_id;",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [
         {
-          "value": false
+          "value": true
         }
       ],
       "timeoutInMillisecond": 10000

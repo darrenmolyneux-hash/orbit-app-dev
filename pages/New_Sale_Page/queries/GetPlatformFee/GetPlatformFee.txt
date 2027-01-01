@@ -1,3 +1,3 @@
 SELECT fee_percentage
 FROM platform_fees
-WHERE platform = '{{appsmith.store.selectedPlatform}}';
+WHERE platform = {{((appsmith.store.selectedPlatform) ?? '')}};

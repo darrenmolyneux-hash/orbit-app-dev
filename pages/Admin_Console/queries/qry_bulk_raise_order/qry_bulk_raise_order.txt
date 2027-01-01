@@ -5,15 +5,15 @@ INSERT INTO parts_orders (
 ) VALUES (
   NULL,
   {{Number(this.params.partTypeId)}},
-  '{{this.params.partDescription}}',
-  '{{this.params.supplier}}',
-  '{{this.params.orderRef}}',
+  {{((this.params.partDescription) ?? '')}},
+  {{((this.params.supplier) ?? '')}},
+  {{((this.params.orderRef) ?? '')}},
   {{Number(this.params.unitCost)}},
   {{Number(this.params.quantity)}},
   {{this.params.expectedDelivery ? "'" + this.params.expectedDelivery + "'" : 'NULL'}},
-  '{{this.params.notes}}',
+  {{((this.params.notes) ?? '')}},
   {{Number(this.params.locationId)}},
-  '{{appsmith.store.userName}}',
+  {{((appsmith.store.userName) ?? '')}},
   NOW(), 'Pending'
 )
 RETURNING order_id;

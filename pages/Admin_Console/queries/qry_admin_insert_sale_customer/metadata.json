@@ -5,12 +5,12 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "-- qry_admin_insert_sale_customer\nINSERT INTO sale_customers (customer_name, platform, active, created_at)\nVALUES (\n  '{{Custom_Admin.model.row.customer_name.replace(/'/g, \"''\")}}',\n  '{{Custom_Admin.model.row.platform ? Custom_Admin.model.row.platform.replace(/'/g, \"''\") : \"\"}}',\n  {{Custom_Admin.model.row.active !== false}},\n  NOW()\n);",
+      "body": "INSERT INTO sale_customers (customer_name, platform, active, created_at)\nVALUES ({{Custom_Admin.model.row?.customer_name || ''}}, {{Custom_Admin.model.row?.platform || ''}}, {{Custom_Admin.model.row?.active !== false}}, NOW());",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [
         {
-          "value": false
+          "value": true
         }
       ],
       "timeoutInMillisecond": 10000

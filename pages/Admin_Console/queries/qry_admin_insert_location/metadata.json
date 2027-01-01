@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "INSERT INTO locations (location_code, location_name, location_type, is_weee_registered, weee_reg_number, is_active, notes)\nVALUES (\n  '{{Custom_Admin.model.row.location_code}}',\n  '{{Custom_Admin.model.row.location_name}}',\n  '{{Custom_Admin.model.row.location_type}}',\n  {{Custom_Admin.model.row.is_weee_registered || false}},\n  '{{Custom_Admin.model.row.weee_reg_number || \"\"}}',\n  {{Custom_Admin.model.row.is_active !== false}},\n  '{{Custom_Admin.model.row.notes || \"\"}}'\n)\nRETURNING location_id;",
+      "body": "INSERT INTO locations (location_code, location_name, location_type, is_weee_registered, weee_reg_number, is_active, notes)\nVALUES (\n  {{Custom_Admin.model.row?.location_code}},\n  {{Custom_Admin.model.row?.location_name}},\n  {{Custom_Admin.model.row?.location_type}},\n  {{Custom_Admin.model.row?.is_weee_registered === true}},\n  NULLIF({{Custom_Admin.model.row?.weee_reg_number || ''}}, ''),\n  {{Custom_Admin.model.row?.is_active !== false}},\n  NULLIF({{Custom_Admin.model.row?.notes || ''}}, '')\n)\nRETURNING location_id;",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [

@@ -1,32 +1,21 @@
 INSERT INTO assets (
-  collection_id,
-  customer,
-  item_type,
-  make,
-  model,
-  serial_number,
-  asset_ref,
-  data_bearing,
-  added_by,
-  date_added,
-  status_id,
-  needs_review,
-  weight_kg
+  collection_id, customer, item_type, make, model, serial_number, asset_ref, data_bearing, added_by, date_added, status_id, needs_review, weight_kg, location_id
 )
 SELECT
   {{Number(appsmith.URL.queryParams.collectionId)}},
   (SELECT cu.customer_id::integer FROM customers cu
    JOIN collections c ON c.customer_id = cu.customer_id
    WHERE c.collection_id = {{Number(appsmith.URL.queryParams.collectionId)}}),
-  {{this.params.itemTypeId === null ? null : Number(this.params.itemTypeId)}},
-  {{this.params.makeId === null ? null : Number(this.params.makeId)}},
-  {{this.params.modelId === null ? null : Number(this.params.modelId)}},
-  '{{this.params.serial}}',
-  '{{this.params.assetRef}}',
+  CAST(NULLIF({{this.params.itemTypeId == null ? '' : String(this.params.itemTypeId)}}, '') AS int),
+  CAST(NULLIF({{this.params.makeId == null ? '' : String(this.params.makeId)}}, '') AS int),
+  CAST(NULLIF({{this.params.modelId == null ? '' : String(this.params.modelId)}}, '') AS int),
+  {{this.params.serial == null ? '' : String(this.params.serial)}},
+  {{this.params.assetRef == null ? '' : String(this.params.assetRef)}},
   {{this.params.dataBearing === true}},
-  '{{appsmith.user.name}}',
+  {{appsmith.user.name || appsmith.store.userName || ''}},
   NOW(),
   (SELECT status_id FROM status_types WHERE status_name = 'Received'),
   {{this.params.needsReview === true}},
-  (SELECT weight FROM models WHERE model_id = {{this.params.modelId === null ? null : Number(this.params.modelId)}})
+  (SELECT weight FROM models WHERE model_id = CAST(NULLIF({{this.params.modelId == null ? '' : String(this.params.modelId)}}, '') AS int)),
+  CAST(NULLIF({{String(appsmith.store.bookin_location || '')}}, '') AS int)
 RETURNING asset_id;

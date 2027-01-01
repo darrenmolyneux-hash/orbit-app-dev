@@ -228,7 +228,7 @@
       "responsiveBehavior": "fill",
       "rightColumn": 1048,
       "tabId": "tabx82v04cyt6",
-      "tabName": "Finacial Report ",
+      "tabName": "Financial Report ",
       "topRow": 1,
       "type": "CANVAS_WIDGET",
       "version": 1,
@@ -368,7 +368,7 @@
       "index": 4,
       "isDuplicateLabel": false,
       "isVisible": true,
-      "label": "Finacial Report ",
+      "label": "Financial Report ",
       "widgetId": "0jt9br0zq6"
     }
   },

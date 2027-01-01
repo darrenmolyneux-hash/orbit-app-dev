@@ -3,6 +3,6 @@ VALUES (
   'SP-' || LPAD(NEXTVAL('sale_pallet_seq')::text, 5, '0'),
   'open',
   {{this.params.customerId}},
-  '{{this.params.createdBy}}'
+  {{((this.params.createdBy) ?? '')}}
 )
 RETURNING pallet_id, pallet_ref;

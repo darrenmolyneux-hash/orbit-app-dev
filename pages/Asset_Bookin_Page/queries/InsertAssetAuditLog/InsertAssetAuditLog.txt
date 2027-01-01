@@ -3,8 +3,8 @@ INSERT INTO asset_audit_log
 VALUES
 (
   {{Number(this.params.assetId ?? appsmith.URL.queryParams.asset_id)}},
-  '{{this.params.fieldName}}',
-  '{{this.params.oldValue}}',
-  '{{this.params.newValue}}',
-  '{{appsmith.user.email}}'
+  {{((this.params.fieldName) ?? '')}},
+  {{((this.params.oldValue) ?? '')}},
+  {{((this.params.newValue) ?? '')}},
+  {{((appsmith.user.email) ?? '')}}
 );
