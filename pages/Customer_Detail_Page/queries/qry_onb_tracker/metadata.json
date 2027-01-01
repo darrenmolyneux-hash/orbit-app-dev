@@ -35,7 +35,7 @@
     },
     "name": "qry_onb_tracker",
     "pageId": "Customer_Detail_Page",
-    "runBehaviour": "AUTOMATIC",
-    "userSetOnLoad": false
+    "runBehaviour": "MANUAL",
+    "userSetOnLoad": true
   }
 }

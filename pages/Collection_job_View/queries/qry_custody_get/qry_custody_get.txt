@@ -1,0 +1,1 @@
+SELECT (SELECT to_jsonb(cc) FROM collection_custody cc WHERE cc.collection_id = {{Number(appsmith.URL.queryParams.collectionId)}}) AS cc;

@@ -1,0 +1,4 @@
+INSERT INTO collection_custody (app_id, collection_id, app_status, sent_at, sent_by, synced_at)
+VALUES ({{this.params.appId}}, {{Number(this.params.id)}}, {{this.params.status || 'Booked'}}, now(), {{appsmith.store.userName || ''}}, now())
+ON CONFLICT (app_id) DO UPDATE SET collection_id = EXCLUDED.collection_id
+RETURNING app_id;

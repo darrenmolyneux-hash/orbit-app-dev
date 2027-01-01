@@ -30,6 +30,6 @@
     "name": "qry_site_survey_update",
     "pageId": "Customer_Detail_Page",
     "runBehaviour": "MANUAL",
-    "userSetOnLoad": false
+    "userSetOnLoad": true
   }
 }

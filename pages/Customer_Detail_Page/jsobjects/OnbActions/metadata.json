@@ -1,0 +1,11 @@
+{
+  "gitSyncId": "6b3618f2e5188895b9539ef1_4a357ddb-8c10-4419-b758-d979fba018e7",
+  "id": "Customer_Detail_Page_OnbActions",
+  "unpublishedCollection": {
+    "name": "OnbActions",
+    "pageId": "Customer_Detail_Page",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": []
+  }
+}

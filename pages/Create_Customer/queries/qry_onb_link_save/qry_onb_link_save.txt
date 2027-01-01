@@ -1,0 +1,7 @@
+WITH l AS (
+  INSERT INTO onboarding_links (token, customer_id, company_name, started_at, started_by, contact_name, contact_email, company_no, registered_office, dpa_status)
+  VALUES ({{this.params.token}}, {{Number(this.params.customerId)}}, {{(this.params.f || {}).customer_name || ''}}, now(), {{appsmith.store.userName || ''}}, {{(this.params.f || {}).contact_name || ''}}, {{(this.params.f || {}).email || ''}},
+    NULLIF({{(this.params.f || {}).company_no || ''}}, ''), NULLIF({{(this.params.f || {}).registered_address || ''}}, ''), 'Draft sent')
+  ON CONFLICT (token) DO UPDATE SET customer_id = EXCLUDED.customer_id
+  RETURNING token, customer_id)
+UPDATE customers c SET onboarding_token = l.token FROM l WHERE c.customer_id = l.customer_id RETURNING c.customer_id;

@@ -1,0 +1,1 @@
+SELECT orbit_onb_sync(CAST({{JSON.stringify(this.params.data || {})}} AS jsonb)) AS result;

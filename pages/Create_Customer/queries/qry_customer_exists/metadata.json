@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "SELECT customer_id FROM customers \nWHERE LOWER(customer_name) = LOWER({{((appsmith.store.customer_name) ?? '')}})\nLIMIT 1;",
+      "body": "SELECT customer_id, customer_name FROM customers\nWHERE orbit_norm_company(customer_name) = orbit_norm_company({{this.params.name || ''}})\n   OR (NULLIF({{this.params.no || ''}}, '') IS NOT NULL AND upper(replace(company_no, ' ', '')) = upper(replace({{this.params.no || ''}}, ' ', '')))\nLIMIT 1;",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [

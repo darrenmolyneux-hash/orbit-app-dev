@@ -1,0 +1,2 @@
+SELECT orbit_override_create({{appsmith.store.userEmail || ''}}, {{Number(this.params.customerId)}}, NULLIF({{Number(this.params.siteId) || 0}}, 0),
+  ARRAY(SELECT jsonb_array_elements_text(CAST({{JSON.stringify(this.params.checks || [])}} AS jsonb))), {{this.params.missing || ''}}, {{this.params.reason || ''}}) AS id;

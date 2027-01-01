@@ -1,0 +1,1 @@
+SELECT orbit_onb_link({{this.params.kind || ''}}, {{this.params.ref || ''}}, {{Number(appsmith.URL.queryParams.customer_id)}}, CAST(NULLIF({{String(this.params.siteId || '')}}, '') AS int)) AS ok;

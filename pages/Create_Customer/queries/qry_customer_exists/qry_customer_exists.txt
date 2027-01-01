@@ -1,3 +1,4 @@
-SELECT customer_id FROM customers 
-WHERE LOWER(customer_name) = LOWER({{((appsmith.store.customer_name) ?? '')}})
+SELECT customer_id, customer_name FROM customers
+WHERE orbit_norm_company(customer_name) = orbit_norm_company({{this.params.name || ''}})
+   OR (NULLIF({{this.params.no || ''}}, '') IS NOT NULL AND upper(replace(company_no, ' ', '')) = upper(replace({{this.params.no || ''}}, ' ', '')))
 LIMIT 1;

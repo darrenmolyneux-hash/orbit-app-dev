@@ -1,0 +1,11 @@
+{
+  "gitSyncId": "6b3618f2e5188895b9539ef1_fab6be4b-6c2e-464d-a14e-d30abb545a9e",
+  "id": "Collection_job_View_CustodyActions",
+  "unpublishedCollection": {
+    "name": "CustodyActions",
+    "pageId": "Collection_job_View",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": []
+  }
+}

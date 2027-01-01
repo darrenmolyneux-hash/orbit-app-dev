@@ -1,0 +1,1 @@
+SELECT orbit_custody_payload({{Number(this.params.id)}}, {{appsmith.store.userName || ''}}) AS p;
