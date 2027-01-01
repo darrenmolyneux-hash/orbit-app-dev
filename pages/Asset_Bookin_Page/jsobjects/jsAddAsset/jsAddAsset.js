@@ -9,9 +9,20 @@ export default {
   }
   navigateTo('Collection_job_View', { collectionId: appsmith.URL.queryParams.collectionId }, 'SAME_WINDOW');
 },
-  addAsset: async function () {
+  addAsset: async function (opts) {
   try {
-    var asset = Custom3.model.asset;
+    var asset = (opts && opts.asset) || Custom3.model.asset;
+    if (asset.serial_no && !(opts && opts.checked)) {
+      const lk = await qry_serial_lookup.run({ serial: asset.serial_no });
+      const matches = (lk && lk[0] && lk[0].r) || [];
+      if (matches.length) {
+        await storeValue('serialCheck', { serial: asset.serial_no, asset: asset, matches: matches, at: Date.now() });
+        showModal('Serial_Check');
+        return false;
+      }
+    }
+    await storeValue('pendingPrevAsset', (opts && opts.linkTo) ? Number(opts.linkTo) : 0);
+    await storeValue('pendingAssetTag', asset.asset_tag || '');
     var qty = parseInt(asset.qty) || 1;
     await storeValue('pendingItemType', Number(asset.item_type_id));
     await storeValue('pendingMake', Number(asset.make_id));

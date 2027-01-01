@@ -14,4 +14,5 @@ LEFT JOIN models mo ON mo.model_id = a.model
 LEFT JOIN status_types st ON st.status_id = a.status_id
 WHERE (a.asset_ref = {{this.params.ref}} OR a.serial_number = {{this.params.ref}})
 AND a.status_id NOT IN (SELECT status_id FROM status_types WHERE status_name IN ('Disposed', 'Sold'))
+ORDER BY (a.asset_ref = {{this.params.ref}}) DESC, a.asset_id DESC
 LIMIT 1;

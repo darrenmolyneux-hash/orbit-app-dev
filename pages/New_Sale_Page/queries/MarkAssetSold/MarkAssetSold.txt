@@ -1,7 +1,0 @@
-UPDATE assets
-SET 
-    last_changed_by = {{appsmith.store.userEmail}}, sold = true,
-    sold_date = NOW(),
-    sale_id = {{Number(this.params.sale_id)}},
-    status_id = 19
-WHERE asset_id = {{Number(this.params.asset_id)}};

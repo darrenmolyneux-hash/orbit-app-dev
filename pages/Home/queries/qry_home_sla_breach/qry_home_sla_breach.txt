@@ -1,17 +1,20 @@
--- ADISA clocks: book-in within 24 working hours of receipt; sanitisation within the DIAL limit (1: 45, 2: 20, 3: 5 working days from collection)
+-- ADISA clocks per open job: book-in within 24 working hours of receipt; sanitisation within the DIAL limit (1: 45, 2: 20, 3: 5 working days from collection)
 WITH k AS (
-  SELECT c.collection_id, c.job_type, c.status, c.created_by, c.created_at, cu.customer_name, orbit_collection_checks(c.collection_id) ck
+  SELECT c.collection_id, c.job_type, c.status, c.created_by, c.created_at, cu.customer_name, orbit_collection_checks(c.collection_id) ck,
+         (SELECT count(*) FROM assets a WHERE a.collection_id = c.collection_id) AS asset_count
   FROM collections c JOIN customers cu ON cu.customer_id = c.customer_id
   WHERE c.status NOT IN ('Complete', 'Booked', 'Collected') AND COALESCE(c.job_type, '') <> 'ReturnNow'
 )
-SELECT collection_id, job_type, status, created_by, created_at, customer_name, reason, breach, business_days_elapsed FROM (
-  SELECT k.*, 'Book-in overdue (24 working hours)' AS reason, true AS breach,
-         GREATEST(orbit_workdays_between(((ck->>'bookin_due')::timestamptz AT TIME ZONE 'Europe/London')::date, CURRENT_DATE), 1) AS business_days_elapsed
-  FROM k WHERE ck->>'bookin_state' = 'overdue'
-  UNION ALL
-  SELECT k.*, 'Sanitisation overdue – DIAL ' || (ck->>'dial') || ' deadline ' || to_char((ck->>'erasure_deadline')::date, 'DD/MM'), true, abs((ck->>'workdays_left')::int)
-  FROM k WHERE ck->>'erasure_state' = 'overdue'
-  UNION ALL
-  SELECT k.*, 'Sanitisation due ' || to_char((ck->>'erasure_deadline')::date, 'DD/MM') || ' – DIAL ' || (ck->>'dial'), false, (ck->>'workdays_left')::int
-  FROM k WHERE ck->>'erasure_state' = 'amber'
-) x ORDER BY breach DESC, business_days_elapsed DESC;
+SELECT collection_id, job_type, status, customer_name,
+  CASE WHEN ck->>'bookin_state' = 'overdue' THEN GREATEST(orbit_workdays_between(((ck->>'bookin_due')::timestamptz AT TIME ZONE 'Europe/London')::date, CURRENT_DATE), 1) END AS bookin_overdue_days,
+  ck->>'erasure_state' AS erasure_state, (ck->>'erasure_deadline')::date AS erasure_deadline, (ck->>'workdays_left')::int AS erasure_left, ck->>'dial' AS dial,
+  jsonb_array_length(COALESCE(ck->'unsanitised', '[]'::jsonb)) AS unsanitised, asset_count,
+  (ck->>'bookin_state' = 'overdue' OR ck->>'erasure_state' = 'overdue') AS breach,
+  -- kept for older screens
+  CASE WHEN ck->>'bookin_state' = 'overdue' THEN 'Book-in overdue (24 working hours)' WHEN ck->>'erasure_state' = 'overdue' THEN 'Sanitisation overdue' ELSE 'Erasure clock' END AS reason,
+  COALESCE(CASE WHEN ck->>'bookin_state' = 'overdue' THEN GREATEST(orbit_workdays_between(((ck->>'bookin_due')::timestamptz AT TIME ZONE 'Europe/London')::date, CURRENT_DATE), 1) END, abs((ck->>'workdays_left')::int), 0) AS business_days_elapsed
+FROM k
+WHERE ck->>'bookin_state' = 'overdue'
+   OR ck->>'erasure_state' IN ('overdue', 'amber')
+   OR (ck->>'erasure_state' = 'ok' AND (jsonb_array_length(COALESCE(ck->'unsanitised', '[]'::jsonb)) > 0 OR asset_count = 0))
+ORDER BY breach DESC, (ck->>'erasure_state' = 'amber') DESC, (ck->>'workdays_left')::int NULLS LAST;

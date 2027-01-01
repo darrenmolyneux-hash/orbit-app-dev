@@ -1,11 +1,11 @@
 {
-  "gitSyncId": "6a1ebe10be4ef87dd1dc50cf_4890c71a-9419-449d-8730-1c1541e34198",
-  "id": "New_Sale_Page_InsertSaleFee",
+  "gitSyncId": "6b3618f2e5188895b9539ef1_1a146157-67fc-47ea-8015-8a8ea7fdbe6b",
+  "id": "New_Sale_Page_qry_bulk_sell",
   "pluginId": "postgres-plugin",
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "INSERT INTO sales_fee (sale_item_id, fee_type, fee_amount)\nVALUES (\n    {{Number(this.params.sale_item_id)}},\n    {{((this.params.fee_type) ?? '')}},\n    {{Number(this.params.fee_amount)}}\n);",
+      "body": "SELECT orbit_bulk_sell({{JSON.stringify(this.params.p || {})}}::jsonb) AS r;",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [
@@ -22,12 +22,7 @@
       "name": "ERP_DB",
       "pluginId": "postgres-plugin"
     },
-    "dynamicBindingPathList": [
-      {
-        "key": "body"
-      }
-    ],
-    "name": "InsertSaleFee",
+    "name": "qry_bulk_sell",
     "pageId": "New_Sale_Page",
     "runBehaviour": "MANUAL",
     "userSetOnLoad": false

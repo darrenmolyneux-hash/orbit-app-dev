@@ -1,0 +1,63 @@
+{
+  "backgroundColor": "#FFFFFF",
+  "borderColor": "#ffffff",
+  "borderRadius": "0px",
+  "borderWidth": "0",
+  "bottomRow": 5,
+  "boxShadow": "none",
+  "defaultModel": "{\"active\":\"onb\"}",
+  "dynamicBindingPathList": [
+    {
+      "key": "theme"
+    }
+  ],
+  "dynamicHeight": "FIXED",
+  "dynamicPropertyPathList": [
+    {
+      "key": "onTab"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onTab"
+    }
+  ],
+  "events": [
+    "onTab"
+  ],
+  "isCanvas": false,
+  "isLoading": false,
+  "isSearchWildcard": true,
+  "isVisible": true,
+  "key": "i3lnwzhkvg",
+  "leftColumn": 0,
+  "maxDynamicHeight": 9000,
+  "minDynamicHeight": 4,
+  "mobileBottomRow": 28,
+  "mobileLeftColumn": 0,
+  "mobileRightColumn": 23,
+  "mobileTopRow": 0,
+  "needsErrorInfo": false,
+  "onTab": "{{navigateTo(CustomerTabs.model.target === 'onb' ? 'Onboarding_Dashboard' : 'Customer_List', {}, 'SAME_WINDOW')}}",
+  "parentColumnSpace": 17.625,
+  "parentId": "xgvjb501nc",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "rightColumn": 64,
+  "srcDoc": {
+    "css": "@import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap');*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,sans-serif;background:transparent;padding:6px 4px 0}#tabs{display:flex;gap:4px;border-bottom:1px solid #DDE3EE}.tab{display:inline-flex;align-items:center;gap:7px;font:600 14px Inter,sans-serif;color:#5D5F88;background:none;border:0;border-bottom:2px solid transparent;padding:9px 14px 10px;cursor:pointer;margin-bottom:-1px}.tab:hover{color:#0B0A2E}.tab.on{color:#0B0A2E;border-bottom-color:#0B0A2E}.tab i{font-size:16px}",
+    "html": "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css\"><div id=\"tabs\"></div>",
+    "js": "function render(m){ var a=(m&&m.active)||'customers'; document.getElementById('tabs').innerHTML=[['customers','Customer list','ti-users'],['onb','Onboarding','ti-clipboard-check']].map(function(t){return '<button class=\"tab'+(t[0]===a?' on':'')+'\" data-t=\"'+t[0]+'\"><i class=\"ti '+t[2]+'\"></i>'+t[1]+'</button>';}).join(''); Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(b){ b.onclick=function(){ if(b.getAttribute('data-t')===a) return; appsmith.updateModel({target:b.getAttribute('data-t')}); setTimeout(function(){appsmith.triggerEvent('onTab');},80); }; }); }\nappsmith.onReady(function(){ render(appsmith.model); });\nappsmith.onModelChange(function(m){ render(m); });"
+  },
+  "theme": "{{appsmith.theme}}",
+  "topRow": 0,
+  "type": "CUSTOM_WIDGET",
+  "uncompiledSrcDoc": {
+    "css": "@import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap');*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,sans-serif;background:transparent;padding:6px 4px 0}#tabs{display:flex;gap:4px;border-bottom:1px solid #DDE3EE}.tab{display:inline-flex;align-items:center;gap:7px;font:600 14px Inter,sans-serif;color:#5D5F88;background:none;border:0;border-bottom:2px solid transparent;padding:9px 14px 10px;cursor:pointer;margin-bottom:-1px}.tab:hover{color:#0B0A2E}.tab.on{color:#0B0A2E;border-bottom-color:#0B0A2E}.tab i{font-size:16px}",
+    "html": "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css\"><div id=\"tabs\"></div>",
+    "js": "function render(m){ var a=(m&&m.active)||'customers'; document.getElementById('tabs').innerHTML=[['customers','Customer list','ti-users'],['onb','Onboarding','ti-clipboard-check']].map(function(t){return '<button class=\"tab'+(t[0]===a?' on':'')+'\" data-t=\"'+t[0]+'\"><i class=\"ti '+t[2]+'\"></i>'+t[1]+'</button>';}).join(''); Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(b){ b.onclick=function(){ if(b.getAttribute('data-t')===a) return; appsmith.updateModel({target:b.getAttribute('data-t')}); setTimeout(function(){appsmith.triggerEvent('onTab');},80); }; }); }\nappsmith.onReady(function(){ render(appsmith.model); });\nappsmith.onModelChange(function(m){ render(m); });"
+  },
+  "version": 1,
+  "widgetId": "zcjkcwhtow",
+  "widgetName": "CustomerTabs"
+}

@@ -1,11 +1,11 @@
 {
-  "gitSyncId": "6a1ebe10be4ef87dd1dc50cf_e8871a5a-e9d9-4eac-bd8f-eceda2965c69",
-  "id": "New_Sale_Page_InsertSaleItem",
+  "gitSyncId": "6b3618f2e5188895b9539ef1_ff05e0de-9e6d-4513-8155-fd187f415ad1",
+  "id": "Asset_Bookin_Page_qry_serial_lookup",
   "pluginId": "postgres-plugin",
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "INSERT INTO sale_items (sale_id, asset_id, sell_price)\nVALUES (\n  {{Number(this.params.sale_id)}},\n  {{Number(this.params.asset_id)}},\n  {{Number(this.params.sell_price)}}\n)\nRETURNING sale_item_id;",
+      "body": "SELECT orbit_serial_lookup({{String(this.params.serial || '')}}, {{Number(appsmith.URL.queryParams.collectionId) || 0}}) AS r;",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [
@@ -22,13 +22,8 @@
       "name": "ERP_DB",
       "pluginId": "postgres-plugin"
     },
-    "dynamicBindingPathList": [
-      {
-        "key": "body"
-      }
-    ],
-    "name": "InsertSaleItem",
-    "pageId": "New_Sale_Page",
+    "name": "qry_serial_lookup",
+    "pageId": "Asset_Bookin_Page",
     "runBehaviour": "MANUAL",
     "userSetOnLoad": false
   }

@@ -5,7 +5,7 @@
   "borderColor": "#DDE3EE",
   "borderRadius": "14px",
   "borderWidth": "1",
-  "bottomRow": 135,
+  "bottomRow": 137,
   "boxShadow": "none",
   "children": [
     {
@@ -358,10 +358,10 @@
   "maxDynamicHeight": 9000,
   "minDynamicHeight": 10,
   "minWidth": 450,
-  "mobileBottomRow": 27,
+  "mobileBottomRow": 93,
   "mobileLeftColumn": 0,
   "mobileRightColumn": 24,
-  "mobileTopRow": 12,
+  "mobileTopRow": 9,
   "needsErrorInfo": false,
   "onTabSelected": "{{ (Tabs1.selectedTab === 'Remove parts' ? Promise.all([qry_get_asset_parts_combined.run(), qry_get_locations.run(), qry_repair_scraps.run(), qry_pre_inventory_summary.run(), qry_remove_part_types.run()]) : Tabs1.selectedTab === 'Add parts' ? Promise.all([qry_get_asset_parts_combined.run(), qry_get_installed_parts.run(), qry_fit_parts_available.run(), qry_parts_orders.run(), qry_part_types_list.run(), qry_scrap_locations.run()]) : null); AssetActions.onTabChange() }}",
   "originalBottomRow": 137,
@@ -434,7 +434,7 @@
       "widgetId": "onlm3me0uv"
     }
   },
-  "topRow": 51,
+  "topRow": 53,
   "type": "TABS_WIDGET",
   "version": 3,
   "widgetId": "22vdiaxhm2",

@@ -1,3 +1,4 @@
 SELECT asset_id, asset_ref FROM assets
 WHERE serial_number ILIKE {{this.params.query}}
+ORDER BY (upper(serial_number) = upper(trim(both '%' from {{this.params.query}}))) DESC, asset_id DESC
 LIMIT 1;

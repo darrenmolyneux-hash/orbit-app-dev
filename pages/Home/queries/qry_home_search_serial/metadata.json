@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "SELECT asset_id, asset_ref FROM assets\nWHERE serial_number ILIKE {{this.params.query}}\nLIMIT 1;",
+      "body": "SELECT asset_id, asset_ref FROM assets\nWHERE serial_number ILIKE {{this.params.query}}\nORDER BY (upper(serial_number) = upper(trim(both '%' from {{this.params.query}}))) DESC, asset_id DESC\nLIMIT 1;",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [
