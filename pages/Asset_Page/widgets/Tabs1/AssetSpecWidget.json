@@ -5,7 +5,7 @@
   "borderWidth": "1",
   "bottomRow": 120,
   "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
-  "defaultModel": "{{ Object.assign({}, ( { asset: (qry_GetAssetById.data || [])[0] || {}, notes: (qry_asset_notes.data && qry_asset_notes.data[0] && qry_asset_notes.data[0].n) || [], msg: appsmith.store.spec_msg || null } ), { locked: !!(((qry_GetAssetById.data||[])[0]||{}).sold || ((qry_GetAssetById.data||[])[0]||{}).status_id === 19), lockNote: '(notes can still be added)' }) }}",
+  "defaultModel": "{{ Object.assign({}, ( { asset: (qry_GetAssetById.data || [])[0] || {}, notes: (qry_asset_notes.data && (qry_asset_notes.data || [])[0] && (qry_asset_notes.data || [])[0].n) || [], msg: appsmith.store.spec_msg || null } ), { locked: !!(((qry_GetAssetById.data||[])[0]||{}).sold || ((qry_GetAssetById.data||[])[0]||{}).status_id === 19), lockNote: '(notes can still be added)' }) }}",
   "dynamicBindingPathList": [
     {
       "key": "theme"

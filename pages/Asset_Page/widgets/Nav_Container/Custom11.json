@@ -5,7 +5,7 @@
   "borderWidth": "0",
   "bottomRow": 22,
   "boxShadow": "none",
-  "defaultModel": "{{\n(() => { const r = qry_GetAssetById.data[0] || {}; return {\n  asset_ref: r.asset_ref || \"\",\n  customer_name: r.customer_name || \"\",\n  collection_id: r.collection_id || \"\",\n  item_type: r.item_type_name || \"\",\n  make: r.make_name || \"\",\n  model: r.model_name || \"\",\n  serial: r.serial_number || \"\",\n  status: r.status_name || \"\",\n  dial_ref: r.dial_ref || \"\",\n  date_added: r.date_added || \"\",\n  added_by: r.added_by || \"\",\n  location_id: r.location_id,\n  sale_id: r.sale_id || null,\n  returns: (qry_asset_returns.data && qry_asset_returns.data[0] && qry_asset_returns.data[0].r) || [],\n  location_code: r.location_code || \"\",\n  location_name: r.location_name || \"\",\n  locations: qry_asset_locations.data || []\n}; })()\n}}",
+  "defaultModel": "{{\n(() => { const r = (qry_GetAssetById.data || [])[0] || {}; return {\n  asset_ref: r.asset_ref || \"\",\n  customer_name: r.customer_name || \"\",\n  collection_id: r.collection_id || \"\",\n  item_type: r.item_type_name || \"\",\n  make: r.make_name || \"\",\n  model: r.model_name || \"\",\n  serial: r.serial_number || \"\",\n  status: r.status_name || \"\",\n  dial_ref: r.dial_ref || \"\",\n  date_added: r.date_added || \"\",\n  added_by: r.added_by || \"\",\n  location_id: r.location_id,\n  sale_id: r.sale_id || null,\n  returns: (qry_asset_returns.data && (qry_asset_returns.data || [])[0] && (qry_asset_returns.data || [])[0].r) || [],\n  location_code: r.location_code || \"\",\n  location_name: r.location_name || \"\",\n  locations: qry_asset_locations.data || []\n}; })()\n}}",
   "dynamicBindingPathList": [
     {
       "key": "theme"

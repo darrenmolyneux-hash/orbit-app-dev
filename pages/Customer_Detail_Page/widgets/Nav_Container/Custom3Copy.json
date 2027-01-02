@@ -5,7 +5,7 @@
   "borderWidth": "0",
   "bottomRow": 16,
   "boxShadow": "none",
-  "defaultModel": "{{ { title: (qry_get_customer.data && qry_get_customer.data[0] && qry_get_customer.data[0].customer_name) || 'Customer Details', emoji: '', subtitle: 'Customer' + ((qry_get_customer.data && qry_get_customer.data[0] && qry_get_customer.data[0].account_manager) ? ' · Account manager ' + qry_get_customer.data[0].account_manager : '') } }}",
+  "defaultModel": "{{ { title: (qry_get_customer.data && (qry_get_customer.data || [])[0] && (qry_get_customer.data || [])[0].customer_name) || 'Customer Details', emoji: '', subtitle: 'Customer' + ((qry_get_customer.data && (qry_get_customer.data || [])[0] && (qry_get_customer.data || [])[0].account_manager) ? ' · Account manager ' + (qry_get_customer.data || [])[0].account_manager : '') } }}",
   "dynamicBindingPathList": [
     {
       "key": "theme"

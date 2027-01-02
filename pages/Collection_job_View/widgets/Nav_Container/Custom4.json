@@ -5,7 +5,7 @@
   "borderWidth": "0",
   "bottomRow": 19,
   "boxShadow": "none",
-  "defaultModel": "{{\n{\n  \"customerName\": qry_collection_get.data[0]?.customer_name || \"Loading...\",\n  \"collectionId\": qry_collection_get.data[0]?.collection_id || \"\",\n  \"collectionDate\": qry_collection_get.data[0]?.collection_date || \"\",\n  \"status\": qry_collection_get.data[0]?.status || \"\",\n  \"jobType\": qry_collection_get.data[0]?.job_type || \"\",\n  \"address\": [qry_collection_get.data[0]?.address1, qry_collection_get.data[0]?.city, qry_collection_get.data[0]?.postcode].filter(Boolean).join(\", \"),\n  \"notesCount\": (qry_collection_notes_get.data || []).length\n}\n}}",
+  "defaultModel": "{{\n{\n  \"customerName\": (qry_collection_get.data || [])[0]?.customer_name || \"Loading...\",\n  \"collectionId\": (qry_collection_get.data || [])[0]?.collection_id || \"\",\n  \"collectionDate\": (qry_collection_get.data || [])[0]?.collection_date || \"\",\n  \"status\": (qry_collection_get.data || [])[0]?.status || \"\",\n  \"jobType\": (qry_collection_get.data || [])[0]?.job_type || \"\",\n  \"address\": [(qry_collection_get.data || [])[0]?.address1, (qry_collection_get.data || [])[0]?.city, (qry_collection_get.data || [])[0]?.postcode].filter(Boolean).join(\", \"),\n  \"notesCount\": (qry_collection_notes_get.data || []).length\n}\n}}",
   "dynamicBindingPathList": [
     {
       "key": "theme"

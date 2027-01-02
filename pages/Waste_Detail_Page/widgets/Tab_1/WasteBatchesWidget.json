@@ -5,7 +5,7 @@
   "borderWidth": "1",
   "bottomRow": 90,
   "boxShadow": "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)",
-  "defaultModel": "{{ { v: (qry_wb_view.data && qry_wb_view.data[0] && qry_wb_view.data[0].v) || null, busy: appsmith.store.wb_busy || '', msg: appsmith.store.wb_msg || null } }}",
+  "defaultModel": "{{ { v: (qry_wb_view.data && (qry_wb_view.data || [])[0] && (qry_wb_view.data || [])[0].v) || null, busy: appsmith.store.wb_busy || '', msg: appsmith.store.wb_msg || null } }}",
   "dynamicBindingPathList": [
     {
       "key": "theme"

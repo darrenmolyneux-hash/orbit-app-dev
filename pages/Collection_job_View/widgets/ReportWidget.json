@@ -5,7 +5,7 @@
   "borderWidth": "1",
   "bottomRow": 173,
   "boxShadow": "none",
-  "defaultModel": "{{ { col: (qry_collection_get.data && qry_collection_get.data[0]) || {}, ck: (qry_checks_get.data && qry_checks_get.data[0] && qry_checks_get.data[0].c) || {}, nshred: Number(((qry_checks_get.data && qry_checks_get.data[0] && qry_checks_get.data[0].c) || {}).shreds || 0), rp: appsmith.store.rp || null } }}",
+  "defaultModel": "{{ { col: (qry_collection_get.data && (qry_collection_get.data || [])[0]) || {}, ck: (qry_checks_get.data && (qry_checks_get.data || [])[0] && (qry_checks_get.data || [])[0].c) || {}, nshred: Number(((qry_checks_get.data && (qry_checks_get.data || [])[0] && (qry_checks_get.data || [])[0].c) || {}).shreds || 0), rp: appsmith.store.rp || null } }}",
   "dynamicBindingPathList": [
     {
       "key": "theme"

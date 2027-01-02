@@ -5,7 +5,7 @@
   "borderWidth": "1",
   "bottomRow": 69,
   "boxShadow": "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)",
-  "defaultModel": "{{\n  {\n    pallets: qry_get_waste_pallets.data || [],\n    counts: qry_waste_counts.data || [],\n    total: (qry_get_waste_pallets.data && qry_get_waste_pallets.data[0]) ? Number(qry_get_waste_pallets.data[0].total_count) : 0,\n    page: (appsmith.store.pg_waste || {}).page || 0,\n    state: appsmith.store.pg_waste || { f: 'open', page: 0 },\n    vendors: qry_get_vendors_active.data || [],\n    items: qry_get_pallet_items.data || [],\n    asset_results: qry_search_assets_for_pallet.data || [],\n    part_results: qry_search_parts_for_pallet.data || [],\n    batch_vendor_id: null,\n    batch_pallet_ids: [],\n    auto_open_pallet_id: appsmith.store.auto_open_pallet_id || null,\n    auto_open_mode: appsmith.store.auto_open_mode || null\n  }\n}}",
+  "defaultModel": "{{\n  {\n    pallets: qry_get_waste_pallets.data || [],\n    counts: qry_waste_counts.data || [],\n    total: (qry_get_waste_pallets.data && (qry_get_waste_pallets.data || [])[0]) ? Number((qry_get_waste_pallets.data || [])[0].total_count) : 0,\n    page: (appsmith.store.pg_waste || {}).page || 0,\n    state: appsmith.store.pg_waste || { f: 'open', page: 0 },\n    vendors: qry_get_vendors_active.data || [],\n    items: qry_get_pallet_items.data || [],\n    asset_results: qry_search_assets_for_pallet.data || [],\n    part_results: qry_search_parts_for_pallet.data || [],\n    batch_vendor_id: null,\n    batch_pallet_ids: [],\n    auto_open_pallet_id: appsmith.store.auto_open_pallet_id || null,\n    auto_open_mode: appsmith.store.auto_open_mode || null\n  }\n}}",
   "dynamicBindingPathList": [
     {
       "key": "theme"

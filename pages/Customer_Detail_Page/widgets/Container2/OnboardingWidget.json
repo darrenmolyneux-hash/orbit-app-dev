@@ -5,7 +5,7 @@
   "borderWidth": "0",
   "bottomRow": 166,
   "boxShadow": "none",
-  "defaultModel": "{{ { status: (qry_onb_status.data && qry_onb_status.data[0] && qry_onb_status.data[0].s) || {}, customer: (qry_get_customer.data || [])[0] || {}, user: appsmith.store.userName || appsmith.user.name, msg: appsmith.store.onbMsg || null } }}",
+  "defaultModel": "{{ { status: (qry_onb_status.data && (qry_onb_status.data || [])[0] && (qry_onb_status.data || [])[0].s) || {}, customer: (qry_get_customer.data || [])[0] || {}, user: appsmith.store.userName || appsmith.user.name, msg: appsmith.store.onbMsg || null } }}",
   "dynamicBindingPathList": [
     {
       "key": "defaultModel"

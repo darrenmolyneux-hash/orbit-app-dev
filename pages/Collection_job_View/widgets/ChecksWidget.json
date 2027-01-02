@@ -5,7 +5,7 @@
   "borderWidth": "1",
   "bottomRow": 163,
   "boxShadow": "none",
-  "defaultModel": "{{ { c: (qry_checks_get.data && qry_checks_get.data[0] && qry_checks_get.data[0].c) || null, can: !!(qry_checks_get.data && qry_checks_get.data[0] && qry_checks_get.data[0].can), msg: appsmith.store.ck_msg || null, me: appsmith.store.userName || '' } }}",
+  "defaultModel": "{{ { c: (qry_checks_get.data && (qry_checks_get.data || [])[0] && (qry_checks_get.data || [])[0].c) || null, can: !!(qry_checks_get.data && (qry_checks_get.data || [])[0] && (qry_checks_get.data || [])[0].can), msg: appsmith.store.ck_msg || null, me: appsmith.store.userName || '' } }}",
   "dynamicBindingPathList": [
     {
       "key": "theme"

@@ -5,7 +5,7 @@
   "borderWidth": "1",
   "bottomRow": 254,
   "boxShadow": "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)",
-  "defaultModel": "{{{\n  \"assets\": qry_asset_list_s.data || [],\n  \"total\": qry_asset_list_count.data && qry_asset_list_count.data[0] ? Number(qry_asset_list_count.data[0].total) : 0,\n  \"stats\": (qry_asset_list_stats.data || [])[0] || {},\n  \"page\": appsmith.store.asset_page || 1,\n  \"pageSize\": appsmith.store.asset_page_size || 50,\n  \"search\": appsmith.store.asset_search || '',\n  \"statusFilter\": appsmith.store.asset_status_filter || ''\n}}}",
+  "defaultModel": "{{{\n  \"assets\": qry_asset_list_s.data || [],\n  \"total\": qry_asset_list_count.data && (qry_asset_list_count.data || [])[0] ? Number((qry_asset_list_count.data || [])[0].total) : 0,\n  \"stats\": (qry_asset_list_stats.data || [])[0] || {},\n  \"page\": appsmith.store.asset_page || 1,\n  \"pageSize\": appsmith.store.asset_page_size || 50,\n  \"search\": appsmith.store.asset_search || '',\n  \"statusFilter\": appsmith.store.asset_status_filter || ''\n}}}",
   "dynamicBindingPathList": [
     {
       "key": "theme"

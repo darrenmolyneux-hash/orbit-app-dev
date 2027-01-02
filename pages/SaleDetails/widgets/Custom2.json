@@ -5,7 +5,7 @@
   "borderWidth": "1",
   "bottomRow": 102,
   "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
-  "defaultModel": "{{{\n  \"header\": GetSaleHeader.data && GetSaleHeader.data[0] ? GetSaleHeader.data[0] : null,\n  \"items\": GetSaleItems.data || []\n}}}",
+  "defaultModel": "{{{\n  \"header\": GetSaleHeader.data && (GetSaleHeader.data || [])[0] ? (GetSaleHeader.data || [])[0] : null,\n  \"items\": GetSaleItems.data || []\n}}}",
   "dynamicBindingPathList": [
     {
       "key": "theme"

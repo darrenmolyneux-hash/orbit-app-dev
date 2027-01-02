@@ -5,7 +5,7 @@
   "borderWidth": "1",
   "bottomRow": 83,
   "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
-  "defaultModel": "{{ Object.assign({}, ( { f: (qry_grade_form.data && qry_grade_form.data[0] && qry_grade_form.data[0].f) || null } ), { regrade: (((qry_GetAssetById.data||[])[0]||{}).regrade_required) || null, locked: !!(((qry_GetAssetById.data||[])[0]||{}).sold || ((qry_GetAssetById.data||[])[0]||{}).status_id === 19) }) }}",
+  "defaultModel": "{{ Object.assign({}, ( { f: (qry_grade_form.data && (qry_grade_form.data || [])[0] && (qry_grade_form.data || [])[0].f) || null } ), { regrade: (((qry_GetAssetById.data||[])[0]||{}).regrade_required) || null, locked: !!(((qry_GetAssetById.data||[])[0]||{}).sold || ((qry_GetAssetById.data||[])[0]||{}).status_id === 19) }) }}",
   "dynamicBindingPathList": [
     {
       "key": "theme"

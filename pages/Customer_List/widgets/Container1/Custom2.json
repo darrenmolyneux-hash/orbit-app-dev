@@ -5,7 +5,7 @@
   "borderWidth": "0",
   "bottomRow": 80,
   "boxShadow": "none",
-  "defaultModel": "{{\n{\n  customers: GetCustomers.data || [],\n  counts: qry_customer_counts.data || [],\n  total: (GetCustomers.data && GetCustomers.data[0]) ? Number(GetCustomers.data[0].total_count) : 0,\n  page: (appsmith.store.pg_customers || {}).page || 0,\n  state: appsmith.store.pg_customers || { q: '', f: 'All', page: 0 }\n}\n}}",
+  "defaultModel": "{{\n{\n  customers: GetCustomers.data || [],\n  counts: qry_customer_counts.data || [],\n  total: (GetCustomers.data && (GetCustomers.data || [])[0]) ? Number((GetCustomers.data || [])[0].total_count) : 0,\n  page: (appsmith.store.pg_customers || {}).page || 0,\n  state: appsmith.store.pg_customers || { q: '', f: 'All', page: 0 }\n}\n}}",
   "dynamicBindingPathList": [
     {
       "key": "theme"
