@@ -6,7 +6,17 @@
   "unpublishedAction": {
     "actionConfiguration": {
       "encodeParamsToggle": true,
-      "jsArguments": [],
+      "jsArguments": [
+        {
+          "name": "mdm"
+        },
+        {
+          "name": "fmi"
+        },
+        {
+          "name": "dep"
+        }
+      ],
       "paginationType": "NONE",
       "timeoutInMillisecond": 10000
     },

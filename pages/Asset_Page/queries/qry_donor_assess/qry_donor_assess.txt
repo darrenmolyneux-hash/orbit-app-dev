@@ -1,0 +1,1 @@
+SELECT orbit_donor_assess({{JSON.stringify(this.params.p)}}::jsonb) AS r;

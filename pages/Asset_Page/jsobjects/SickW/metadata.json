@@ -8,6 +8,10 @@
     "pluginType": "JS",
     "variables": [
       {
+        "name": "busy",
+        "value": "false"
+      },
+      {
         "name": "SERVICES",
         "value": "{\n  full: {\n    id: '146',\n    usd: 0.60,\n    label: 'Full Apple check (locks + spec)'\n  },\n  lock: {\n    id: '40',\n    usd: 0.20,\n    label: 'Lock recheck'\n  }\n}"
       },

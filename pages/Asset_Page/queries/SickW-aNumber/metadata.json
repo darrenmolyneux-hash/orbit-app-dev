@@ -6,7 +6,20 @@
   "unpublishedAction": {
     "actionConfiguration": {
       "encodeParamsToggle": true,
-      "jsArguments": [],
+      "jsArguments": [
+        {
+          "name": "desc"
+        },
+        {
+          "name": "spec"
+        },
+        {
+          "name": "words"
+        },
+        {
+          "name": "chip"
+        }
+      ],
       "paginationType": "NONE",
       "timeoutInMillisecond": 10000
     },
