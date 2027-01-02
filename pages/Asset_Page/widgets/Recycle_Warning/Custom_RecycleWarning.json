@@ -5,7 +5,7 @@
   "borderWidth": "1",
   "bottomRow": 66,
   "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
-  "defaultModel": "{{\n  {\n    assetLabel: (qry_GetAssetById.data[0]?.make_name || '') + ' ' + (qry_GetAssetById.data[0]?.model_name || '') + ' (' + (qry_GetAssetById.data[0]?.asset_ref || '') + ')',\n    statusId: qry_GetAssetById.data[0]?.status_id,\n    checks: (qry_recycle_checks.data || [])[0] || null,\n    pallets: qry_open_waste_pallets.data || []\n  }\n}}",
+  "defaultModel": "{{\n  {\n    assetLabel: ((qry_GetAssetById.data || [])[0]?.make_name || '') + ' ' + ((qry_GetAssetById.data || [])[0]?.model_name || '') + ' (' + ((qry_GetAssetById.data || [])[0]?.asset_ref || '') + ')',\n    statusId: (qry_GetAssetById.data || [])[0]?.status_id,\n    checks: (qry_recycle_checks.data || [])[0] || null,\n    pallets: qry_open_waste_pallets.data || []\n  }\n}}",
   "dynamicBindingPathList": [
     {
       "key": "theme"

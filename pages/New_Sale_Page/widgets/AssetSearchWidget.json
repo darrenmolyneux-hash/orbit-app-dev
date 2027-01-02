@@ -5,7 +5,7 @@
   "borderWidth": "1",
   "bottomRow": 36,
   "boxShadow": "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)",
-  "defaultModel": "{{{\n  \"searchTerm\": \"\",\n  \"asset\": SearchSaleItem.data && SearchSaleItem.data[0] ? SearchSaleItem.data[0] : null,\n  \"statusInfo\": {\n    \"status_name\": GetAssetStatus.data && GetAssetStatus.data[0] ? GetAssetStatus.data[0].status_name : null,\n    \"alreadySold\": CheckAssetOnSale.data && CheckAssetOnSale.data.length > 0,\n    \"sale_ref\": CheckAssetOnSale.data && CheckAssetOnSale.data.length > 0 ? CheckAssetOnSale.data[0].sale_ref : null\n  },\n  \"assetToAdd\": null\n}}}",
+  "defaultModel": "{{{\n  \"searchTerm\": \"\",\n  \"asset\": SearchSaleItem.data && (SearchSaleItem.data || [])[0] ? (SearchSaleItem.data || [])[0] : null,\n  \"statusInfo\": {\n    \"status_name\": GetAssetStatus.data && (GetAssetStatus.data || [])[0] ? (GetAssetStatus.data || [])[0].status_name : null,\n    \"alreadySold\": CheckAssetOnSale.data && CheckAssetOnSale.data.length > 0,\n    \"sale_ref\": CheckAssetOnSale.data && CheckAssetOnSale.data.length > 0 ? (CheckAssetOnSale.data || [])[0].sale_ref : null\n  },\n  \"assetToAdd\": null\n}}}",
   "dynamicBindingPathList": [
     {
       "key": "theme"

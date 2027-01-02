@@ -5,7 +5,7 @@
   "borderWidth": "1",
   "bottomRow": 169,
   "boxShadow": "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)",
-  "defaultModel": "{{{\n  \"customers\": qry_customers_dropdown.data,\n  \"sites\": qry_sites_for_customer.data,\n  \"compliance\": qry_compliance.data[0],\n  \"survey\": qry_site_survey_status.data[0]\n}}}",
+  "defaultModel": "{{{\n  \"customers\": qry_customers_dropdown.data || [],\n  \"sites\": qry_sites_for_customer.data || [],\n  \"compliance\": (qry_compliance.data || [])[0] || {},\n  \"survey\": (qry_site_survey_status.data || [])[0]\n}}}",
   "dynamicBindingPathList": [
     {
       "key": "theme"

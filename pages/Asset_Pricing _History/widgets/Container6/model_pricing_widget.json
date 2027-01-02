@@ -5,7 +5,7 @@
   "borderWidth": "1",
   "bottomRow": 283,
   "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
-  "defaultModel": "{{\n  {\n    summaryData: (Q_ModelPricingSummary.data && Q_ModelPricingSummary.data[0]) ? Q_ModelPricingSummary.data[0] : Object(),\n    gradeData: Q_ModelGradeBreakdown.data ? Q_ModelGradeBreakdown.data : [],\n    purchaseHistoryData: Q_ModelPurchaseHistory.data ? Q_ModelPurchaseHistory.data : [],\n    trendData: Q_ModelSaleTrend.data ? Q_ModelSaleTrend.data : [],\n    selectedModel: appsmith.store.selectedModel ? appsmith.store.selectedModel : ''\n  }\n}}",
+  "defaultModel": "{{\n  {\n    summaryData: (Q_ModelPricingSummary.data && (Q_ModelPricingSummary.data || [])[0]) ? (Q_ModelPricingSummary.data || [])[0] : Object(),\n    gradeData: Q_ModelGradeBreakdown.data ? Q_ModelGradeBreakdown.data : [],\n    purchaseHistoryData: Q_ModelPurchaseHistory.data ? Q_ModelPurchaseHistory.data : [],\n    trendData: Q_ModelSaleTrend.data ? Q_ModelSaleTrend.data : [],\n    selectedModel: appsmith.store.selectedModel ? appsmith.store.selectedModel : ''\n  }\n}}",
   "dynamicBindingPathList": [
     {
       "key": "theme"

@@ -1,3 +1,4 @@
+WITH ins AS (
 INSERT INTO harvested_parts (
   part_ref,
   part_type_id,
@@ -16,4 +17,7 @@ SELECT
   NOW(),
   po.supplier
 FROM parts_orders po
-WHERE po.order_id = {{Number(this.params.orderId)}};
+WHERE po.order_id = {{Number(this.params.orderId)}}
+RETURNING id, part_ref, part_type_id, installed_in_asset_id
+)
+SELECT ins.id, ins.part_ref, CASE WHEN ins.part_type_id <> 43 THEN orbit_after_part_replaced(ins.installed_in_asset_id, ins.part_type_id, {{appsmith.store.userName || appsmith.user.name || 'Orbit'}}) END AS after FROM ins;

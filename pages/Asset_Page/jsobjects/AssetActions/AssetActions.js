@@ -23,7 +23,7 @@ export default {
     await qry_GetAssetById.run();
     showAlert('Status updated', 'success');
   } catch (e) {
-    showAlert(String(e && e.message || e).replace(/^[\s\S]*?(Data not cleared)/, '$1'), 'error');
+    showAlert(String(e && e.message || e).replace(/^[\s\S]*?((Not ready for sale|Data not cleared)[^\n]*?)(\s*(Where|CONTEXT|HINT):[\s\S]*)?$/, '$1'), 'error');
     await qry_GetAssetById.run();
   }
   storeValue('pending_status_id', null);

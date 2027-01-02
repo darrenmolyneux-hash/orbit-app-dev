@@ -5,7 +5,7 @@
   "borderWidth": "0",
   "bottomRow": 16,
   "boxShadow": "none",
-  "defaultModel": "{{ { title: (GetSaleHeader.data && GetSaleHeader.data[0] && GetSaleHeader.data[0].sale_ref) || 'Sale', emoji: '', subtitle: 'Sales invoice' } }}",
+  "defaultModel": "{{ { title: (GetSaleHeader.data && (GetSaleHeader.data || [])[0] && (GetSaleHeader.data || [])[0].sale_ref) || 'Sale', emoji: '', subtitle: 'Sales invoice' } }}",
   "dynamicBindingPathList": [
     {
       "key": "theme"

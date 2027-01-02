@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "INSERT INTO harvested_parts (\n  part_ref,\n  part_type_id,\n  installed_in_asset_id,\n  status,\n  part_cost,\n  date_added_to_stock,\n  part_make\n) \nSELECT \n  'PRT-' || LPAD(nextval('part_ref_seq')::text, 5, '0'),\n  po.part_type_id,\n  po.asset_id,\n  'in_asset',\n  po.unit_cost,\n  NOW(),\n  po.supplier\nFROM parts_orders po\nWHERE po.order_id = {{Number(this.params.orderId)}};",
+      "body": "WITH ins AS (\nINSERT INTO harvested_parts (\n  part_ref,\n  part_type_id,\n  installed_in_asset_id,\n  status,\n  part_cost,\n  date_added_to_stock,\n  part_make\n) \nSELECT \n  'PRT-' || LPAD(nextval('part_ref_seq')::text, 5, '0'),\n  po.part_type_id,\n  po.asset_id,\n  'in_asset',\n  po.unit_cost,\n  NOW(),\n  po.supplier\nFROM parts_orders po\nWHERE po.order_id = {{Number(this.params.orderId)}}\nRETURNING id, part_ref, part_type_id, installed_in_asset_id\n)\nSELECT ins.id, ins.part_ref, CASE WHEN ins.part_type_id <> 43 THEN orbit_after_part_replaced(ins.installed_in_asset_id, ins.part_type_id, {{appsmith.store.userName || appsmith.user.name || 'Orbit'}}) END AS after FROM ins;",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [

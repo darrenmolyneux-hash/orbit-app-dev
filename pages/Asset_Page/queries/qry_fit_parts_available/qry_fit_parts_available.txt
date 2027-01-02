@@ -33,6 +33,6 @@ SELECT * FROM (
   JOIN assets src ON src.asset_id = pia.asset_id
   LEFT JOIN makes mk ON mk.make_id = src.make
   LEFT JOIN models mo ON mo.model_id = src.model
-  WHERE pia.harvested_part_id IS NULL AND pia.is_salvageable AND pia.asset_id <> me.asset_id
+  WHERE pia.harvested_part_id IS NULL AND pia.is_salvageable AND pia.asset_id <> me.asset_id AND pia.part_type_id <> 2 AND src.status_id NOT IN (19, 20, 32)
 ) x
 ORDER BY same_model DESC, same_make DESC, kind DESC, part_type;

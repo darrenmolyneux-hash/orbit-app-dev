@@ -5,7 +5,7 @@
   "borderWidth": "1",
   "bottomRow": 22,
   "boxShadow": "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)",
-  "defaultModel": "{{\n{\n  collections: getBookedCollections.data || [],\n  counts: qry_booked_counts.data || [],\n  total: (getBookedCollections.data && getBookedCollections.data[0]) ? Number(getBookedCollections.data[0].total_count) : 0,\n  page: (appsmith.store.pg_booked || {}).page || 0,\n  state: appsmith.store.pg_booked || { q: '', f: 'Booked', page: 0 }\n}\n}}",
+  "defaultModel": "{{\n{\n  collections: getBookedCollections.data || [],\n  counts: qry_booked_counts.data || [],\n  total: (getBookedCollections.data && (getBookedCollections.data || [])[0]) ? Number((getBookedCollections.data || [])[0].total_count) : 0,\n  page: (appsmith.store.pg_booked || {}).page || 0,\n  state: appsmith.store.pg_booked || { q: '', f: 'Booked', page: 0 }\n}\n}}",
   "dynamicBindingPathList": [
     {
       "key": "theme"

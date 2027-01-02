@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "SELECT orbit_grade_save({{Number(appsmith.URL.queryParams.asset_id)}}, {{JSON.stringify(this.params.answers || {})}}::jsonb, ARRAY(SELECT jsonb_array_elements_text({{JSON.stringify(this.params.faults || [])}}::jsonb)), {{this.params.notes || ''}}, {{appsmith.store.userEmail || appsmith.store.userName || ''}}) AS r;",
+      "body": "SELECT orbit_grade_save_user({{Number(appsmith.URL.queryParams.asset_id)}}, {{JSON.stringify(this.params.answers || {})}}::jsonb, ARRAY(SELECT jsonb_array_elements_text({{JSON.stringify(this.params.faults || [])}}::jsonb)), {{this.params.notes || ''}}, {{appsmith.store.userEmail || appsmith.store.userName || ''}}) AS r;",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [
