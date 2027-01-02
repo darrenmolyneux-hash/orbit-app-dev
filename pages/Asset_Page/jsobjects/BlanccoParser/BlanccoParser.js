@@ -880,10 +880,11 @@ export default {
 			graphics:           parsed.gpu,
 			erasure_status:     parsed.erasure_status,
 			erasure_standard:   parsed.erasure_standard,
-			battery_health:     parsed.battery_health,
+			battery_health:     parsed.battery_health || this.batteryFromEnergy(),
 			drive_model:        parsed.drive_model,
 			drive_interface:    parsed.drive_interface,
 			apple_no:           parsed.model_id || parsed.family || "",
+			part_no:            String(parsed.model || '').trim(),
 			blancco_report_id:  parsed.blancco_report_id,
 			blancco_cert_url:   parsed.blancco_cert_url
 		});
@@ -969,6 +970,17 @@ export default {
 	},
 
 
+
+	// Battery health from the batteries section: current full capacity / design capacity (Blancco gives no health % for many laptops)
+	batteryFromEnergy() {
+		const xml = String(this.getXml() || '');
+		const sec = (xml.match(/<entries name="batteries">([\s\S]*?)<\/entries>\s*<\/entries>/) || [])[1] || '';
+		const num = (n) => { const m = sec.match(new RegExp('<entry name="' + n + '"[^>]*>(\\d+)<')); return m ? Number(m[1]) : 0; };
+		const full = num('energy_full') || num('charge_full'), design = num('energy_full_design') || num('charge_full_design');
+		if (!full || !design) return '';
+		const pct = Math.round(full / design * 100);
+		return pct > 0 && pct <= 110 ? String(Math.min(pct, 100)) : '';
+	},
 
 	async fetchAndSave() {
 		await BlanccoSearch.run();
