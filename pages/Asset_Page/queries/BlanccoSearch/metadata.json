@@ -11,7 +11,7 @@
           "value": "application/json"
         }
       ],
-      "body": "{\n  \"filter\": {\n   \"date\": {\n  \"gte\": \"2024-01-01T00:00:00Z\",\n  \"lt\": \"{{ new Date(Date.now() + 86400000).toISOString() }}\"\n},\n    \"fields\": [\n      {\n        \"name\": \"@system_serial\",\n        \"like\": \"{{ qry_GetAssetById.data[0].serial_number }}\"\n      }\n    ]\n  },\n  \"format\": \"XML\",\n  \"container\": \"NONE\"\n}",
+      "body": "{\n  \"filter\": {\n   \"date\": {\n  \"gte\": \"2024-01-01T00:00:00Z\",\n  \"lt\": \"{{ new Date(Date.now() + 86400000).toISOString().replace(/\\.\\d{3}Z$/, 'Z') }}\"\n},\n    \"fields\": [\n      {\n        \"name\": \"@system_serial\",\n        \"like\": \"{{ qry_GetAssetById.data[0].serial_number }}\"\n      }\n    ]\n  },\n  \"format\": \"XML\",\n  \"container\": \"NONE\"\n}",
       "bodyFormData": [],
       "encodeParamsToggle": true,
       "formData": {
@@ -34,7 +34,7 @@
       "httpMethod": "POST",
       "httpVersion": "HTTP11",
       "paginationType": "NONE",
-      "path": "/v1/reports/export\n",
+      "path": "/v1/reports/export",
       "pluginSpecifiedTemplates": [
         {
           "value": true
